@@ -1,0 +1,1020 @@
+[
+  {
+    "objectID": "templates/worksheet.html",
+    "href": "templates/worksheet.html",
+    "title": "Lab record worksheet",
+    "section": "",
+    "text": "Each experiment page already has its own record. Use this blank one for an app of your own, such as the open-ended project.",
+    "crumbs": [
+      "Experiments",
+      "Lab record",
+      "Lab record worksheet"
+    ]
+  },
+  {
+    "objectID": "templates/worksheet.html#lab-record",
+    "href": "templates/worksheet.html#lab-record",
+    "title": "Lab record worksheet",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nYour answers are saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\nDetail\nYour entry\n\n\n\n\nExp. No.\n\n\n\nTitle\n\n\n\nExecution date\n\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nProject name\n\n\n\nPackage name\n\n\n\nMinimum SDK\n\n\n\nTarget SDK\n\n\n\nLauncher activity\n\n\n\nSecondary activities\n\n\n\nAim\n\n\n\nProcedure\n\n\n\nSample UI notes\n\n\n\nResult\n\n\n\n\n\n\n\n\n\nExp. No.\n\n\n\nDate\n\n\n\nTitle\n\n\n\n\n\n\nAim\n\n\n\n\n\nProcedure\n\n\n\n\n\nSample UI\n\n\n\n\nYour screenshot\n\n\n\nResult",
+    "crumbs": [
+      "Experiments",
+      "Lab record",
+      "Lab record worksheet"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html",
+    "href": "reference/co-mapping.html",
+    "title": "Course outcomes and experiments",
+    "section": "",
+    "text": "CO\nOn completion, the student will be able to\nHours\nLevel\n\n\n\n\nCO1\nSet up an environment to develop Android applications\n8\nApplying\n\n\nCO2\nMake use of user interfaces in Android applications\n12\nApplying\n\n\nCO3\nDevelop Android based database applications\n12\nApplying\n\n\nCO4\nMake use of HTML5 and JavaScript in mobile applications\n10\nApplying\n\n\n\nLab exams\n3",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#course-outcomes",
+    "href": "reference/co-mapping.html#course-outcomes",
+    "title": "Course outcomes and experiments",
+    "section": "",
+    "text": "CO\nOn completion, the student will be able to\nHours\nLevel\n\n\n\n\nCO1\nSet up an environment to develop Android applications\n8\nApplying\n\n\nCO2\nMake use of user interfaces in Android applications\n12\nApplying\n\n\nCO3\nDevelop Android based database applications\n12\nApplying\n\n\nCO4\nMake use of HTML5 and JavaScript in mobile applications\n10\nApplying\n\n\n\nLab exams\n3",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#experiment-by-outcome",
+    "href": "reference/co-mapping.html#experiment-by-outcome",
+    "title": "Course outcomes and experiments",
+    "section": "Experiment by outcome",
+    "text": "Experiment by outcome\n● main coverage, ○ practised again.\n\n\n\nExperiment\nCO1\nCO2\nCO3\nCO4\nHours\n\n\n\n\n1. Environment, AVD and first app\n●\n\n\n\n8\n\n\n2. User interface and Toast\n○\n●\n\n\n2\n\n\n3. Intents and data passing\n\n●\n\n\n3\n\n\n4. Layouts and input controls\n\n●\n\n\n5\n\n\n5. A website in a WebView\n\n●\n\n○\n2\n\n\nLab Exam I\n\n\n\n\n1.5\n\n\n6. Saving data: preferences and files\n\n○\n●\n\n8\n\n\n7. Student records with SQLite\n\n○\n●\n\n4\n\n\n8. HTML5, CSS and JavaScript in an app\n\n○\n\n●\n5\n\n\n9. Open-ended project\n○\n○\n○\n●\n5\n\n\nLab Exam II\n\n\n\n\n1.5\n\n\nTotal\n\n\n\n\n45",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#syllabus-item-to-page",
+    "href": "reference/co-mapping.html#syllabus-item-to-page",
+    "title": "Course outcomes and experiments",
+    "section": "Syllabus item to page",
+    "text": "Syllabus item to page\nEvery module outcome in the syllabus has a home here. The last column gives the experiment number in the printed manual.\n\n\n\nSyllabus item\nHours\nExperiment\nPrinted manual\n\n\n\n\nM1.01 Set up Android Studio\n3\n1, Part A\n1\n\n\nM1.02 Create an AVD, try screen sizes\n2\n1, Part B\nnone\n\n\nM1.03 Simple app on emulator and phone\n3\n1, Part C\n2\n\n\nM2.01 Toast a message\n2\n2\n3, 4\n\n\nM2.02 Link activities, pass data\n3\n3\n5, 6\n\n\nM2.03 Linear, Relative, Table, Absolute, Frame\n2\n4, Part A\n7\n\n\nM2.04 TextView, EditText, Button, RadioGroup, CheckBox\n3\n4, Part B\n8\n\n\nM2.05 Website in a WebView\n2\n5\n9\n\n\nM3.01 SharedPreferences\n4\n6, Part A\n10\n\n\nM3.02 Internal storage files\n4\n6, Part B\n11\n\n\nM3.03 Insert into SQLite\n4\n7\n12\n\n\nM4.01 Simple HTML5 applications\n2\n8, Part A\n13\n\n\nM4.02 HTML5, CSS and JavaScript\n3\n8, Part B\n14\n\n\nM4.03 Open-ended experiments\n5\n9\nnone\n\n\n\nPages without a link are not released yet.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "reference/co-mapping.html#programme-outcomes",
+    "href": "reference/co-mapping.html#programme-outcomes",
+    "title": "Course outcomes and experiments",
+    "section": "Programme outcomes",
+    "text": "Programme outcomes\n3 = strongly mapped, 2 = moderately, 1 = weakly. Values are from the syllabus.\n\n\n\n\nPO1\nPO2\nPO3\nPO4\nPO5\nPO6\nPO7\n\n\n\n\nCO1\n3\n\n\n3\n\n\n\n\n\nCO2\n3\n\n\n3\n\n\n\n\n\nCO3\n3\n\n\n3\n\n\n\n\n\nCO4\n3\n3\n3\n3\n\n3",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Course outcomes and experiments"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html",
+    "href": "modules/04-layouts-styling.html",
+    "title": "Module 4: Layouts and styling",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 3. Keep the attribute cheat sheet open in another tab.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#containers-arrange-children",
+    "href": "modules/04-layouts-styling.html#containers-arrange-children",
+    "title": "Module 4: Layouts and styling",
+    "section": "Containers arrange children",
+    "text": "Containers arrange children\nA layout is a view that holds other views and decides where they go. Layouts can sit inside layouts, so a screen is a tree. The top of the tree is the root.\n\n\n\n\n\n\n\n\nLayout\nHow it places children\nUse it for\n\n\n\n\nLinearLayout\nOne after another, in a row or a column\nSimple forms, a row of buttons\n\n\nConstraintLayout\nEach child is tied to the parent or to other children\nMost real screens\n\n\nFrameLayout\nOn top of one another\nA badge on a picture, a container for one child\n\n\nTableLayout\nRows and columns\nLabel and field pairs\n\n\nRelativeLayout\nBeside, below or aligned with others\nOlder code; ConstraintLayout replaced it\n\n\nAbsoluteLayout\nAt a fixed x and y\nNothing. It is deprecated\n\n\n\nDeprecated means it still works, but Android’s makers advise against it and may remove it.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#margin-padding-and-gravity",
+    "href": "modules/04-layouts-styling.html#margin-padding-and-gravity",
+    "title": "Module 4: Layouts and styling",
+    "section": "Margin, padding and gravity",
+    "text": "Margin, padding and gravity\nThese three are confused more than anything else in Android layouts.\n\n\n\nAttribute\nWhat it moves\n\n\n\n\nlayout_margin\nAdds space outside the view\n\n\npadding\nAdds space inside the view, around its content\n\n\ngravity\nPlaces the content inside this view\n\n\nlayout_gravity\nPlaces this view inside its parent\n\n\n\nThe rule behind the names: an attribute that starts with layout_ is a message to the parent. So layout_gravity only works if the parent understands it. LinearLayout and FrameLayout do. ConstraintLayout ignores it.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#weight-sharing-space",
+    "href": "modules/04-layouts-styling.html#weight-sharing-space",
+    "title": "Module 4: Layouts and styling",
+    "section": "Weight: sharing space",
+    "text": "Weight: sharing space\nIn a LinearLayout, layout_weight divides the space left over. With weights 1, 2 and 1 there are four shares, so on a 400 dp wide screen the children get 100, 200 and 100 dp.\nSet the size in that direction to 0dp. Otherwise each child takes the width of its text first, only the remainder is shared, and the result is uneven.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#constraints",
+    "href": "modules/04-layouts-styling.html#constraints",
+    "title": "Module 4: Layouts and styling",
+    "section": "Constraints",
+    "text": "Constraints\nIn a ConstraintLayout, each constraint is one sentence: this side of me goes to that side of something.\napp:layout_constraintTop_toBottomOf=\"@id/etName\" reads as “my top goes to the bottom of etName”.\n\nEvery view needs at least one horizontal and one vertical constraint. Without them it jumps to the top left corner when the app runs, even if the editor shows it elsewhere.\nTied on both sides, a view sits in the middle.\nTied on both sides with a width of 0dp, it stretches to fill the gap.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#styles-themes-and-colours",
+    "href": "modules/04-layouts-styling.html#styles-themes-and-colours",
+    "title": "Module 4: Layouts and styling",
+    "section": "Styles, themes and colours",
+    "text": "Styles, themes and colours\nRepeating textSize and textStyle on ten headings means ten edits when you change your mind.\n\nA style is a named group of attributes for one view. You write it once and use it with style=\"@style/Heading\".\nA theme does the same for the whole app. It is set in the manifest with android:theme.\n\nNew projects use a Material 3 theme, which gives buttons their round shape and purple colour.\n\n\n\n\n\n\nWarning⚠️ A button that ignores its background\n\n\n\nWith a Material theme, android:background=\"#0B6E4F\" on a &lt;Button&gt; has no visible effect. The Material button draws its own background. Use android:backgroundTint instead.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#practice-demos",
+    "href": "modules/04-layouts-styling.html#practice-demos",
+    "title": "Module 4: Layouts and styling",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: weight, margin and padding\nReplace the Playground layout and leave MainActivity as Android Studio made it.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"80dp\"\n        android:orientation=\"horizontal\"&gt;\n\n        &lt;TextView\n            android:layout_width=\"0dp\"\n            android:layout_height=\"match_parent\"\n            android:layout_weight=\"1\"\n            android:background=\"#0B6E4F\"\n            android:gravity=\"center\"\n            android:text=\"weight 1\"\n            android:textColor=\"#FFFFFF\" /&gt;\n\n        &lt;TextView\n            android:layout_width=\"0dp\"\n            android:layout_height=\"match_parent\"\n            android:layout_weight=\"2\"\n            android:background=\"#1F4E79\"\n            android:gravity=\"center\"\n            android:text=\"weight 2\"\n            android:textColor=\"#FFFFFF\" /&gt;\n\n        &lt;TextView\n            android:layout_width=\"0dp\"\n            android:layout_height=\"match_parent\"\n            android:layout_weight=\"1\"\n            android:background=\"#0B6E4F\"\n            android:gravity=\"center\"\n            android:text=\"weight 1\"\n            android:textColor=\"#FFFFFF\" /&gt;\n\n    &lt;/LinearLayout&gt;\n\n    &lt;TextView\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_margin=\"24dp\"\n        android:background=\"#D6E4F0\"\n        android:padding=\"24dp\"\n        android:text=\"margin outside, padding inside\"\n        android:textColor=\"#14213D\" /&gt;\n\n&lt;/LinearLayout&gt;\n\nPredict, then check: what happens if the middle weight becomes 6? What changes if you swap layout_margin and padding on the last text, one at a time?\n\n\nDemo 2: three views, no nesting\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:app=\"http://schemas.android.com/apk/res-auto\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvLabel\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginStart=\"16dp\"\n        android:text=\"Name\"\n        android:textSize=\"18sp\"\n        app:layout_constraintBaseline_toBaselineOf=\"@id/etName\"\n        app:layout_constraintStart_toStartOf=\"parent\" /&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etName\"\n        android:layout_width=\"0dp\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginStart=\"16dp\"\n        android:layout_marginTop=\"24dp\"\n        android:layout_marginEnd=\"16dp\"\n        android:hint=\"Type here\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"textPersonName\"\n        app:layout_constraintEnd_toEndOf=\"parent\"\n        app:layout_constraintStart_toEndOf=\"@id/tvLabel\"\n        app:layout_constraintTop_toTopOf=\"parent\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnSave\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginTop=\"16dp\"\n        android:text=\"Save\"\n        app:layout_constraintEnd_toEndOf=\"@id/etName\"\n        app:layout_constraintTop_toBottomOf=\"@id/etName\" /&gt;\n\n&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;\n\nRead each constraint aloud as a sentence. Then delete layout_constraintTop_toBottomOf from the button and run the app. The button jumps to the top, over the text field.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/04-layouts-styling.html#next",
+    "href": "modules/04-layouts-styling.html#next",
+    "title": "Module 4: Layouts and styling",
+    "section": "Next",
+    "text": "Next\nExperiment 4 builds all five syllabus layouts and a complete registration form.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 4: Layouts and styling"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html",
+    "href": "modules/02-views-events.html",
+    "title": "Module 2: Views, attributes and events",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 1, so that you can create a project and run it.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html#views-and-attributes",
+    "href": "modules/02-views-events.html#views-and-attributes",
+    "title": "Module 2: Views, attributes and events",
+    "section": "Views and attributes",
+    "text": "Views and attributes\nA view is one rectangle on the screen: a piece of text, a button, a box to type in. Every view is one XML tag, and also one Java object while the app runs.\nAn attribute is a setting on that tag. Two attributes are compulsory on every view: android:layout_width and android:layout_height. Leave one out and the app crashes when the screen opens.\n\n\n\nValue\nMeaning\n\n\n\n\nmatch_parent\nAs big as the container allows\n\n\nwrap_content\nJust big enough for the content\n\n\n120dp\nA fixed size\n\n\n\n\ndp and sp\nPhones have different numbers of pixels per inch, so a size in pixels looks large on one phone and tiny on another. Android uses two units that correct for this:\n\ndp (density-independent pixel) for widths, heights and gaps. 160 dp is about one inch on every phone.\nsp (scale-independent pixel) for text. It is like dp, but also grows when the user chooses larger text in Settings.\n\nUse sp for textSize and dp for everything else.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html#from-xml-to-java",
+    "href": "modules/02-views-events.html#from-xml-to-java",
+    "title": "Module 2: Views, attributes and events",
+    "section": "From XML to Java",
+    "text": "From XML to Java\nfindViewById takes an ID and returns the object that Android made from the tag:\nTextView tvCount = findViewById(R.id.tvCount);\ntvCount.setText(\"5\");\nIt searches the layout that setContentView loaded. Call it only after setContentView. Before that there is nothing to search, so it returns null, and using the result crashes the app.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html#events-android-calls-you",
+    "href": "modules/02-views-events.html#events-android-calls-you",
+    "title": "Module 2: Views, attributes and events",
+    "section": "Events: Android calls you",
+    "text": "Events: Android calls you\nA tap is an event. You do not wait in a loop for it. You hand Android a piece of code and say “run this when the button is tapped”. That piece of code is called a listener.\n\n\n\n\n\n\nTip🧠 Analogy: a doorbell\n\n\n\nYou do not stand at the door all day checking for visitors. You fit a bell and carry on. setOnClickListener fits the bell; the code inside is what you do when it rings.\n\n\n\n\n\n\n\n\nImportant🔓 New syntax: the arrow\n\n\n\nOlder books write a listener as an anonymous class:\nbtnAdd.setOnClickListener(new View.OnClickListener() {\n    @Override\n    public void onClick(View v) {\n        addNumbers();\n    }\n});\nOnClickListener has only one method, so Java lets you write just the parameter and the body. This is called a lambda, and it does the same job:\nbtnAdd.setOnClickListener(v -&gt; addNumbers());\nFor more than one statement, use braces: v -&gt; { first(); second(); }. This portal uses lambdas. Either form is correct in your record.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html#practice-demos",
+    "href": "modules/02-views-events.html#practice-demos",
+    "title": "Module 2: Views, attributes and events",
+    "section": "Practice demos",
+    "text": "Practice demos\nCreate one project called Playground (package com.example.playground) and use it for every demo in this portal. For each demo, replace the contents of the files shown and run the app.\n\nDemo 1: a tap counter\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvCount\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"0\"\n        android:textSize=\"48sp\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnAdd\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Add one\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.widget.Button;\nimport android.widget.TextView;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private int count = 0;\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        TextView tvCount = findViewById(R.id.tvCount);\n        Button btnAdd = findViewById(R.id.btnAdd);\n\n        btnAdd.setOnClickListener(v -&gt; {\n            count = count + 1;\n            tvCount.setText(String.valueOf(count));\n        });\n    }\n}\n\ncount is a number and setText needs text, so String.valueOf converts it.\nNow change it: add a second button, Reset, that sets the count to 0.\n\n\nDemo 2: break it on purpose\nSeeing an error once in safe conditions makes it easy to recognise later. In Demo 1:\n\nReplace tvCount.setText(String.valueOf(count)); with tvCount.setText(count);\nRun the app and tap the button. The app closes.\nOpen Logcat and find the line starting Caused by or FATAL EXCEPTION. It says Resources$NotFoundException.\n\n\n\n\n\n\n\nWarning⚠️ Why a number crashes setText\n\n\n\nsetText also accepts a resource ID, and IDs are whole numbers. setText(1) therefore means “show the text resource whose ID is 1”, and there is no such resource. The compiler cannot warn you, because the code is valid Java.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "modules/02-views-events.html#next",
+    "href": "modules/02-views-events.html#next",
+    "title": "Module 2: Views, attributes and events",
+    "section": "Next",
+    "text": "Next\nExperiment 2 reads what the user types, checks it, and answers with a message.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 2: Views, attributes and events"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Smart Device Programming Lab",
+    "section": "",
+    "text": "In this lab you build Android apps in Java, starting from one line of text on a screen and ending with an app of your own. For every topic, read the idea first, try it in a small demo, and then do the experiment.\nNew to the course? Begin with Module 1, then Experiment 1.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#the-path",
+    "href": "index.html#the-path",
+    "title": "Smart Device Programming Lab",
+    "section": "The path",
+    "text": "The path\n\n\n\nRead first\nThen build\n\n\n\n\nModule 1: How an Android app is put together\nExperiment 1: Environment, virtual device and first app\n\n\nModule 2: Views, attributes and events\nExperiment 2: User interface and Toast\n\n\nModule 3: Activities, lifecycle and intents\nExperiment 3: Intents and data passing\n\n\nModule 4: Layouts and styling\nExperiment 4: Layouts and input controls\n\n\nModule 6: Web pages inside an app (first half)\nExperiment 5: A website in a WebView, then Lab Exam I\n\n\nModule 5: Saving data\nExperiment 6: Preferences and files, Experiment 7: SQLite\n\n\nModule 6: Web pages inside an app (second half)\nExperiment 8: HTML5, CSS and JavaScript\n\n\nProject briefs\nExperiment 9: Open-ended project, then Lab Exam II\n\n\n\nTopics become links when they are released.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#your-lab-record",
+    "href": "index.html#your-lab-record",
+    "title": "Smart Device Programming Lab",
+    "section": "Your lab record",
+    "text": "Your lab record\nEach experiment has a Lab Record section with a card for your name, roll number and project details. Fill it in as you work, then print it, copy it or download it.\nWhat you type stays in the browser you are using. It is not sent to the college or to anyone else, and it will not be there on another computer.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#keep-these-open",
+    "href": "index.html#keep-these-open",
+    "title": "Smart Device Programming Lab",
+    "section": "Keep these open",
+    "text": "Keep these open\n\nAndroid attributes cheat sheet\nLegacy manual and modern Android, for when code from the printed manual does not compile\nCourse outcomes and experiments",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "index.html#what-you-need",
+    "href": "index.html#what-you-need",
+    "title": "Smart Device Programming Lab",
+    "section": "What you need",
+    "text": "What you need\n\nA computer with at least 8 GB of memory. 16 GB is more comfortable with the emulator.\nAndroid Studio, which you install in Experiment 1.\nAn Android phone and a USB data cable, if you have them.",
+    "crumbs": [
+      "Experiments",
+      "Start here"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html",
+    "href": "experiments/exp03-intents.html",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nRead Module 3 and do the lifecycle demo.\nAfter this experiment you can",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#concept-primer",
+    "href": "experiments/exp03-intents.html#concept-primer",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Concept primer",
+    "text": "Concept primer\n\nOne screen, one job\nThe first screen collects and checks. The second computes and shows. Neither knows how the other works. They agree on only two things: the names of the extras and their types.\n\n\n\n\n\nsequenceDiagram\n  participant M as MainActivity\n  participant A as Android\n  participant R as ResultActivity\n  M-&gt;&gt;M: check name and number\n  M-&gt;&gt;A: startActivity(intent with NAME, NUMBER)\n  A-&gt;&gt;R: onCreate\n  R-&gt;&gt;R: getStringExtra, getIntExtra\n  R-&gt;&gt;A: finish()\n  A-&gt;&gt;M: back on screen, fields still filled\n\n\n The journey of the data \n\n\n\n\n\nKeep the extra names in one place\nIf the sender writes \"NUMBER\" and the receiver reads \"Number\", there is no error. getIntExtra returns the default, and the app shows the factorial of 0. A constant used by both sides makes that mistake impossible:\npublic static final String EXTRA_NUMBER = \"com.example.factorialintent.NUMBER\";\nIt belongs in the receiving activity, because that activity decides what it needs. Putting the package name in front keeps it different from other apps’ names.\n\n\nHow large can a factorial be?\nFactorials grow quickly, and a Java number that grows past its limit gives a wrong answer without an error.\n\n\n\nType\nLargest correct factorial\nThe next one\n\n\n\n\nint\n12! = 479,001,600\n13! is wrong\n\n\nlong\n20! = 2,432,902,008,176,640,000\n21! is wrong\n\n\n\nThis app uses long and refuses numbers above 20.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#practice-demos",
+    "href": "experiments/exp03-intents.html#practice-demos",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: ask for something, not someone\nImplicit intents open other apps. Two buttons are enough.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnDial\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Open dialler\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnShare\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Share text\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.content.Intent;\nimport android.net.Uri;\nimport android.os.Bundle;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        findViewById(R.id.btnDial).setOnClickListener(v -&gt; {\n            Intent dial = new Intent(Intent.ACTION_DIAL, Uri.parse(\"tel:112\"));\n            startActivity(dial);\n        });\n\n        findViewById(R.id.btnShare).setOnClickListener(v -&gt; {\n            Intent send = new Intent(Intent.ACTION_SEND);\n            send.setType(\"text/plain\");\n            send.putExtra(Intent.EXTRA_TEXT, \"Hello from my first app\");\n            startActivity(Intent.createChooser(send, \"Share with\"));\n        });\n    }\n}\n\nACTION_DIAL only fills in the number; the user must press the call button. It therefore needs no permission. Do not press call: 112 is the real emergency number.\n\n\nDemo 2: a login that opens a second screen\nIn Playground, right-click the package and choose New → Activity → Empty Views Activity. Name it SecondActivity. Android Studio creates the Java file and the layout, and adds the activity to the manifest.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etUser\"\n        android:layout_width=\"240dp\"\n        android:layout_height=\"wrap_content\"\n        android:hint=\"User name\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"text\" /&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etPassword\"\n        android:layout_width=\"240dp\"\n        android:layout_height=\"wrap_content\"\n        android:hint=\"Password\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"textPassword\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnLogin\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Log in\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nres/layout/activity_second.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;TextView\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Welcome to the second screen\"\n        android:textSize=\"18sp\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.content.Intent;\nimport android.os.Bundle;\nimport android.widget.EditText;\nimport android.widget.Toast;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        EditText etUser = findViewById(R.id.etUser);\n        EditText etPassword = findViewById(R.id.etPassword);\n\n        findViewById(R.id.btnLogin).setOnClickListener(v -&gt; {\n            // For learning only: a real app never keeps a password in its code.\n            boolean ok = etUser.getText().toString().equals(\"user\")\n                    && etPassword.getText().toString().equals(\"password\");\n            if (ok) {\n                startActivity(new Intent(this, SecondActivity.class));\n            } else {\n                Toast.makeText(this, \"Wrong user name or password\", Toast.LENGTH_SHORT).show();\n            }\n        });\n    }\n}\n\nLeave SecondActivity.java as Android Studio made it. Log in with user and password, then with a wrong password.\n\n\n\n\n\n\nWarning⚠️ Passwords in code\n\n\n\nAnyone can open an APK and read the text inside it. This demo teaches navigation only. Real apps send the password to a server that checks it.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#anatomy-and-styling",
+    "href": "experiments/exp03-intents.html#anatomy-and-styling",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Anatomy and styling",
+    "text": "Anatomy and styling\nMainActivity                          ResultActivity\nLinearLayout, vertical (main)         LinearLayout, vertical (main), gravity center\n└── LinearLayout, 24dp padding        ├── TextView  (tvGreeting)\n    ├── TextView   title              ├── TextView  (tvFactorial)\n    ├── EditText   (etName)           └── Button    (btnBack)\n    ├── EditText   (etNumber)\n    └── Button     (btnGo)\n\n\n\n\n\n\n\nAttribute\nIn these layouts\n\n\n\n\ninputType=\"textPersonName\"\nKeyboard suited to names\n\n\ninputType=\"number\" with maxLength=\"2\"\nAt most two digits, no minus sign\n\n\ngravity=\"center\" on the second root\nChildren sit in the middle of the screen\n\n\ntools:text=\"5! = 120\"\nShown only in the editor’s preview, never in the app\n\n\n\n\n\n\n\n\n\nWarning⚠️ Common mistakes\n\n\n\n\nActivityNotFoundException: the second activity is missing from the manifest. This happens when you create it as a plain Java class.\nSame layout twice: ResultActivity calls setContentView(R.layout.activity_main). findViewById then returns null and the app crashes.\nWrong reading method: getStringExtra on a number returns null. Match the type you sent.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#full-app-bridge",
+    "href": "experiments/exp03-intents.html#full-app-bridge",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Full-app bridge",
+    "text": "Full-app bridge\nAn app with ten screens uses the same request ten times. The manifest lists every screen, and only the launcher needs android:exported=\"true\". ResultActivity has false, so other apps cannot open it.\nExtras are for small values. For a large object such as a photo or a student record, send its ID and let the second screen load it from storage. That is one reason apps need a database, which comes later in the semester.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#lab-record",
+    "href": "experiments/exp03-intents.html#lab-record",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject name\nFactorialIntent\n\n\nPackage name\ncom.example.factorialintent\n\n\nMinimum SDK\nAPI 24 (Android 7.0)\n\n\nTarget SDK\nAPI 36 (Android 16)\n\n\nLauncher activity\nMainActivity\n\n\nSecondary activities\nResultActivity\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp. No.\n3\n\n\nDate\n\n\n\nTitle\nPassing data between activities using Intent\n\n\n\n\n\nAim\nTo develop an Android application that validates a name and a number, sends them to a second activity using an Intent, and displays the factorial of the number there.\n\n\nProcedure\nStep 1. Create the project. New Project → Empty Views Activity, language Java.\n\nName: FactorialIntent\nPackage name: com.example.factorialintent\n\nStep 2. Add the second activity. Right-click the package, choose New → Activity → Empty Views Activity, and name it ResultActivity. Leave Launcher Activity unticked.\nStep 3. Check the manifest. Inside &lt;application&gt; there should be a second activity:\n\n\nAndroidManifest.xml\n\n&lt;activity\n    android:name=\".ResultActivity\"\n    android:exported=\"false\" /&gt;\n\nStep 4. Write the text.\n\n\nres/values/strings.xml\n\n&lt;resources&gt;\n    &lt;string name=\"app_name\"&gt;FactorialIntent&lt;/string&gt;\n    &lt;string name=\"title\"&gt;Find a factorial&lt;/string&gt;\n    &lt;string name=\"hint_name\"&gt;Your name&lt;/string&gt;\n    &lt;string name=\"hint_number\"&gt;A number from 0 to 20&lt;/string&gt;\n    &lt;string name=\"go\"&gt;Go&lt;/string&gt;\n    &lt;string name=\"back\"&gt;Back&lt;/string&gt;\n    &lt;string name=\"error_name\"&gt;Enter your name&lt;/string&gt;\n    &lt;string name=\"error_number\"&gt;Enter a number from 0 to 20&lt;/string&gt;\n    &lt;string name=\"greeting\"&gt;Hello, %1$s&lt;/string&gt;\n    &lt;string name=\"factorial_result\"&gt;%1$d! = %2$d&lt;/string&gt;\n&lt;/resources&gt;\n\nStep 5. Design the first screen.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    tools:context=\".MainActivity\"&gt;\n\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"vertical\"\n        android:padding=\"24dp\"&gt;\n\n        &lt;TextView\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/title\"\n            android:textSize=\"24sp\"\n            android:textStyle=\"bold\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etName\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:hint=\"@string/hint_name\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"textPersonName\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etNumber\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/hint_number\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"number\"\n            android:maxLength=\"2\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnGo\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:text=\"@string/go\" /&gt;\n    &lt;/LinearLayout&gt;\n\n&lt;/LinearLayout&gt;\n\nStep 6. Design the second screen.\n\n\nres/layout/activity_result.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"\n    tools:context=\".ResultActivity\"&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvGreeting\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:textSize=\"22sp\"\n        tools:text=\"Hello, Anu\" /&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvFactorial\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_margin=\"16dp\"\n        android:gravity=\"center\"\n        android:textSize=\"28sp\"\n        android:textStyle=\"bold\"\n        tools:text=\"5! = 120\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnBack\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"@string/back\" /&gt;\n\n&lt;/LinearLayout&gt;\n\nStep 7. Write the receiving activity first, because it defines the names of the extras.\n\n\nResultActivity.java\n\npackage com.example.factorialintent;\n\nimport android.os.Bundle;\nimport android.widget.TextView;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class ResultActivity extends AppCompatActivity {\n\n    public static final String EXTRA_NAME = \"com.example.factorialintent.NAME\";\n    public static final String EXTRA_NUMBER = \"com.example.factorialintent.NUMBER\";\n    public static final int MAX_NUMBER = 20;          // 21! does not fit in a long\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_result);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        String name = getIntent().getStringExtra(EXTRA_NAME);\n        int number = getIntent().getIntExtra(EXTRA_NUMBER, 0);\n\n        TextView tvGreeting = findViewById(R.id.tvGreeting);\n        TextView tvFactorial = findViewById(R.id.tvFactorial);\n        tvGreeting.setText(getString(R.string.greeting, name));\n        tvFactorial.setText(getString(R.string.factorial_result, number, factorial(number)));\n\n        findViewById(R.id.btnBack).setOnClickListener(v -&gt; finish());\n    }\n\n    private long factorial(int n) {\n        long result = 1;\n        for (int i = 2; i &lt;= n; i++) {\n            result = result * i;\n        }\n        return result;\n    }\n}\n\nStep 8. Write the sending activity.\n\n\nMainActivity.java\n\npackage com.example.factorialintent;\n\nimport android.content.Intent;\nimport android.os.Bundle;\nimport android.widget.EditText;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private EditText etName;\n    private EditText etNumber;\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        etName = findViewById(R.id.etName);\n        etNumber = findViewById(R.id.etNumber);\n        findViewById(R.id.btnGo).setOnClickListener(v -&gt; openResult());\n    }\n\n    private void openResult() {\n        String name = etName.getText().toString().trim();\n        String numberText = etNumber.getText().toString().trim();\n\n        if (name.isEmpty()) {\n            etName.setError(getString(R.string.error_name));\n            return;\n        }\n        // maxLength is 2, so parseInt can only fail on an empty field.\n        if (numberText.isEmpty() || Integer.parseInt(numberText) &gt; ResultActivity.MAX_NUMBER) {\n            etNumber.setError(getString(R.string.error_number));\n            return;\n        }\n\n        Intent intent = new Intent(this, ResultActivity.class);\n        intent.putExtra(ResultActivity.EXTRA_NAME, name);\n        intent.putExtra(ResultActivity.EXTRA_NUMBER, Integer.parseInt(numberText));\n        startActivity(intent);\n    }\n}\n\nStep 9. Run and test.\n\n\n\n\n\n\n\nInput\nExpected\n\n\n\n\nAnu, 5, Go\nHello, Anu and 5! = 120\n\n\nAnu, 0, Go\n0! = 1\n\n\nAnu, 21, Go\nAn error on the number field; the screen does not change\n\n\nNo name, Go\nAn error on the name field\n\n\nBack on the second screen\nThe first screen, with your input still there\n\n\n\n\n\nSample UI\n\n\n\n\n\n\nMainActivity\n\n\n\n\n\n\n\nResultActivity\n\n\n\n\nYour screenshot: the error for a number above 20\n\n\n\nLayout notes: the first screen is a form, so it starts at the top. The second shows one result, so it is centred.\n\n\nResult\nAn Android application that sends data from one activity to another using an Intent, and displays the factorial of the number received, was developed and executed successfully.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#legacy-manual-notes",
+    "href": "experiments/exp03-intents.html#legacy-manual-notes",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Legacy Manual Notes",
+    "text": "Legacy Manual Notes\n\n\n\n\n\n\nNotePrinted manual, experiments 5 and 6\n\n\n\n\n\n\nWrong answers above 12. The manual stores the factorial in an int. 13! and above come out wrong, without any error.\nBack opens a new screen. The manual’s BACK button calls startActivity for MainActivity, which adds a second copy to the back stack. Use finish().\nThe number travels as text. The manual puts a string in a Bundle and converts it on the second screen, so an empty field crashes the second activity. Check it first and send it as an int.\nputExtras(bundle) still works. putExtra on the intent is shorter and does the same.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp03-intents.html#viva-questions",
+    "href": "experiments/exp03-intents.html#viva-questions",
+    "title": "Experiment 3: Intents and data passing",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat is the difference between an explicit and an implicit intent?\nWhy does getIntExtra need a second value?\nWhat does finish() do to the back stack?\nWhy is ResultActivity not exported?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nAn explicit intent names the class to open. An implicit intent describes an action, and Android finds an app that can do it.\nAn int cannot be null, so the method needs something to return when the extra is missing.\nIt removes the current activity, and the one below appears again.\nOnly this app needs to open it. Not exporting it stops other apps from starting it with unexpected data.\n\n\n\n\nNext: Module 4 shows how to arrange and style a larger screen.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 3: Intents and data passing"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html",
+    "href": "experiments/exp01-first-app.html",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nRead Module 1. You should know what an activity, a layout, a resource and the manifest are.\nAfter this experiment you can",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#concept-primer",
+    "href": "experiments/exp01-first-app.html#concept-primer",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Concept primer",
+    "text": "Concept primer\n\nFour tools in one window\n\n\n\nTool\nWhat it does\n\n\n\n\nAndroid Studio\nThe editor where you write, build and run\n\n\nAndroid SDK\nThe Android libraries and command line tools\n\n\nGradle\nBuilds your files into an installable APK\n\n\nEmulator\nRuns a virtual phone on your computer\n\n\n\nAn AVD (Android Virtual Device) is the description of one virtual phone: its screen size, its Android version and its memory. The emulator reads the AVD and runs it. You can have many AVDs and one emulator program.\n\n\nWhat happens when you press Run\n\n\n\n\n\nflowchart LR\n  A[Java and XML] --&gt;|Gradle builds| B[APK]\n  B --&gt;|adb installs| C[Emulator or phone]\n  C --&gt; D[MainActivity opens]\n\n\n From source files to a running app \n\n\n\nadb (Android Debug Bridge) is the program that carries the APK to the device. It treats a virtual phone and a real one alike, so your code does not change between them.\n\n\nWhat the template gives you\nA new project already has a working MainActivity. Two parts of it need explaining:\n\nsuper.onCreate(savedInstanceState) lets Android do its own setting up first. The app crashes without it.\nEdgeToEdge.enable(this) and the lines after it handle the system bars. New versions of Android draw your app behind the clock and the navigation bar. These lines add padding equal to the size of the bars, so that nothing is hidden.\n\nLeave those lines as they are. They are in every activity in this portal.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#practice-demos",
+    "href": "experiments/exp01-first-app.html#practice-demos",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Practice demos",
+    "text": "Practice demos\n\n\n\n\n\n\nImportantInstall first\n\n\n\nThese demos need Android Studio. Do Parts A and B of the procedure, then come back here before Part C.\n\n\nCreate a project named Playground with package com.example.playground. Step 3 of the procedure shows how. You will use it for every demo this semester.\n\nDemo 1: send yourself a message\nLogcat is the window where a running app prints messages. It is the first place to look when something fails.\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Build;\nimport android.os.Bundle;\nimport android.util.Log;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private static final String TAG = \"FirstDemo\";\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        Log.d(TAG, \"onCreate has run\");\n        Log.d(TAG, \"Android API level: \" + Build.VERSION.SDK_INT);\n    }\n}\n\nRun the app. Open Logcat at the bottom of Android Studio and type tag:FirstDemo in the filter box. You should see two lines; the second gives the API level of your device.\n\n\nDemo 2: move text, colour and size out of the layout\nCreate the last two files with right-click res/values → New → Values Resource File if they are not there. Android Studio may already have put black and white in colors.xml; keep them and add brand.\n\n\nres/values/strings.xml\n\n&lt;resources&gt;\n    &lt;string name=\"app_name\"&gt;Playground&lt;/string&gt;\n    &lt;string name=\"greeting\"&gt;Hello from strings.xml&lt;/string&gt;\n&lt;/resources&gt;\n\n\n\nres/values/colors.xml\n\n&lt;resources&gt;\n    &lt;color name=\"brand\"&gt;#0B6E4F&lt;/color&gt;\n&lt;/resources&gt;\n\n\n\nres/values/dimens.xml\n\n&lt;resources&gt;\n    &lt;dimen name=\"title_size\"&gt;28sp&lt;/dimen&gt;\n&lt;/resources&gt;\n\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;TextView\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"@string/greeting\"\n        android:textColor=\"@color/brand\"\n        android:textSize=\"@dimen/title_size\" /&gt;\n&lt;/LinearLayout&gt;\n\nNow change it: make the text blue and larger without opening activity_main.xml.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#anatomy-and-styling",
+    "href": "experiments/exp01-first-app.html#anatomy-and-styling",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Anatomy and styling",
+    "text": "Anatomy and styling\nConstraintLayout  (main)\n├── TextView      (tvMessage)   tied to all four sides, so it sits in the middle\n└── TextView      (tvAuthor)    top tied to the bottom of tvMessage\n\n\n\n\n\n\n\nAttribute\nIn this layout\n\n\n\n\nlayout_width=\"match_parent\"\nThe root fills the screen\n\n\nlayout_width=\"wrap_content\"\nEach text is as wide as its words\n\n\nid=\"@+id/tvMessage\"\nGives the view a name, so tvAuthor can be placed below it\n\n\ntext=\"@string/message\"\nThe words are in strings.xml\n\n\ntextSize=\"28sp\"\nText sizes are in sp\n\n\nlayout_marginTop=\"8dp\"\nA gap between the two texts\n\n\n\n\n\n\n\n\n\nWarning⚠️ Common mistakes\n\n\n\n\nWrong template. Empty Activity gives you Kotlin and no activity_main.xml. Choose Empty Views Activity.\nAn apostrophe in strings.xml. Write Don\\'t, not Don't, or the build fails.\nMissing constraints. A view without them jumps to the top left corner when the app runs.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#full-app-bridge",
+    "href": "experiments/exp01-first-app.html#full-app-bridge",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Full-app bridge",
+    "text": "Full-app bridge\nEvery app you build from now on starts from this skeleton: a manifest naming the launcher activity, one activity, one layout, and text in strings.xml. Later experiments add to it and never replace it.\nChanging app_name changes the name under the icon. The package name is different: it is the app’s identity on the phone and in Google Play, so choose it carefully at the start.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#lab-record",
+    "href": "experiments/exp01-first-app.html#lab-record",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject name\nFirstApp\n\n\nPackage name\ncom.example.firstapp\n\n\nMinimum SDK\nAPI 24 (Android 7.0)\n\n\nTarget SDK\nAPI 36 (Android 16)\n\n\nLauncher activity\nMainActivity\n\n\nSecondary activities\nNone\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp. No.\n1\n\n\nDate\n\n\n\nTitle\nAndroid environment, virtual device and first app\n\n\n\n\n\nAim\nTo install Android Studio, create an Android Virtual Device, and develop an application that displays a message on an emulator and on a phone.\n\n\nProcedure\n\nPart A: Install Android Studio\nStep 1. Install.\n\nDownload Android Studio for your system from https://developer.android.com/studio.\nInstall it:\n\nWindows: run the .exe file, keep Android Virtual Device ticked, and click Next until it finishes.\nUbuntu: extract the .tar.gz file, open a terminal in android-studio/bin and run ./studio (./studio.sh in older versions).\n\nStart Android Studio. In the setup wizard choose Standard and accept the licences. The wizard downloads the SDK.\nOpen More Actions → SDK Manager and note the installed API level.\n\n\n\nPart B: Create virtual devices\nStep 2. Make two phones of different sizes.\n\nOpen More Actions → Virtual Device Manager.\nClick + (Create Virtual Device), choose Medium Phone, and click Next.\nChoose a system image, download it if asked, and click Finish.\nRepeat with Small Phone or a tablet.\nPress ▶ beside a device to start it.\n\n\n\nPart C: Create and run the app\nStep 3. Create the project.\n\nChoose New Project → Empty Views Activity → Next.\nName: FirstApp\nPackage name: com.example.firstapp\nLanguage: Java. Minimum SDK: API 24 (Android 7.0)\nClick Finish and wait until the first build ends.\n\nStep 4. Write the text. Replace your name with your own.\n\n\nres/values/strings.xml\n\n&lt;resources&gt;\n    &lt;string name=\"app_name\"&gt;FirstApp&lt;/string&gt;\n    &lt;string name=\"message\"&gt;This is my first app&lt;/string&gt;\n    &lt;string name=\"author\"&gt;Developed by: your name&lt;/string&gt;\n&lt;/resources&gt;\n\nStep 5. Design the screen. Open activity_main.xml and switch to the Code view.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;androidx.constraintlayout.widget.ConstraintLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:app=\"http://schemas.android.com/apk/res-auto\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    tools:context=\".MainActivity\"&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvMessage\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"@string/message\"\n        android:textSize=\"28sp\"\n        android:textStyle=\"bold\"\n        app:layout_constraintBottom_toBottomOf=\"parent\"\n        app:layout_constraintEnd_toEndOf=\"parent\"\n        app:layout_constraintStart_toStartOf=\"parent\"\n        app:layout_constraintTop_toTopOf=\"parent\" /&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvAuthor\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_marginTop=\"8dp\"\n        android:text=\"@string/author\"\n        android:textSize=\"16sp\"\n        app:layout_constraintEnd_toEndOf=\"parent\"\n        app:layout_constraintStart_toStartOf=\"parent\"\n        app:layout_constraintTop_toBottomOf=\"@id/tvMessage\" /&gt;\n\n&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;\n\nStep 6. Check the activity. Android Studio wrote this file. Keep your own package name in the first line.\n\n\nMainActivity.java\n\npackage com.example.firstapp;\n\nimport android.os.Bundle;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n    }\n}\n\nStep 7. Run on the emulator. Choose a virtual device in the toolbar and press Run ▶. Then run on the second device and compare.\nStep 8. Run on a phone.\n\nOn the phone, open Settings → About phone and tap Build number seven times.\nIn Developer options, switch on USB debugging.\nConnect the cable and accept the message on the phone.\nChoose the phone in the toolbar and press Run ▶.\n\n\n\n\nSample UI\n\n\n\n\n\n\nReference screen\n\n\n\n\nYour screenshot: the app on the smaller device\n\n\n\nLayout notes: both texts are centred on every screen size, because they are tied to the parent and to each other, not to fixed positions.\n\n\nResult\nAndroid Studio was installed, virtual devices of two screen sizes were created, and an application displaying a message was developed and executed on an emulator and on a phone.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#legacy-manual-notes",
+    "href": "experiments/exp01-first-app.html#legacy-manual-notes",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Legacy Manual Notes",
+    "text": "Legacy Manual Notes\n\n\n\n\n\n\nNotePrinted manual, experiments 1 and 2\n\n\n\n\n\n\nThe manual installs a separate JDK and sets environment variables. Android Studio now includes a JDK, so skip that.\nIt installs Intel HAXM, which is discontinued.\nIts layout uses android.support.constraint.ConstraintLayout and its Java imports android.support.v7.app.AppCompatActivity. Neither compiles in a new project. Use the androidx names above.\nIt gives the TextView a fixed size and a position by percentage, and writes the text in the layout. Use wrap_content, constraints and strings.xml.\n\nMore in Legacy manual and modern Android.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp01-first-app.html#viva-questions",
+    "href": "experiments/exp01-first-app.html#viva-questions",
+    "title": "Experiment 1: Environment, virtual device and first app",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat is the difference between an AVD and the emulator?\nHow does Android know which activity to open first?\nWhat is the difference between minSdk and targetSdk?\nWhy is text kept in strings.xml?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nThe AVD is the description of a virtual phone. The emulator is the program that runs it.\nFrom the intent-filter with MAIN and LAUNCHER in the manifest.\nminSdk is the oldest Android version that may install the app. targetSdk is the version the app was tested for.\nIt can be corrected in one place, reused, and translated without touching layouts or code.\n\n\n\n\nNext: Module 2 shows how the app reacts to a tap.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 1: Environment, virtual device and first app"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html",
+    "href": "experiments/exp02-ui-toast.html",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nRead Module 2 and run the tap counter.\nAfter this experiment you can",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#concept-primer",
+    "href": "experiments/exp02-ui-toast.html#concept-primer",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Concept primer",
+    "text": "Concept primer\n\nCollect, check, compute, show\nAlmost every button in every app does the same four things:\n\n\n\n\n\nflowchart LR\n  A[Collect&lt;br/&gt;getText] --&gt; B[Check&lt;br/&gt;is it valid?]\n  B --&gt;|yes| C[Compute]\n  C --&gt; D[Show&lt;br/&gt;setText or Toast]\n  B --&gt;|no| E[Show the error&lt;br/&gt;and stop]\n\n\n What happens after a tap \n\n\n\nThe step beginners leave out is Check. A user can press Add with both fields empty. Integer.parseInt(\"\") then throws a NumberFormatException, and an exception nobody catches closes the app.\n\n\nToast\nA Toast is a small message that appears near the bottom of the screen and goes away by itself. It has no button, and the user may miss it.\nToast.makeText(this, \"Saved\", Toast.LENGTH_SHORT).show();\n\n\n\n\n\n\n\nPart\nMeaning\n\n\n\n\nthis\nThe activity that is showing the message. Android calls it the context\n\n\n\"Saved\"\nThe text\n\n\nToast.LENGTH_SHORT\nAbout 2 seconds. LENGTH_LONG is about 3.5\n\n\n.show()\nDisplays it. Without .show() nothing appears, and there is no error\n\n\n\n\n\n\n\n\n\n\nTo say\nUse\n\n\n\n\nSomething was done, and it does not matter if the user misses it\nToast\n\n\nSomething was done, and the user may want to undo it\nSnackbar\n\n\nThis field is wrong\nsetError on the field",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#practice-demos",
+    "href": "experiments/exp02-ui-toast.html#practice-demos",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: Toast and Snackbar\nUse the Playground project.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnToast\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Show toast\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnSnackbar\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Show snackbar\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.widget.Toast;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\nimport com.google.android.material.snackbar.Snackbar;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        findViewById(R.id.btnToast).setOnClickListener(v -&gt;\n                Toast.makeText(this, \"Saved\", Toast.LENGTH_SHORT).show());\n\n        findViewById(R.id.btnSnackbar).setOnClickListener(v -&gt;\n                Snackbar.make(v, \"Item deleted\", Snackbar.LENGTH_LONG)\n                        .setAction(\"Undo\", x -&gt;\n                                Toast.makeText(this, \"Restored\", Toast.LENGTH_SHORT).show())\n                        .show());\n    }\n}\n\nTap Show toast five times quickly, then stop. The messages queue up and keep appearing after you have finished. Remember this: you will prevent it in the experiment.\n\n\nDemo 2: check before you compute\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etAge\"\n        android:layout_width=\"200dp\"\n        android:layout_height=\"wrap_content\"\n        android:hint=\"Your age\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"number\"\n        android:maxLength=\"3\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnCheck\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Check\" /&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvAnswer\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"\"\n        android:textSize=\"18sp\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.widget.EditText;\nimport android.widget.TextView;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        EditText etAge = findViewById(R.id.etAge);\n        TextView tvAnswer = findViewById(R.id.tvAnswer);\n\n        findViewById(R.id.btnCheck).setOnClickListener(v -&gt; {\n            String text = etAge.getText().toString().trim();\n            if (text.isEmpty()) {\n                etAge.setError(\"Enter your age\");\n                return;\n            }\n            int age = Integer.parseInt(text);\n            tvAnswer.setText(age &gt;= 18 ? \"You can vote\" : \"Not yet\");\n        });\n    }\n}\n\nNow break it: remove the if (text.isEmpty()) block and tap Check with an empty field. Find NumberFormatException in Logcat, then put the block back.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#anatomy-and-styling",
+    "href": "experiments/exp02-ui-toast.html#anatomy-and-styling",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Anatomy and styling",
+    "text": "Anatomy and styling\nLinearLayout, vertical  (main)      receives the system bar padding\n└── LinearLayout, vertical          has our own 24dp padding\n    ├── TextView                    title\n    ├── EditText  (etFirst)\n    ├── EditText  (etSecond)\n    ├── LinearLayout, horizontal\n    │   ├── Button  (btnAdd)        weight 1\n    │   └── Button  (btnClear)      weight 1\n    ├── TextView  (tvResult)\n    └── Button    (btnNext)\n\n\n\nAttribute\nIn this layout\n\n\n\n\ninputType=\"numberSigned\"\nNumber keyboard, minus sign allowed\n\n\nhint\nGrey text that disappears when typing starts\n\n\nlayout_width=\"0dp\" with layout_weight=\"1\"\nTwo buttons of equal width. Module 4 explains weight\n\n\ngravity=\"center\"\nCentres the words inside tvResult\n\n\n\n\n\n\n\n\n\nWarning⚠️ Why there is a layout inside a layout\n\n\n\nThe template code calls setPadding on the view with the ID main. That replaces any padding you set on it in XML. So the root has no padding of its own, and an inner layout carries the 24dp.\n\n\nText with a gap for a value is written in strings.xml as Sum = %1$d. getString(R.string.sum_result, sum) fills the gap. %1$d means “the first value, a whole number”; %1$s would mean text.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#full-app-bridge",
+    "href": "experiments/exp02-ui-toast.html#full-app-bridge",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Full-app bridge",
+    "text": "Full-app bridge\nCollect, check, compute, show stays the same in a large app. Only the compute step grows: later it opens a second screen, writes to a database, or calls a web page. Keeping each step in a small method, as addNumbers and readNumber do here, is what lets you change one without breaking the others.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#lab-record",
+    "href": "experiments/exp02-ui-toast.html#lab-record",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject name\nNumberToast\n\n\nPackage name\ncom.example.numbertoast\n\n\nMinimum SDK\nAPI 24 (Android 7.0)\n\n\nTarget SDK\nAPI 36 (Android 16)\n\n\nLauncher activity\nMainActivity\n\n\nSecondary activities\nNone\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp. No.\n2\n\n\nDate\n\n\n\nTitle\nAdding two numbers and showing messages with Toast\n\n\n\n\n\nAim\nTo develop an Android application that adds two numbers entered by the user, and displays the natural numbers from 1 to 10 using Toast.\n\n\nProcedure\nStep 1. Create the project. New Project → Empty Views Activity, language Java.\n\nName: NumberToast\nPackage name: com.example.numbertoast\n\nStep 2. Write the text.\n\n\nres/values/strings.xml\n\n&lt;resources&gt;\n    &lt;string name=\"app_name\"&gt;NumberToast&lt;/string&gt;\n    &lt;string name=\"title\"&gt;Add two numbers&lt;/string&gt;\n    &lt;string name=\"hint_first\"&gt;First number&lt;/string&gt;\n    &lt;string name=\"hint_second\"&gt;Second number&lt;/string&gt;\n    &lt;string name=\"add\"&gt;Add&lt;/string&gt;\n    &lt;string name=\"clear\"&gt;Clear&lt;/string&gt;\n    &lt;string name=\"next_number\"&gt;Next number&lt;/string&gt;\n    &lt;string name=\"result_empty\"&gt;Result&lt;/string&gt;\n    &lt;string name=\"error_number\"&gt;Enter a whole number&lt;/string&gt;\n    &lt;string name=\"sum_result\"&gt;Sum = %1$d&lt;/string&gt;\n    &lt;string name=\"number_toast\"&gt;Number %1$d&lt;/string&gt;\n&lt;/resources&gt;\n\nStep 3. Design the screen.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    tools:context=\".MainActivity\"&gt;\n\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"vertical\"\n        android:padding=\"24dp\"&gt;\n\n        &lt;TextView\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/title\"\n            android:textSize=\"24sp\"\n            android:textStyle=\"bold\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etFirst\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:hint=\"@string/hint_first\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"numberSigned\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etSecond\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/hint_second\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"numberSigned\" /&gt;\n\n        &lt;LinearLayout\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:orientation=\"horizontal\"&gt;\n\n            &lt;Button\n                android:id=\"@+id/btnAdd\"\n                android:layout_width=\"0dp\"\n                android:layout_height=\"wrap_content\"\n                android:layout_marginEnd=\"8dp\"\n                android:layout_weight=\"1\"\n                android:text=\"@string/add\" /&gt;\n\n            &lt;Button\n                android:id=\"@+id/btnClear\"\n                android:layout_width=\"0dp\"\n                android:layout_height=\"wrap_content\"\n                android:layout_marginStart=\"8dp\"\n                android:layout_weight=\"1\"\n                android:text=\"@string/clear\" /&gt;\n        &lt;/LinearLayout&gt;\n\n        &lt;TextView\n            android:id=\"@+id/tvResult\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:gravity=\"center\"\n            android:text=\"@string/result_empty\"\n            android:textSize=\"22sp\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnNext\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"32dp\"\n            android:text=\"@string/next_number\" /&gt;\n    &lt;/LinearLayout&gt;\n\n&lt;/LinearLayout&gt;\n\nStep 4. Write the activity. Keep your own package name in the first line.\n\n\nMainActivity.java\n\npackage com.example.numbertoast;\n\nimport android.os.Bundle;\nimport android.widget.Button;\nimport android.widget.EditText;\nimport android.widget.TextView;\nimport android.widget.Toast;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private EditText etFirst;\n    private EditText etSecond;\n    private TextView tvResult;\n    private Toast numberToast;\n    private int number = 0;\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        etFirst = findViewById(R.id.etFirst);\n        etSecond = findViewById(R.id.etSecond);\n        tvResult = findViewById(R.id.tvResult);\n        Button btnAdd = findViewById(R.id.btnAdd);\n        Button btnClear = findViewById(R.id.btnClear);\n        Button btnNext = findViewById(R.id.btnNext);\n\n        btnAdd.setOnClickListener(v -&gt; addNumbers());\n        btnClear.setOnClickListener(v -&gt; clearAll());\n        btnNext.setOnClickListener(v -&gt; showNextNumber());\n    }\n\n    private void addNumbers() {\n        Integer first = readNumber(etFirst);\n        Integer second = readNumber(etSecond);\n        if (first == null || second == null) {\n            return;                                   // an error is already on screen\n        }\n        long sum = (long) first + second;             // long: the sum may not fit in an int\n        String message = getString(R.string.sum_result, sum);\n        tvResult.setText(message);\n        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();\n    }\n\n    /** Returns the number typed in the field, or null after marking the field as wrong. */\n    private Integer readNumber(EditText field) {\n        try {\n            return Integer.parseInt(field.getText().toString().trim());\n        } catch (NumberFormatException e) {           // empty, \"-\", or too large for an int\n            field.setError(getString(R.string.error_number));\n            return null;\n        }\n    }\n\n    private void clearAll() {\n        etFirst.setText(\"\");\n        etSecond.setText(\"\");\n        etFirst.setError(null);\n        etSecond.setError(null);\n        tvResult.setText(R.string.result_empty);\n        etFirst.requestFocus();\n    }\n\n    /** Each tap shows the next natural number: 1, 2, ... 10, then 1 again. */\n    private void showNextNumber() {\n        number = number % 10 + 1;\n        if (numberToast != null) {\n            numberToast.cancel();                     // do not wait for the previous toast\n        }\n        numberToast = Toast.makeText(this,\n                getString(R.string.number_toast, number), Toast.LENGTH_SHORT);\n        numberToast.show();\n    }\n}\n\nStep 5. Run and test. Do not test only the easy case.\n\n\n\n\n\n\n\nInput\nExpected\n\n\n\n\n25 and 17, Add\nSum = 42 on the screen and in a Toast\n\n\nEmpty fields, Add\nAn error on the fields, no crash\n\n\n2147483647 and 1, Add\nSum = 2147483648\n\n\n99999999999 and 1, Add\nAn error on the first field: it is too large for an int\n\n\nNext number, eleven times\n1 to 10, then 1 again\n\n\n\n\n\nSample UI\n\n\n\n\n\n\nAfter Add\n\n\n\n\n\n\n\nAfter the third tap on Next number\n\n\n\n\nYour screenshot: the error on an empty field\n\n\n\nLayout notes: one column with 24dp padding. The two buttons share a row equally. The Toast is drawn by Android and is not part of the layout.\n\n\nResult\nAn Android application that adds two numbers and displays the natural numbers from 1 to 10 using Toast was developed and executed successfully.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#legacy-manual-notes",
+    "href": "experiments/exp02-ui-toast.html#legacy-manual-notes",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Legacy Manual Notes",
+    "text": "Legacy Manual Notes\n\n\n\n\n\n\nNotePrinted manual, experiments 3 and 4\n\n\n\n\n\nThe ten-Toast loop no longer shows ten numbers. The manual shows all ten in one for loop. We ran that loop on Android 16 (API 36). Android accepted five and dropped the others, with this line in Logcat for each one dropped:\nNotificationService: Package has already queued 5 toasts. Not showing more.\nShow one number for each tap, and cancel the previous Toast first.\nsetGravity has no effect. The manual moves the Toast to the top right. Logcat now answers: setGravity() shouldn't be called on text toasts, the values won't be used.\nOther outdated or unsafe code\n\nandroid.support imports do not compile. Use androidx.\ninputType=\"textPersonName\" on a number field opens the wrong keyboard. Use numberSigned.\nparseInt is called without a check, so an empty field closes the app.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp02-ui-toast.html#viva-questions",
+    "href": "experiments/exp02-ui-toast.html#viva-questions",
+    "title": "Experiment 2: User interface and Toast",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhat happens if you forget .show()?\nWhy does parseInt need protection, even with a number keyboard?\nWhy is the sum a long?\nWhen would you choose a Snackbar over a Toast?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nNothing appears, and there is no error message.\nThe field can be empty, hold only a minus sign, or hold a number too large for an int.\nTwo int values can add up to more than an int can hold. The answer would then be wrong without any warning.\nWhen the user should be able to act on the message, for example to undo.\n\n\n\n\nNext: Module 3 explains what happens when an app has more than one screen.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 2: User interface and Toast"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html",
+    "href": "experiments/exp04-layouts-inputs.html",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nRead Module 4 and do both demos. This is the largest app so far, so plan two lab sessions: Part A is the layouts and Part B is the form.\nAfter this experiment you can",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#concept-primer",
+    "href": "experiments/exp04-layouts-inputs.html#concept-primer",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Concept primer",
+    "text": "Concept primer\n\nOne choice or many\n\n\n\n\n\n\n\n\nControl\nThe user can choose\nAsk in Java\n\n\n\n\nRadioButton inside a RadioGroup\nExactly one\ngroup.getCheckedRadioButtonId()\n\n\nCheckBox\nNone, one or several\nbox.isChecked() on each\n\n\n\nThe RadioGroup is what makes the choice single: it clears the old button when a new one is tapped. Radio buttons outside a group do not know about each other, so several can be on together.\ngetCheckedRadioButtonId() returns an ID, not a position. When nothing is chosen it returns -1.\n\n\nOne activity, many layouts\nThe gallery has five layouts to show. Five activities would be five copies of the same code. Instead, one activity receives which layout to show as an extra, as in Experiment 3.\nTurning a layout file into view objects is called inflating. setContentView does it for a whole screen. getLayoutInflater().inflate(layoutId, container, true) does it for one part and puts the result inside container.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#practice-demo",
+    "href": "experiments/exp04-layouts-inputs.html#practice-demo",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Practice demo",
+    "text": "Practice demo\n\nDemo: order a pizza\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:gravity=\"center\"\n    android:orientation=\"vertical\"&gt;\n\n    &lt;RadioGroup\n        android:id=\"@+id/rgSize\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"horizontal\"&gt;\n\n        &lt;RadioButton\n            android:id=\"@+id/rbSmall\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"Small\" /&gt;\n\n        &lt;RadioButton\n            android:id=\"@+id/rbLarge\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"Large\" /&gt;\n    &lt;/RadioGroup&gt;\n\n    &lt;CheckBox\n        android:id=\"@+id/cbCheese\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Extra cheese\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnOrder\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"Order\" /&gt;\n\n    &lt;TextView\n        android:id=\"@+id/tvOrder\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:text=\"\"\n        android:textSize=\"18sp\" /&gt;\n&lt;/LinearLayout&gt;\n\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.widget.CheckBox;\nimport android.widget.RadioButton;\nimport android.widget.RadioGroup;\nimport android.widget.TextView;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        RadioGroup rgSize = findViewById(R.id.rgSize);\n        CheckBox cbCheese = findViewById(R.id.cbCheese);\n        TextView tvOrder = findViewById(R.id.tvOrder);\n\n        findViewById(R.id.btnOrder).setOnClickListener(v -&gt; {\n            int id = rgSize.getCheckedRadioButtonId();\n            if (id == -1) {                       // -1 means nothing is selected\n                tvOrder.setText(\"Choose a size\");\n                return;\n            }\n            RadioButton chosen = findViewById(id);\n            String order = chosen.getText() + \" pizza\";\n            if (cbCheese.isChecked()) {\n                order = order + \" with extra cheese\";\n            }\n            tvOrder.setText(order);\n        });\n    }\n}\n\n\nTap Order before choosing a size. What is printed?\nMove the two radio buttons out of the RadioGroup in the layout, leaving the group empty. Can you now select both?",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#anatomy-and-styling",
+    "href": "experiments/exp04-layouts-inputs.html#anatomy-and-styling",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Anatomy and styling",
+    "text": "Anatomy and styling\n\nThe form\nScrollView  (main)                        a small screen can scroll\n└── LinearLayout, vertical, 24dp padding\n    ├── TextView     style Heading\n    ├── EditText     (etName)\n    ├── EditText     (etEmail)\n    ├── TextView     style Heading\n    ├── RadioGroup   (rgSemester)\n    │   ├── RadioButton (rbSem4)\n    │   └── RadioButton (rbSem6)\n    ├── TextView     style Heading\n    ├── CheckBox     (cbAndroid)\n    ├── CheckBox     (cbWeb)\n    ├── CheckBox     (cbSecurity)\n    ├── Button       (btnSubmit)\n    └── TextView     (tvSummary)          visibility gone until Submit\nA ScrollView can hold one child only, so everything goes into a single LinearLayout inside it.\n\n\nStyling used here\n\n\n\n\n\n\n\n\nTechnique\nWhere\nBenefit\n\n\n\n\nNamed colours\ncolors.xml\nChange the green once\n\n\nstyle=\"@style/Heading\"\nAll headings\nOne edit changes them all\n\n\nbackgroundTint\nOpen registration form button\nThe right way to colour a Material button\n\n\nvisibility=\"gone\"\nSummary box\nTakes no space until it is needed\n\n\n\n\n\nThe five layouts compared\n\n\n\n\n\n\n\nLayout\nWhat to notice when you run it\n\n\n\n\nLinear\nTwo buttons share the row through layout_weight\n\n\nRelative\nCancel is placed from the position of Log in\n\n\nTable\nstretchColumns=\"1\" gives the spare width to the second column\n\n\nFrame\nThe badge is drawn over the photo area, because it comes later in the file\n\n\nAbsolute\nLog in starts at x = 300dp. On a 411dp wide phone it fits; on a 320dp one most of it is off the screen\n\n\n\n\n\n\n\n\n\nWarning⚠️ Common mistakes\n\n\n\n\nCounting columns from 1. In stretchColumns, the first column is 0.\nRadio buttons without IDs. The group cannot tell them apart properly. Give each one an android:id.\nfindViewById(-1). Check for -1 before looking for the chosen radio button, or you use a null object.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#full-app-bridge",
+    "href": "experiments/exp04-layouts-inputs.html#full-app-bridge",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Full-app bridge",
+    "text": "Full-app bridge\nYou now have every part of a typical user interface: several screens, a form, checking, and shared styles. The form still forgets everything when it closes. Storing the registration is the next large step.\nLook at how submit() is arranged: it returns early at the first problem, and only the last lines handle valid data. When you add a database later, one line there will change.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#lab-record",
+    "href": "experiments/exp04-layouts-inputs.html#lab-record",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Lab Record",
+    "text": "Lab Record\n\nFill this in as you work. What you type is copied into the record below and saved in this browser only. On a shared lab computer, download or print your record, then press Clear.\n\n\n\n\n\n\n\nDetail\nSuggested value\n\n\n\n\nProject name\nRegistrationForm\n\n\nPackage name\ncom.example.registrationform\n\n\nMinimum SDK\nAPI 24 (Android 7.0)\n\n\nTarget SDK\nAPI 36 (Android 16)\n\n\nLauncher activity\nMainActivity\n\n\nSecondary activities\nLayoutDemoActivity, RegistrationActivity\n\n\nStudent name\n\n\n\nRoll number\n\n\n\nExecution date\n\n\n\n\n\n\n\n\n\n\n\n\n\nExp. No.\n4\n\n\nDate\n\n\n\nTitle\nLayouts and a registration form\n\n\n\n\n\nAim\nTo develop an Android application that demonstrates Linear, Relative, Table, Absolute and Frame layouts, and a registration form using TextView, EditText, Button, RadioGroup, RadioButton and CheckBox.\n\n\nProcedure\n\nPart A: Layout gallery\nStep 1. Create the project. New Project → Empty Views Activity, language Java.\n\nName: RegistrationForm\nPackage name: com.example.registrationform\n\nStep 2. Add two activities with New → Activity → Empty Views Activity: LayoutDemoActivity and RegistrationActivity.\nStep 3. Write the text.\n\n\nres/values/strings.xml\n\n&lt;resources&gt;\n    &lt;string name=\"app_name\"&gt;RegistrationForm&lt;/string&gt;\n    &lt;string name=\"gallery_title\"&gt;Layout gallery&lt;/string&gt;\n    &lt;string name=\"linear\"&gt;LinearLayout&lt;/string&gt;\n    &lt;string name=\"relative\"&gt;RelativeLayout&lt;/string&gt;\n    &lt;string name=\"table\"&gt;TableLayout&lt;/string&gt;\n    &lt;string name=\"frame\"&gt;FrameLayout&lt;/string&gt;\n    &lt;string name=\"absolute\"&gt;AbsoluteLayout (deprecated)&lt;/string&gt;\n    &lt;string name=\"open_form\"&gt;Open registration form&lt;/string&gt;\n    &lt;string name=\"user_name\"&gt;User name&lt;/string&gt;\n    &lt;string name=\"password\"&gt;Password&lt;/string&gt;\n    &lt;string name=\"login\"&gt;Log in&lt;/string&gt;\n    &lt;string name=\"cancel\"&gt;Cancel&lt;/string&gt;\n    &lt;string name=\"badge\"&gt;NEW&lt;/string&gt;\n    &lt;string name=\"photo\"&gt;Photo area&lt;/string&gt;\n    &lt;string name=\"form_title\"&gt;Student registration&lt;/string&gt;\n    &lt;string name=\"hint_name\"&gt;Full name&lt;/string&gt;\n    &lt;string name=\"hint_email\"&gt;Email&lt;/string&gt;\n    &lt;string name=\"semester\"&gt;Semester&lt;/string&gt;\n    &lt;string name=\"sem4\"&gt;Semester 4&lt;/string&gt;\n    &lt;string name=\"sem6\"&gt;Semester 6&lt;/string&gt;\n    &lt;string name=\"interests\"&gt;Interests&lt;/string&gt;\n    &lt;string name=\"android\"&gt;Android&lt;/string&gt;\n    &lt;string name=\"web\"&gt;Web&lt;/string&gt;\n    &lt;string name=\"security\"&gt;Cyber security&lt;/string&gt;\n    &lt;string name=\"submit\"&gt;Submit&lt;/string&gt;\n    &lt;string name=\"error_name\"&gt;Enter your name&lt;/string&gt;\n    &lt;string name=\"error_email\"&gt;Enter a valid email address&lt;/string&gt;\n    &lt;string name=\"error_semester\"&gt;Select a semester&lt;/string&gt;\n    &lt;string name=\"none\"&gt;none&lt;/string&gt;\n    &lt;string name=\"summary\"&gt;%1$s\\n%2$s\\n%3$s\\nInterests: %4$s&lt;/string&gt;\n&lt;/resources&gt;\n\nStep 4. Add colours and a style. If colors.xml already has black and white, keep them. Create styles.xml with New → Values Resource File.\n\n\nres/values/colors.xml\n\n&lt;resources&gt;\n    &lt;color name=\"lab_green\"&gt;#0B6E4F&lt;/color&gt;\n    &lt;color name=\"lab_blue\"&gt;#1F4E79&lt;/color&gt;\n    &lt;color name=\"lab_pale\"&gt;#D6E4F0&lt;/color&gt;\n    &lt;color name=\"lab_ink\"&gt;#14213D&lt;/color&gt;\n&lt;/resources&gt;\n\n\n\nres/values/styles.xml\n\n&lt;resources&gt;\n    &lt;!-- One place to change how every heading in the app looks. --&gt;\n    &lt;style name=\"Heading\"&gt;\n        &lt;item name=\"android:layout_width\"&gt;wrap_content&lt;/item&gt;\n        &lt;item name=\"android:layout_height\"&gt;wrap_content&lt;/item&gt;\n        &lt;item name=\"android:layout_marginTop\"&gt;16dp&lt;/item&gt;\n        &lt;item name=\"android:textSize\"&gt;20sp&lt;/item&gt;\n        &lt;item name=\"android:textStyle\"&gt;bold&lt;/item&gt;\n    &lt;/style&gt;\n&lt;/resources&gt;\n\nStep 5. Design the menu screen.\n\n\nres/layout/activity_main.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    tools:context=\".MainActivity\"&gt;\n\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"vertical\"\n        android:padding=\"24dp\"&gt;\n\n        &lt;TextView\n            style=\"@style/Heading\"\n            android:text=\"@string/gallery_title\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnLinear\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/linear\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnRelative\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/relative\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnTable\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/table\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnFrame\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/frame\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnAbsolute\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/absolute\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnForm\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"24dp\"\n            android:backgroundTint=\"@color/lab_green\"\n            android:text=\"@string/open_form\"\n            android:textColor=\"@android:color/white\" /&gt;\n    &lt;/LinearLayout&gt;\n\n&lt;/LinearLayout&gt;\n\nStep 6. Create the five layouts. For each, right-click res/layout and choose New → Layout Resource File.\n\n\nres/layout/layout_linear.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:orientation=\"vertical\"\n    android:padding=\"24dp\"&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etUser\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:hint=\"@string/user_name\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"text\" /&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etPassword\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:hint=\"@string/password\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"textPassword\" /&gt;\n\n    &lt;!-- 0dp width + equal weights = two buttons of equal width --&gt;\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"horizontal\"&gt;\n\n        &lt;Button\n            android:layout_width=\"0dp\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginEnd=\"8dp\"\n            android:layout_weight=\"1\"\n            android:text=\"@string/login\" /&gt;\n\n        &lt;Button\n            android:layout_width=\"0dp\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginStart=\"8dp\"\n            android:layout_weight=\"1\"\n            android:text=\"@string/cancel\" /&gt;\n    &lt;/LinearLayout&gt;\n\n&lt;/LinearLayout&gt;\n\n\n\nres/layout/layout_relative.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;RelativeLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:padding=\"24dp\"&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etUser\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:layout_alignParentTop=\"true\"\n        android:hint=\"@string/user_name\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"text\" /&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etPassword\"\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:layout_below=\"@id/etUser\"\n        android:hint=\"@string/password\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"textPassword\" /&gt;\n\n    &lt;Button\n        android:id=\"@+id/btnLogin\"\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_below=\"@id/etPassword\"\n        android:layout_alignParentEnd=\"true\"\n        android:text=\"@string/login\" /&gt;\n\n    &lt;Button\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_below=\"@id/etPassword\"\n        android:layout_marginEnd=\"8dp\"\n        android:layout_toStartOf=\"@id/btnLogin\"\n        android:text=\"@string/cancel\" /&gt;\n\n&lt;/RelativeLayout&gt;\n\n\n\nres/layout/layout_table.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;TableLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    android:padding=\"24dp\"\n    android:stretchColumns=\"1\"&gt;\n\n    &lt;TableRow&gt;\n\n        &lt;TextView\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginEnd=\"16dp\"\n            android:text=\"@string/user_name\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etUser\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/user_name\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"text\" /&gt;\n    &lt;/TableRow&gt;\n\n    &lt;TableRow&gt;\n\n        &lt;TextView\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginEnd=\"16dp\"\n            android:text=\"@string/password\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etPassword\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/password\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"textPassword\" /&gt;\n    &lt;/TableRow&gt;\n\n    &lt;TableRow&gt;\n\n        &lt;!-- one button across both columns --&gt;\n        &lt;Button\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:layout_span=\"2\"\n            android:text=\"@string/login\" /&gt;\n    &lt;/TableRow&gt;\n\n&lt;/TableLayout&gt;\n\n\n\nres/layout/layout_frame.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;FrameLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"240dp\"\n    android:layout_margin=\"24dp\"&gt;\n\n    &lt;!-- children are drawn in order, each on top of the one before --&gt;\n    &lt;TextView\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"match_parent\"\n        android:background=\"@color/lab_pale\"\n        android:gravity=\"center\"\n        android:text=\"@string/photo\"\n        android:textColor=\"@color/lab_ink\" /&gt;\n\n    &lt;TextView\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_gravity=\"top|end\"\n        android:layout_margin=\"12dp\"\n        android:background=\"@color/lab_green\"\n        android:padding=\"8dp\"\n        android:text=\"@string/badge\"\n        android:textColor=\"@android:color/white\" /&gt;\n\n&lt;/FrameLayout&gt;\n\n\n\nres/layout/layout_absolute.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;!-- Deprecated since API 3. Shown only so that you can see what goes wrong. --&gt;\n&lt;AbsoluteLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"&gt;\n\n    &lt;EditText\n        android:id=\"@+id/etUser\"\n        android:layout_width=\"200dp\"\n        android:layout_height=\"wrap_content\"\n        android:layout_x=\"180dp\"\n        android:layout_y=\"30dp\"\n        android:hint=\"@string/user_name\"\n        android:importantForAutofill=\"no\"\n        android:inputType=\"text\" /&gt;\n\n    &lt;Button\n        android:layout_width=\"wrap_content\"\n        android:layout_height=\"wrap_content\"\n        android:layout_x=\"300dp\"\n        android:layout_y=\"120dp\"\n        android:text=\"@string/login\" /&gt;\n\n&lt;/AbsoluteLayout&gt;\n\nStep 7. Create the screen that shows them.\n\n\nres/layout/activity_layout_demo.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;FrameLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    tools:context=\".LayoutDemoActivity\" /&gt;\n\n\n\nLayoutDemoActivity.java\n\npackage com.example.registrationform;\n\nimport android.os.Bundle;\nimport android.widget.FrameLayout;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class LayoutDemoActivity extends AppCompatActivity {\n\n    public static final String EXTRA_LAYOUT = \"com.example.registrationform.LAYOUT\";\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_layout_demo);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        FrameLayout container = findViewById(R.id.main);\n        int layoutId = getIntent().getIntExtra(EXTRA_LAYOUT, R.layout.layout_linear);\n        getLayoutInflater().inflate(layoutId, container, true);\n    }\n}\n\nStep 8. Write the menu activity.\n\n\nMainActivity.java\n\npackage com.example.registrationform;\n\nimport android.content.Intent;\nimport android.os.Bundle;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        findViewById(R.id.btnLinear).setOnClickListener(v -&gt; openDemo(R.layout.layout_linear));\n        findViewById(R.id.btnRelative).setOnClickListener(v -&gt; openDemo(R.layout.layout_relative));\n        findViewById(R.id.btnTable).setOnClickListener(v -&gt; openDemo(R.layout.layout_table));\n        findViewById(R.id.btnFrame).setOnClickListener(v -&gt; openDemo(R.layout.layout_frame));\n        findViewById(R.id.btnAbsolute).setOnClickListener(v -&gt; openDemo(R.layout.layout_absolute));\n        findViewById(R.id.btnForm).setOnClickListener(v -&gt;\n                startActivity(new Intent(this, RegistrationActivity.class)));\n    }\n\n    /** One activity shows every layout; the extra says which one. */\n    private void openDemo(int layoutId) {\n        Intent intent = new Intent(this, LayoutDemoActivity.class);\n        intent.putExtra(LayoutDemoActivity.EXTRA_LAYOUT, layoutId);\n        startActivity(intent);\n    }\n}\n\nStep 9. Run. Open each layout, turn the phone, and note what changes.\n\n\nPart B: Registration form\nStep 10. Design the form.\n\n\nres/layout/activity_registration.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;ScrollView xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    android:id=\"@+id/main\"\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"match_parent\"\n    tools:context=\".RegistrationActivity\"&gt;\n\n    &lt;LinearLayout\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:orientation=\"vertical\"\n        android:padding=\"24dp\"&gt;\n\n        &lt;TextView\n            style=\"@style/Heading\"\n            android:text=\"@string/form_title\"\n            android:textColor=\"@color/lab_green\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etName\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/hint_name\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"textPersonName|textCapWords\" /&gt;\n\n        &lt;EditText\n            android:id=\"@+id/etEmail\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:hint=\"@string/hint_email\"\n            android:importantForAutofill=\"no\"\n            android:inputType=\"textEmailAddress\" /&gt;\n\n        &lt;TextView\n            style=\"@style/Heading\"\n            android:text=\"@string/semester\" /&gt;\n\n        &lt;RadioGroup\n            android:id=\"@+id/rgSemester\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:orientation=\"horizontal\"&gt;\n\n            &lt;RadioButton\n                android:id=\"@+id/rbSem4\"\n                android:layout_width=\"wrap_content\"\n                android:layout_height=\"wrap_content\"\n                android:text=\"@string/sem4\" /&gt;\n\n            &lt;RadioButton\n                android:id=\"@+id/rbSem6\"\n                android:layout_width=\"wrap_content\"\n                android:layout_height=\"wrap_content\"\n                android:text=\"@string/sem6\" /&gt;\n        &lt;/RadioGroup&gt;\n\n        &lt;TextView\n            style=\"@style/Heading\"\n            android:text=\"@string/interests\" /&gt;\n\n        &lt;CheckBox\n            android:id=\"@+id/cbAndroid\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/android\" /&gt;\n\n        &lt;CheckBox\n            android:id=\"@+id/cbWeb\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/web\" /&gt;\n\n        &lt;CheckBox\n            android:id=\"@+id/cbSecurity\"\n            android:layout_width=\"wrap_content\"\n            android:layout_height=\"wrap_content\"\n            android:text=\"@string/security\" /&gt;\n\n        &lt;Button\n            android:id=\"@+id/btnSubmit\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:text=\"@string/submit\" /&gt;\n\n        &lt;TextView\n            android:id=\"@+id/tvSummary\"\n            android:layout_width=\"match_parent\"\n            android:layout_height=\"wrap_content\"\n            android:layout_marginTop=\"16dp\"\n            android:background=\"@color/lab_pale\"\n            android:padding=\"16dp\"\n            android:textColor=\"@color/lab_ink\"\n            android:visibility=\"gone\" /&gt;\n    &lt;/LinearLayout&gt;\n\n&lt;/ScrollView&gt;\n\nStep 11. Write the form activity.\n\n\nRegistrationActivity.java\n\npackage com.example.registrationform;\n\nimport android.os.Bundle;\nimport android.text.TextUtils;\nimport android.util.Patterns;\nimport android.view.View;\nimport android.widget.CheckBox;\nimport android.widget.EditText;\nimport android.widget.RadioButton;\nimport android.widget.RadioGroup;\nimport android.widget.TextView;\nimport android.widget.Toast;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class RegistrationActivity extends AppCompatActivity {\n\n    private EditText etName;\n    private EditText etEmail;\n    private RadioGroup rgSemester;\n    private TextView tvSummary;\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_registration);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        etName = findViewById(R.id.etName);\n        etEmail = findViewById(R.id.etEmail);\n        rgSemester = findViewById(R.id.rgSemester);\n        tvSummary = findViewById(R.id.tvSummary);\n        findViewById(R.id.btnSubmit).setOnClickListener(v -&gt; submit());\n    }\n\n    private void submit() {\n        String name = etName.getText().toString().trim();\n        String email = etEmail.getText().toString().trim();\n        int semesterId = rgSemester.getCheckedRadioButtonId();\n\n        if (name.isEmpty()) {\n            etName.setError(getString(R.string.error_name));\n            etName.requestFocus();\n            return;\n        }\n        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {\n            etEmail.setError(getString(R.string.error_email));\n            etEmail.requestFocus();\n            return;\n        }\n        if (semesterId == -1) {\n            Toast.makeText(this, R.string.error_semester, Toast.LENGTH_SHORT).show();\n            return;\n        }\n\n        RadioButton semester = findViewById(semesterId);\n        tvSummary.setText(getString(R.string.summary,\n                name, email, semester.getText(), selectedInterests()));\n        tvSummary.setVisibility(View.VISIBLE);\n    }\n\n    private String selectedInterests() {\n        List&lt;String&gt; chosen = new ArrayList&lt;&gt;();\n        for (int id : new int[]{R.id.cbAndroid, R.id.cbWeb, R.id.cbSecurity}) {\n            CheckBox box = findViewById(id);\n            if (box.isChecked()) {\n                chosen.add(box.getText().toString());\n            }\n        }\n        return chosen.isEmpty() ? getString(R.string.none) : TextUtils.join(\", \", chosen);\n    }\n}\n\nStep 12. Run and test.\n\n\n\nInput\nExpected\n\n\n\n\nEverything empty, Submit\nAn error on the name field\n\n\nEmail anu, Submit\nAn error on the email field\n\n\nNo semester, Submit\nToast: Select a semester\n\n\nAll correct, two interests\nA summary listing both\n\n\nAll correct, no interests\nA summary ending Interests: none\n\n\n\n\n\n\nSample UI\n\n\n\n\n\n\nMenu\n\n\n\n\n\n\n\nLinearLayout\n\n\n\n\n\n\n\nRelativeLayout\n\n\n\n\n\n\n\n\n\nTableLayout\n\n\n\n\n\n\n\nFrameLayout\n\n\n\n\n\n\n\nAbsoluteLayout\n\n\n\n\n\n\n\n\n\nRegistration form\n\n\n\n\nYour screenshot: the form with your own details\n\n\n\nLayout notes: the form scrolls, so it also works on a small screen or with the phone turned.\n\n\nResult\nAn Android application demonstrating Linear, Relative, Table, Absolute and Frame layouts, and a registration form using RadioGroup, RadioButton and CheckBox, was developed and executed successfully.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#legacy-manual-notes",
+    "href": "experiments/exp04-layouts-inputs.html#legacy-manual-notes",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Legacy Manual Notes",
+    "text": "Legacy Manual Notes\n\n\n\n\n\n\nNotePrinted manual, experiments 7 and 8\n\n\n\n\n\n\nfill_parent is the old name of match_parent.\nAbsoluteLayout is still in the syllabus, so it is included. It is deprecated, and you should not use it in a project.\nThe manual’s colour check boxes carry layout_constraint… attributes inside a LinearLayout. The parent ignores them. Constraints work only on direct children of a ConstraintLayout.\ntextSize=\"20dp\" ignores the user’s text size setting. Use sp.\nThe manual looks up the chosen radio button before it checks for -1. Check first.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/exp04-layouts-inputs.html#viva-questions",
+    "href": "experiments/exp04-layouts-inputs.html#viva-questions",
+    "title": "Experiment 4: Layouts and input controls",
+    "section": "Viva questions",
+    "text": "Viva questions\n\nWhy must radio buttons be inside a RadioGroup?\nWhat does getCheckedRadioButtonId() return when nothing is chosen?\nWhat is the difference between gone and invisible?\nWhy does AbsoluteLayout fail on different phones?\nWhy is the width 0dp when layout_weight is used?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nThe group allows only one of them to be on at a time.\n-1.\ngone takes no space. invisible leaves an empty gap.\nIts positions are fixed, so views fall off a narrow screen or leave gaps on a wide one.\nSo that the width comes from the weight alone, not from the length of the text.",
+    "crumbs": [
+      "Experiments",
+      "Experiment 4: Layouts and input controls"
+    ]
+  },
+  {
+    "objectID": "experiments/index.html",
+    "href": "experiments/index.html",
+    "title": "All experiments",
+    "section": "",
+    "text": "New experiments are added here through the semester. Read the matching module first.\n\n\n\n\n\n\nExperiment\n\n\n\nOutcome\n\n\n\nHours\n\n\n\nWeeks\n\n\n\n\n\n\n\n\nExperiment 1: Environment, virtual device and first app\n\n\nCO1\n\n\n8\n\n\n1–3\n\n\n\n\n\n\nExperiment 2: User interface and Toast\n\n\nCO2\n\n\n2\n\n\n3–4\n\n\n\n\n\n\nExperiment 3: Intents and data passing\n\n\nCO2\n\n\n3\n\n\n4–5\n\n\n\n\n\n\nExperiment 4: Layouts and input controls\n\n\nCO2\n\n\n5\n\n\n5–6\n\n\n\n\n\n\nNo matching items\n\nEvery experiment page has the same parts, in this order:\n\nConcept primer: the ideas you need, before any code.\nPractice demos: one or two small drills in your Playground project.\nAnatomy and styling: how the screen is built, and what usually goes wrong.\nFull-app bridge: where this fits in a complete app.\nLab record: aim, procedure, sample UI and result, with a card you fill in.\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Experiments",
+      "All experiments"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html",
+    "href": "modules/01-app-anatomy.html",
+    "title": "Module 1: How an Android app is put together",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nYou need only Java classes and methods from Semester 4. This module has no typing: read it before the first lab hour, then do Experiment 1.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#the-idea",
+    "href": "modules/01-app-anatomy.html#the-idea",
+    "title": "Module 1: How an Android app is put together",
+    "section": "The idea",
+    "text": "The idea\nA Java program you wrote earlier starts at main() and runs to the end. An Android app has no main() for you to write. Android starts the app, shows one of its screens, and calls your code when something happens: the screen opens, a button is tapped, the phone is turned.\nSo an app is a set of parts that Android picks up when it needs them. Four parts are in every app:\n\n\n\n\n\n\n\n\nPart\nWhat it is\nWhere it lives\n\n\n\n\nActivity\nOne screen, and the Java code behind it\napp/src/main/java/…/MainActivity.java\n\n\nLayout\nWhat that screen looks like, written in XML\napp/src/main/res/layout/activity_main.xml\n\n\nResources\nText, colours, sizes and images, kept outside the code\napp/src/main/res/\n\n\nManifest\nThe list Android reads to know what the app contains\napp/src/main/AndroidManifest.xml\n\n\n\nXML is a way of writing structured data with tags, like HTML. In Android, one tag usually means one thing on the screen.\n\n\n\n\n\n\nTip🧠 Analogy: a stage play\n\n\n\nThe manifest is the printed programme: it lists the scenes and says which comes first. Each activity is a scene. The layout is the set on the stage, and resources are the props cupboard. Android is the stage manager who decides when a scene begins and ends.\nWhere the analogy stops: the audience can walk back to an earlier scene at any time by pressing Back.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#how-the-parts-find-each-other",
+    "href": "modules/01-app-anatomy.html#how-the-parts-find-each-other",
+    "title": "Module 1: How an Android app is put together",
+    "section": "How the parts find each other",
+    "text": "How the parts find each other\n\nThe user taps the app’s icon.\nAndroid opens the manifest and looks for the activity marked MAIN and LAUNCHER.\nAndroid creates that activity and calls its onCreate() method.\nonCreate() calls setContentView(R.layout.activity_main), which loads the layout file.\nThe layout asks for its text and colours by name, such as @string/message.\n\n\n\n\n\n\nflowchart LR\n  A[Icon tap] --&gt; B[Manifest]\n  B --&gt; C[MainActivity.onCreate]\n  C --&gt; D[activity_main.xml]\n  D --&gt; E[strings, colours, images]\n\n\n From icon tap to first screen",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#the-r-class-names-for-resources",
+    "href": "modules/01-app-anatomy.html#the-r-class-names-for-resources",
+    "title": "Module 1: How an Android app is put together",
+    "section": "The R class: names for resources",
+    "text": "The R class: names for resources\nWhen you build the app, Android Studio gives every resource an ID number and writes the numbers into a class called R. You never edit R. You use it in two ways:\n\n\n\nYou are writing\nYou refer to a text called message as\n\n\n\n\nXML\n@string/message\n\n\nJava\nR.string.message\n\n\n\nThe same pattern works for every kind: @color/lab_green and R.color.lab_green, @layout/… and R.layout.….\nOne symbol needs care. @+id/tvMessage creates an ID, and @id/tvMessage uses one that exists.\n\n\n\n\n\n\nWarning⚠️ When R turns red\n\n\n\nIf R is red in Android Studio, a resource file almost always has an error, so R could not be built. Look for the mistake in your XML. Do not accept the suggestion to import android.R: that is Android’s own resource list, not yours.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#gradle-sdk-and-api-levels",
+    "href": "modules/01-app-anatomy.html#gradle-sdk-and-api-levels",
+    "title": "Module 1: How an Android app is put together",
+    "section": "Gradle, SDK and API levels",
+    "text": "Gradle, SDK and API levels\nGradle is the tool that turns your folders into an installable file, called an APK. Its settings for your app are in app/build.gradle.kts.\nThe SDK (Software Development Kit) is the set of Android libraries your code is compiled against. Each Android version has a number called its API level; Android 16 is API 36. Three settings use that number:\n\n\n\n\n\n\n\n\nSetting\nQuestion it answers\nUsed in this lab\n\n\n\n\nminSdk\nWhat is the oldest Android that may install this app?\n24 (Android 7.0)\n\n\ntargetSdk\nWhich Android version did you test the app for?\n36 (Android 16)\n\n\ncompileSdk\nWhich library version does the compiler see?\n36\n\n\n\nIf your lab has a different version installed, use that and write it in your record.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#practice-demos",
+    "href": "modules/01-app-anatomy.html#practice-demos",
+    "title": "Module 1: How an Android app is put together",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: read a manifest\nFind the answers in this file. Do not run anything.\n\n\nAndroidManifest.xml\n\n&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n&lt;manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"&gt;\n\n    &lt;application\n        android:allowBackup=\"true\"\n        android:label=\"@string/app_name\"\n        android:supportsRtl=\"true\"\n        android:theme=\"@style/Theme.Lab\"&gt;\n        &lt;activity\n            android:name=\".MainActivity\"\n            android:exported=\"true\"&gt;\n            &lt;intent-filter&gt;\n                &lt;action android:name=\"android.intent.action.MAIN\" /&gt;\n                &lt;category android:name=\"android.intent.category.LAUNCHER\" /&gt;\n            &lt;/intent-filter&gt;\n        &lt;/activity&gt;\n        &lt;activity\n            android:name=\".ResultActivity\"\n            android:exported=\"false\" /&gt;\n    &lt;/application&gt;\n\n&lt;/manifest&gt;\n\n\nHow many screens does the app have?\nWhich one opens first, and which line tells you?\nWhere is the app’s name actually written?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nTwo: MainActivity and ResultActivity.\nMainActivity. Its intent-filter contains MAIN and LAUNCHER.\nIn res/values/strings.xml, under the name app_name. The manifest only points to it.\n\n\n\n\n\n\nDemo 2: follow a name\nA layout contains android:text=\"@string/greeting\", and the app shows Welcome.\n\nWhich file holds the word Welcome?\nWrite the line in that file.\nHow would Java code refer to the same text?\n\n\n\n\n\n\n\nNoteAnswers\n\n\n\n\n\n\nres/values/strings.xml\n&lt;string name=\"greeting\"&gt;Welcome&lt;/string&gt;\nR.string.greeting, for example tvTitle.setText(R.string.greeting);",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/01-app-anatomy.html#next",
+    "href": "modules/01-app-anatomy.html#next",
+    "title": "Module 1: How an Android app is put together",
+    "section": "Next",
+    "text": "Next\nYou know what the parts are. In Experiment 1 you create them and watch them run.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 1: How an Android app is put together"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html",
+    "href": "modules/03-activities-intents.html",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "",
+    "text": "NoteBefore you start\n\n\n\nFinish Experiment 2. You should be comfortable with findViewById and click listeners.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html#the-lifecycle",
+    "href": "modules/03-activities-intents.html#the-lifecycle",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "The lifecycle",
+    "text": "The lifecycle\nA phone has little memory and many apps. Android therefore creates, pauses and destroys your activities by itself, and calls a method each time so that you can react. This sequence is the activity lifecycle.\n\n\n\n\n\nflowchart LR\n  A[onCreate] --&gt; B[onStart] --&gt; C[onResume] --&gt; D([Screen in use])\n  D --&gt; E[onPause] --&gt; F[onStop] --&gt; G[onDestroy]\n  F --&gt;|user returns| B\n\n\n The main lifecycle calls \n\n\n\n\n\n\n\n\n\n\n\nMethod\nWhen it is called\nTypical use\n\n\n\n\nonCreate\nThe activity object is made\nLoad the layout, find views\n\n\nonStart, onResume\nThe screen appears, then accepts touches\nRefresh what is shown\n\n\nonPause, onStop\nSomething covers the screen, then hides it\nSave unsaved work\n\n\nonDestroy\nThe activity is being removed\nRelease what is left\n\n\n\nTurning the phone destroys the activity and creates a new one, because the new shape may need a different layout. Every ordinary field in the class goes back to its starting value.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html#the-back-stack",
+    "href": "modules/03-activities-intents.html#the-back-stack",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "The back stack",
+    "text": "The back stack\nOpened activities are kept in a pile called the back stack. Opening a screen puts it on top. Pressing Back removes the top one and shows the one below.\nTo close the current screen from code, call finish().\n\n\n\n\n\n\nWarning⚠️ Do not go back by going forward\n\n\n\nA Back button that starts MainActivity again does not return to the old screen. It puts a second MainActivity on the pile. The user then has to press Back several times to leave the app. Use finish().",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html#intents",
+    "href": "modules/03-activities-intents.html#intents",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "Intents",
+    "text": "Intents\nAn activity never creates another activity with new. It gives Android a request, called an intent, and Android does the creating.\n\n\n\n\n\n\n\n\nKind\nYou say\nExample\n\n\n\n\nExplicit\nExactly which class to open\nOpen my ResultActivity\n\n\nImplicit\nWhat you want done\nShow this number in any dialler\n\n\n\nData travels inside the intent as extras: named values that you put in with putExtra and read back with a matching method.\n\n\n\n\n\n\nTip🧠 Analogy: a courier parcel\n\n\n\nAn explicit intent is a parcel with a name and address. An implicit intent says “any plumber, please”. Extras are the contents, each with a label. The receiver must look for the same label, spelled the same way, or finds nothing.\n\n\n\n\n\n\n\n\n\nYou put in\nYou read with\n\n\n\n\nputExtra(\"NAME\", \"Anu\")\ngetStringExtra(\"NAME\"), which gives null if missing\n\n\nputExtra(\"AGE\", 19)\ngetIntExtra(\"AGE\", 0), which gives 0 if missing",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html#practice-demos",
+    "href": "modules/03-activities-intents.html#practice-demos",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "Practice demos",
+    "text": "Practice demos\n\nDemo 1: watch the lifecycle\nUse the Playground project and any layout that has a root with the ID main.\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.util.Log;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private static final String TAG = \"Lifecycle\";\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        Log.d(TAG, \"onCreate\");\n    }\n\n    @Override\n    protected void onStart() {\n        super.onStart();\n        Log.d(TAG, \"onStart\");\n    }\n\n    @Override\n    protected void onResume() {\n        super.onResume();\n        Log.d(TAG, \"onResume\");\n    }\n\n    @Override\n    protected void onPause() {\n        super.onPause();\n        Log.d(TAG, \"onPause\");\n    }\n\n    @Override\n    protected void onStop() {\n        super.onStop();\n        Log.d(TAG, \"onStop\");\n    }\n\n    @Override\n    protected void onDestroy() {\n        super.onDestroy();\n        Log.d(TAG, \"onDestroy\");\n    }\n}\n\nOpen Logcat, type tag:Lifecycle in the filter, then do each action and write down what appears.\n\n\n\nAction\nCalls you see\n\n\n\n\nOpen the app\n\n\n\nTurn the phone\n\n\n\nPress Home\n\n\n\n\n\n\n\n\n\n\nNoteWhat you should see\n\n\n\n\n\n\nOpen: onCreate, onStart, onResume\nTurn: onPause, onStop, onDestroy, then onCreate, onStart, onResume\nHome: onPause, onStop. The activity still exists.\n\n\n\n\n\n\nDemo 2: survive a rotation\nRun the tap counter from Module 2, tap a few times and turn the phone. The count returns to 0.\nThe cure is onSaveInstanceState. Android calls it before destroying the screen and gives you a Bundle, a small box of named values. The same box arrives in the next onCreate.\n\n\nMainActivity.java\n\npackage com.example.playground;\n\nimport android.os.Bundle;\nimport android.widget.Button;\nimport android.widget.TextView;\n\nimport androidx.activity.EdgeToEdge;\nimport androidx.appcompat.app.AppCompatActivity;\nimport androidx.core.graphics.Insets;\nimport androidx.core.view.ViewCompat;\nimport androidx.core.view.WindowInsetsCompat;\n\npublic class MainActivity extends AppCompatActivity {\n\n    private static final String KEY_COUNT = \"count\";\n    private int count = 0;\n\n    @Override\n    protected void onCreate(Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        // Generated by Android Studio: keep content clear of the system bars.\n        EdgeToEdge.enable(this);\n        setContentView(R.layout.activity_main);\n        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -&gt; {\n            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());\n            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);\n            return insets;\n        });\n\n        TextView tvCount = findViewById(R.id.tvCount);\n        Button btnAdd = findViewById(R.id.btnAdd);\n\n        if (savedInstanceState != null) {             // null on the very first start\n            count = savedInstanceState.getInt(KEY_COUNT);\n        }\n        tvCount.setText(String.valueOf(count));\n\n        btnAdd.setOnClickListener(v -&gt; {\n            count = count + 1;\n            tvCount.setText(String.valueOf(count));\n        });\n    }\n\n    @Override\n    protected void onSaveInstanceState(Bundle outState) {\n        super.onSaveInstanceState(outState);\n        outState.putInt(KEY_COUNT, count);\n    }\n}\n\nTap three times and turn the phone. The count stays at 3.\nThis box is only for the state of a screen. It does not keep data after the user closes the app. Saving data for good is a later topic.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "modules/03-activities-intents.html#next",
+    "href": "modules/03-activities-intents.html#next",
+    "title": "Module 3: Activities, lifecycle and intents",
+    "section": "Next",
+    "text": "Next\nExperiment 3 sends a name and a number from one screen to another.",
+    "crumbs": [
+      "Experiments",
+      "Concept modules",
+      "Module 3: Activities, lifecycle and intents"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html",
+    "href": "reference/attributes.html",
+    "title": "Android attributes cheat sheet",
+    "section": "",
+    "text": "All names below start with android: unless they show app:.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#size-and-position",
+    "href": "reference/attributes.html#size-and-position",
+    "title": "Android attributes cheat sheet",
+    "section": "Size and position",
+    "text": "Size and position\n\n\n\n\n\n\n\n\nAttribute\nValues\nNotes\n\n\n\n\nlayout_width, layout_height\nmatch_parent, wrap_content, 48dp, 0dp\nCompulsory. 0dp means “decided by weight or constraints”\n\n\nlayout_margin, layout_marginTop, layout_marginStart …\n16dp\nSpace outside the view\n\n\npadding, paddingTop, paddingStart …\n16dp\nSpace inside the view\n\n\ngravity\ncenter, end, center_vertical\nPlaces the content\n\n\nlayout_gravity\nsame\nPlaces the view in a LinearLayout or FrameLayout\n\n\nvisibility\nvisible, invisible, gone\ninvisible keeps its space, gone does not\n\n\n\nUse Start and End, not Left and Right. They swap sides in right-to-left languages such as Arabic.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#identity",
+    "href": "reference/attributes.html#identity",
+    "title": "Android attributes cheat sheet",
+    "section": "Identity",
+    "text": "Identity\n\n\n\nWritten\nMeaning\n\n\n\n\nid=\"@+id/btnAdd\"\nCreate the ID btnAdd\n\n\n@id/btnAdd\nRefer to an existing ID\n\n\nR.id.btnAdd\nThe same ID in Java\n\n\n\nThis portal starts each ID with the type of view: tv TextView, et EditText, btn Button, rg RadioGroup, rb RadioButton, cb CheckBox.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#text",
+    "href": "reference/attributes.html#text",
+    "title": "Android attributes cheat sheet",
+    "section": "Text",
+    "text": "Text\n\n\n\n\n\n\n\n\nAttribute\nExample\nNotes\n\n\n\n\ntext\n@string/title\nWhat is shown\n\n\nhint\n@string/hint_name\nGrey text in an empty field. Never use text for this\n\n\ntextSize\n18sp\nAlways sp\n\n\ntextStyle\nbold, italic, bold\\|italic\n\n\n\ntextColor\n@color/lab_green, #0B6E4F\n\n\n\nmaxLength\n10\nStops typing after 10 characters",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#inputtype-for-edittext",
+    "href": "reference/attributes.html#inputtype-for-edittext",
+    "title": "Android attributes cheat sheet",
+    "section": "inputType for EditText",
+    "text": "inputType for EditText\nThe value chooses the keyboard and limits what can be typed.\n\n\n\nValue\nUse\n\n\n\n\ntext\nOrdinary text\n\n\ntextPersonName\nNames\n\n\ntextCapWords\nCapital first letters. Combine with \\|\n\n\ntextEmailAddress\nEmail, keyboard shows @\n\n\ntextPassword\nHidden characters\n\n\ntextMultiLine\nSeveral lines\n\n\nnumber\nDigits only\n\n\nnumberSigned\nDigits with a minus sign\n\n\nnumberDecimal\nDigits with a decimal point\n\n\nphone\nTelephone keypad\n\n\n\nAn inputType does not check the answer. An empty field is still possible, so validate in Java.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#by-layout",
+    "href": "reference/attributes.html#by-layout",
+    "title": "Android attributes cheat sheet",
+    "section": "By layout",
+    "text": "By layout\n\n\n\n\n\n\n\n\nLayout\nAttributes for the container\nAttributes for its children\n\n\n\n\nLinearLayout\norientation, gravity\nlayout_weight, layout_gravity\n\n\nRelativeLayout\n\nlayout_below, layout_toStartOf, layout_alignParentEnd\n\n\nTableLayout\nstretchColumns, shrinkColumns\nlayout_span, layout_column\n\n\nFrameLayout\n\nlayout_gravity\n\n\nConstraintLayout\n\napp:layout_constraint…, for example Top_toBottomOf, Start_toStartOf",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#colour-and-style",
+    "href": "reference/attributes.html#colour-and-style",
+    "title": "Android attributes cheat sheet",
+    "section": "Colour and style",
+    "text": "Colour and style\n\n\n\n\n\n\n\nAttribute\nNotes\n\n\n\n\nbackground\nColour or drawable. No visible effect on a Material &lt;Button&gt;\n\n\nbackgroundTint\nColour of a Material button\n\n\nstyle=\"@style/Heading\"\nNo android: in front\n\n\nandroid:theme\nIn the manifest, for the whole app",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/attributes.html#accessibility",
+    "href": "reference/attributes.html#accessibility",
+    "title": "Android attributes cheat sheet",
+    "section": "Accessibility",
+    "text": "Accessibility\n\n\n\n\n\n\n\nAttribute\nWhy\n\n\n\n\ncontentDescription\nRead aloud for an image. Give every meaningful ImageView one\n\n\nimportantForAutofill=\"no\"\nSays that a field should not be filled in automatically\n\n\n\nKeep anything that can be tapped at least 48 dp high and wide.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Android attributes cheat sheet"
+    ]
+  },
+  {
+    "objectID": "reference/modern-android.html",
+    "href": "reference/modern-android.html",
+    "title": "Legacy manual and modern Android",
+    "section": "",
+    "text": "The printed lab manual was written for Android Studio 2.2. Many tutorials online are just as old. Use this page when their code does not compile or behaves differently.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Legacy manual and modern Android"
+    ]
+  },
+  {
+    "objectID": "reference/modern-android.html#will-not-compile-or-fails-when-it-runs",
+    "href": "reference/modern-android.html#will-not-compile-or-fails-when-it-runs",
+    "title": "Legacy manual and modern Android",
+    "section": "Will not compile, or fails when it runs",
+    "text": "Will not compile, or fails when it runs\n\n\n\n\n\n\n\n\nLegacy\nUse now\nWhy\n\n\n\n\nandroid.support.v7.app.AppCompatActivity\nandroidx.appcompat.app.AppCompatActivity\nThe support library was replaced by AndroidX\n\n\nandroid.support.constraint.ConstraintLayout\nandroidx.constraintlayout.widget.ConstraintLayout\nSame reason\n\n\npackage=\"…\" in the manifest\nnamespace in app/build.gradle.kts\nThe build no longer reads the package from the manifest\n\n\nActivity with an intent-filter but no android:exported\nAdd android:exported=\"true\"\nRequired when targeting API 31 or later\n\n\nhttp:// pages\nhttps://\nPlain HTTP is blocked by default since API 28",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Legacy manual and modern Android"
+    ]
+  },
+  {
+    "objectID": "reference/modern-android.html#runs-but-behaves-differently",
+    "href": "reference/modern-android.html#runs-but-behaves-differently",
+    "title": "Legacy manual and modern Android",
+    "section": "Runs, but behaves differently",
+    "text": "Runs, but behaves differently\n\n\n\nLegacy\nNow\n\n\n\n\ntoast.setGravity(…)\nIgnored for text toasts when the app targets API 30 or later\n\n\nA loop that shows ten toasts\nThe system keeps five waiting and drops the rest. See Experiment 2\n\n\nContent starts below the status bar\nApps that target API 35 or later draw behind the system bars, so the template adds padding\n\n\nonBackPressed()\nNot called on Android 16 when the app targets API 36. Use getOnBackPressedDispatcher().addCallback(…)",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Legacy manual and modern Android"
+    ]
+  },
+  {
+    "objectID": "reference/modern-android.html#works-but-avoid-it",
+    "href": "reference/modern-android.html#works-but-avoid-it",
+    "title": "Legacy manual and modern Android",
+    "section": "Works, but avoid it",
+    "text": "Works, but avoid it\n\n\n\n\n\n\n\n\nLegacy\nUse now\nWhy\n\n\n\n\nfill_parent\nmatch_parent\nRenamed in API 8\n\n\nAbsoluteLayout\nConstraintLayout\nDeprecated; fits only one screen size\n\n\n(Button) findViewById(…)\nfindViewById(…)\nThe cast is no longer needed\n\n\nText written in the layout or in Java\n@string/…\nEasy to correct and translate\n\n\ntextSize=\"20dp\"\n20sp\nFollows the user’s text size setting\n\n\nstartActivity to go back\nfinish()\nAvoids a pile of duplicate screens\n\n\neditor.commit()\neditor.apply()\napply does not make the screen wait for the disk\n\n\ntextPersonName on a number field\nnumber or numberSigned\nRight keyboard, fewer errors",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Legacy manual and modern Android"
+    ]
+  },
+  {
+    "objectID": "reference/modern-android.html#notes-for-the-lab-environment",
+    "href": "reference/modern-android.html#notes-for-the-lab-environment",
+    "title": "Legacy manual and modern Android",
+    "section": "Notes for the lab environment",
+    "text": "Notes for the lab environment\n\nIn the new project window, choose Empty Views Activity and language Java. The plain Empty Activity uses Kotlin and Compose, a different way of building screens, and has no XML layout.\nAndroid Studio includes its own Java (JDK). You do not need a separate JDK or environment variables.\nIntel HAXM, named in the old manual, is discontinued. The emulator now uses the acceleration built into Windows, Linux (KVM) or macOS.\nThe first build downloads libraries. Do it once on each lab computer while the internet is available.\nIf a computer has too little memory for the emulator, use a phone with a USB cable.",
+    "crumbs": [
+      "Experiments",
+      "Reference",
+      "Legacy manual and modern Android"
+    ]
+  },
+  {
+    "objectID": "templates/lab-record.html",
+    "href": "templates/lab-record.html",
+    "title": "Student lab record format",
+    "section": "",
+    "text": "Every record in this course has these parts, in this order.\nAlso record the project details: project name, package name, minimum and target SDK, launcher activity and secondary activities.",
+    "crumbs": [
+      "Experiments",
+      "Lab record",
+      "Student lab record format"
+    ]
+  },
+  {
+    "objectID": "templates/lab-record.html#three-ways-to-prepare-it",
+    "href": "templates/lab-record.html#three-ways-to-prepare-it",
+    "title": "Student lab record format",
+    "section": "Three ways to prepare it",
+    "text": "Three ways to prepare it\n\nOn the experiment page: fill in the card, then print, copy or download.\nOn the worksheet: the same, starting from a blank page.\nIn your own editor: copy the blank record below.",
+    "crumbs": [
+      "Experiments",
+      "Lab record",
+      "Student lab record format"
+    ]
+  },
+  {
+    "objectID": "templates/lab-record.html#blank-record",
+    "href": "templates/lab-record.html#blank-record",
+    "title": "Student lab record format",
+    "section": "Blank record",
+    "text": "Blank record\n| | |\n|---|---|\n| Exp. No. | |\n| Date | |\n| Title | |\n| Student name | |\n| Roll number | |\n| Project name | |\n| Package name | |\n| Minimum SDK | |\n| Target SDK | |\n| Launcher activity | |\n| Secondary activities | |\n\n### Aim\n\nTo develop an Android application that\n\n### Procedure\n\n1. Created a new project with Empty Views Activity and Java.\n2. Wrote the text resources.\n\n```xml\n&lt;!-- strings.xml --&gt;\n```\n\n3. Designed the layout.\n\n```xml\n&lt;!-- activity_main.xml --&gt;\n```\n\n4. Wrote the activity.\n\n```java\n// MainActivity.java\n```\n\n5. Ran the app and tested it.\n\n### Sample UI\n\n![Screenshot](screenshot.png)\n\nLayout notes:\n\n### Result",
+    "crumbs": [
+      "Experiments",
+      "Lab record",
+      "Student lab record format"
+    ]
+  }
+]
