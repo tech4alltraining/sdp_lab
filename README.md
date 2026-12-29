@@ -28,6 +28,7 @@ The menu, the search, the experiment list and links on other pages follow the dr
 - Site: <https://tech4alltraining.github.io/sdp_lab/>
 - The workflow pushes the rendered site to the `gh-pages` branch. Never edit that branch by hand.
 - To publish from this computer without the workflow: `quarto publish gh-pages`.
+- On a computer that also uses another GitHub account, put the account name in the remote address: `https://tech4alltraining@github.com/tech4alltraining/sdp_lab.git`.
 - If the site does not appear, check that **Settings → Pages** uses the branch `gh-pages`, folder `/ (root)`.
 
 ## Folders
