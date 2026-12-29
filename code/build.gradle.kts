@@ -8,12 +8,19 @@ plugins {
 }
 
 val packages = mapOf(
-    "exp01-firstapp" to "com.example.firstapp",
-    "exp02-numbertoast" to "com.example.numbertoast",
-    "exp03-factorialintent" to "com.example.factorialintent",
-    "exp04-registrationform" to "com.example.registrationform",
-    "exp05-websiteview" to "com.example.websiteview",
-    "exp06-savednotes" to "com.example.savednotes",
+    "exp02-firstapp" to "com.example.firstapp",
+    "exp03-addtwonumbers" to "com.example.addtwonumbers",
+    "exp04-toastcounter" to "com.example.toastcounter",
+    "exp05-loginintent" to "com.example.loginintent",
+    "exp06-factorialintent" to "com.example.factorialintent",
+    "exp07-layoutgallery" to "com.example.layoutgallery",
+    "exp08-registrationform" to "com.example.registrationform",
+    "exp09-websiteview" to "com.example.websiteview",
+    "exp10-savedprofile" to "com.example.savedprofile",
+    "exp11-savednote" to "com.example.savednote",
+    "exp12-studentrecords" to "com.example.studentrecords",
+    "exp13-localpage" to "com.example.localpage",
+    "exp14-htmlcard" to "com.example.htmlcard",
 )
 
 subprojects {
@@ -50,5 +57,8 @@ subprojects {
         "implementation"("com.google.android.material:material:1.13.0")
         "implementation"("androidx.activity:activity:1.11.0")
         "implementation"("androidx.constraintlayout:constraintlayout:2.2.1")
+        if (project.name in listOf("exp13-localpage", "exp14-htmlcard")) {
+            "implementation"("androidx.webkit:webkit:1.14.0")
+        }
     }
 }

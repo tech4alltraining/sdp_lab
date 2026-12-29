@@ -1,0 +1,176 @@
+---
+title: "Experiment 3: Add two numbers"
+description: "Read two numbers, check them, and show their sum."
+co: "CO2"
+hours: 1
+weeks: "3"
+aliases:
+  - exp02-ui-toast.html
+lab:
+  exp: "3"
+  title: "Adding two numbers"
+  aim: "To develop an Android application to add two numbers entered by the user."
+  project: "AddTwoNumbers"
+  package: "com.example.addtwonumbers"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 2](../modules/02-views-events.qmd) and run the tap counter.
+:::
+
+**After this experiment you can**
+
+- read text from an `EditText` and convert it to a number safely
+- show an error beside the field that caused it
+- put a value into a sentence kept in `strings.xml`
+
+## Concept primer
+
+### Collect, check, compute, show
+
+Almost every button in every app does the same four things:
+
+```{mermaid}
+%%| fig-cap: "What happens after a tap"
+flowchart LR
+  A[Collect<br/>getText] --> B[Check<br/>is it valid?]
+  B -->|yes| C[Compute]
+  C --> D[Show<br/>setText]
+  B -->|no| E[Show the error<br/>and stop]
+```
+
+The step beginners leave out is **Check**. A user can press *Add* with both fields empty. `Integer.parseInt("")` then throws a `NumberFormatException`, and an exception nobody catches closes the app.
+
+### Where to show the error
+
+`setError` puts a message on one field. The user sees at once **which** field is wrong. The message goes away when the user types again.
+
+```java
+etFirst.setError("Enter a whole number");
+```
+
+## Practice demo
+
+### Demo: check before you compute
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo05-input/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo05-input/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+**Now break it:** remove the `if (text.isEmpty())` block and tap *Check* with an empty field. Find `NumberFormatException` in Logcat, then put the block back.
+
+## Anatomy and styling
+
+```text
+LinearLayout, vertical  (main)      receives the system bar padding
+└── LinearLayout, vertical          has our own 24dp padding
+    ├── TextView                    title
+    ├── EditText  (etFirst)
+    ├── EditText  (etSecond)
+    ├── LinearLayout, horizontal
+    │   ├── Button  (btnAdd)        weight 1
+    │   └── Button  (btnClear)      weight 1
+    └── TextView  (tvResult)
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `inputType="numberSigned"` | Number keyboard, minus sign allowed |
+| `hint` | Grey text that disappears when typing starts |
+| `layout_width="0dp"` with `layout_weight="1"` | Two buttons of equal width. [Module 4](../modules/04-layouts-styling.qmd) explains weight |
+| `gravity="center"` | Centres the words inside `tvResult` |
+
+::: {.callout-warning title="⚠️ Why there is a layout inside a layout"}
+The template code calls `setPadding` on the view with the ID `main`. That **replaces** any padding you set on it in XML. So the root has no padding of its own, and an inner layout carries the 24dp.
+:::
+
+Text with a gap for a value is written in `strings.xml` as `Sum = %1$d`. `getString(R.string.sum_result, sum)` fills the gap. `%1$d` means "the first value, a whole number"; `%1$s` would mean text.
+
+## Full-app bridge
+
+*Collect, check, compute, show* stays the same in a large app. Only the compute step grows: later it opens a second screen, writes to a database, or calls a web page. Keeping each step in a small method, as `addNumbers` and `readNumber` do here, is what lets you change one without breaking the others.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [AddTwoNumbers]{data-field="project-name"}
+- Package name: [com.example.addtwonumbers]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp03-addtwonumbers/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp03-addtwonumbers/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp03-addtwonumbers/src/main/java/com/example/addtwonumbers/MainActivity.java >}}
+```
+
+**Step 5. Run and test.** Do not test only the easy case.
+
+| Input | Expected |
+|-------|----------|
+| 25 and 17, *Add* | `Sum = 42` |
+| Empty fields, *Add* | An error on the fields, no crash |
+| 2147483647 and 1, *Add* | `Sum = 2147483648` |
+| 99999999999 and 1, *Add* | An error on the first field: it is too large for an `int` |
+| *Clear* | Both fields are empty, and the last line says *Result* again |
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![After Add](../images/exp03.png){.phone fig-alt="Title Add two numbers, two fields holding 25 and 17, buttons Add and Clear, and the text Sum = 42"}
+
+::: {.screenshot-slot}
+Your screenshot: the error on an empty field
+:::
+:::
+
+**Layout notes:** one column with 24dp padding. The two buttons share a row equally.
+
+### Result
+
+An Android application to add two numbers was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 3"}
+- `android.support` imports do not compile. Use `androidx`.
+- `inputType="textPersonName"` on a number field opens the wrong keyboard. Use `numberSigned`.
+- `parseInt` is called without a check, so an empty field closes the app.
+:::
+
+## Viva questions
+
+1. Why does `parseInt` need protection, even with a number keyboard?
+2. Why is the sum a `long`?
+3. What does `setError` do?
+4. What does `%1$d` mean in `strings.xml`?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The field can be empty, hold only a minus sign, or hold a number too large for an `int`.
+2. Two `int` values can add up to more than an `int` can hold. The answer would then be wrong without any warning.
+3. It marks one field as wrong and shows a message beside it.
+4. The first value given to `getString`, written as a whole number.
+:::
+
+**Next:** [Experiment 4](exp04-toast.qmd) shows a message that goes away by itself.

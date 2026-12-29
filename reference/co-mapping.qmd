@@ -19,39 +19,45 @@ description: "Which experiment covers which outcome of syllabus 6138."
 
 | Experiment | CO1 | CO2 | CO3 | CO4 | Hours |
 |------------|:---:|:---:|:---:|:---:|------:|
-| 1. Environment, AVD and first app | ● | | | | 8 |
-| 2. User interface and Toast | ○ | ● | | | 2 |
-| 3. Intents and data passing | | ● | | | 3 |
-| 4. Layouts and input controls | | ● | | | 5 |
-| 5. A website in a WebView | | ● | | ○ | 2 |
+| 1. Install Android Studio | ● | | | | 5 |
+| 2. Display a message | ● | | | | 3 |
+| 3. Add two numbers | ○ | ● | | | 1 |
+| 4. Numbers up to 10 with Toast | | ● | | | 1 |
+| 5. Login and a second page | | ● | | | 1 |
+| 6. Send a number and find its factorial | | ● | | | 2 |
+| 7. Five layouts | | ● | | | 2 |
+| 8. RadioGroup, RadioButton and CheckBox | | ● | | | 3 |
+| 9. A website in a WebView | | ● | | ○ | 2 |
 | *Lab Exam I* | | | | | 1.5 |
-| 6. Saving data: preferences and files | | ○ | ● | | 8 |
-| 7. Student records with SQLite | | ○ | ● | | 4 |
-| 8. HTML5, CSS and JavaScript in an app | | ○ | | ● | 5 |
-| 9. Open-ended project | ○ | ○ | ○ | ● | 5 |
+| 10. SharedPreferences | | ○ | ● | | 4 |
+| 11. Internal storage | | ○ | ● | | 4 |
+| 12. Student records with SQLite | | ○ | ● | | 4 |
+| 13. A local HTML5 page | | | | ● | 2 |
+| 14. HTML5, CSS and JavaScript in an app | | ○ | | ● | 3 |
+| 15. Open-ended project | ○ | ○ | ○ | ● | 5 |
 | *Lab Exam II* | | | | | 1.5 |
 | **Total** | | | | | **45** |
 
 ## Syllabus item to page
 
-Every module outcome in the syllabus has a home here. The last column gives the experiment number in the printed manual.
+Experiments 1 to 14 have the same numbers as in the printed manual. Experiment 15 is the open-ended work of the syllabus, which the manual does not include.
 
-| Syllabus item | Hours | Experiment | Printed manual |
-|---------------|------:|------------|----------------|
-| M1.01 Set up Android Studio | 3 | [1, Part A](../experiments/exp01-first-app.qmd) | 1 |
-| M1.02 Create an AVD, try screen sizes | 2 | [1, Part B](../experiments/exp01-first-app.qmd) | none |
-| M1.03 Simple app on emulator and phone | 3 | [1, Part C](../experiments/exp01-first-app.qmd) | 2 |
-| M2.01 Toast a message | 2 | [2](../experiments/exp02-ui-toast.qmd) | 3, 4 |
-| M2.02 Link activities, pass data | 3 | [3](../experiments/exp03-intents.qmd) | 5, 6 |
-| M2.03 Linear, Relative, Table, Absolute, Frame | 2 | [4, Part A](../experiments/exp04-layouts-inputs.qmd) | 7 |
-| M2.04 TextView, EditText, Button, RadioGroup, CheckBox | 3 | [4, Part B](../experiments/exp04-layouts-inputs.qmd) | 8 |
-| M2.05 Website in a WebView | 2 | [5](../experiments/exp05-webview.qmd) | 9 |
-| M3.01 SharedPreferences | 4 | [6, Part A](../experiments/exp06-storage.qmd) | 10 |
-| M3.02 Internal storage files | 4 | [6, Part B](../experiments/exp06-storage.qmd) | 11 |
-| M3.03 Insert into SQLite | 4 | [7](../experiments/exp07-sqlite.qmd) | 12 |
-| M4.01 Simple HTML5 applications | 2 | [8, Part A](../experiments/exp08-html5-js.qmd) | 13 |
-| M4.02 HTML5, CSS and JavaScript | 3 | [8, Part B](../experiments/exp08-html5-js.qmd) | 14 |
-| M4.03 Open-ended experiments | 5 | [9](../experiments/exp09-open-ended.qmd) | none |
+| Syllabus item | Hours | Experiment |
+|---------------|------:|------------|
+| M1.01 Set up Android Studio | 3 | [1](../experiments/exp01-install.qmd), Part A |
+| M1.02 Create an AVD, try screen sizes | 2 | [1](../experiments/exp01-install.qmd), Part B |
+| M1.03 Simple app on emulator and phone | 3 | [2](../experiments/exp02-first-app.qmd) |
+| M2.01 Toast a message | 2 | [3](../experiments/exp03-add-numbers.qmd), [4](../experiments/exp04-toast.qmd) |
+| M2.02 Link activities, pass data | 3 | [5](../experiments/exp05-login.qmd), [6](../experiments/exp06-pass-data.qmd) |
+| M2.03 Linear, Relative, Table, Absolute, Frame | 2 | [7](../experiments/exp07-layouts.qmd) |
+| M2.04 TextView, EditText, Button, RadioGroup, CheckBox | 3 | [8](../experiments/exp08-registration-form.qmd) |
+| M2.05 Website in a WebView | 2 | [9](../experiments/exp09-website.qmd) |
+| M3.01 SharedPreferences | 4 | [10](../experiments/exp10-shared-preferences.qmd) |
+| M3.02 Internal storage files | 4 | [11](../experiments/exp11-internal-storage.qmd) |
+| M3.03 Insert into SQLite | 4 | [12](../experiments/exp12-sqlite.qmd) |
+| M4.01 Simple HTML5 applications | 2 | [13](../experiments/exp13-local-html.qmd) |
+| M4.02 HTML5, CSS and JavaScript | 3 | [14](../experiments/exp14-html-css-js.qmd) |
+| M4.03 Open-ended experiments | 5 | [15](../experiments/exp15-open-ended.qmd) |
 
 Pages without a link are not released yet.
 

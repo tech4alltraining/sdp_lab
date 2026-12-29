@@ -1,0 +1,189 @@
+---
+title: "Experiment 8: RadioGroup, RadioButton and CheckBox"
+description: "A registration form with one choice, several choices and a summary."
+co: "CO2"
+hours: 3
+weeks: "6"
+lab:
+  exp: "8"
+  title: "Registration form with RadioGroup, RadioButton and CheckBox"
+  aim: "To develop an Android application using RadioGroup, RadioButton and CheckBox."
+  project: "RegistrationForm"
+  package: "com.example.registrationform"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 7](exp07-layouts.qmd).
+:::
+
+**After this experiment you can**
+
+- use radio buttons for one choice and check boxes for several
+- check a complete form and show a summary
+- keep repeated styling in one place
+
+## Concept primer
+
+### One choice or many
+
+| Control | The user can choose | Ask in Java |
+|---------|---------------------|-------------|
+| `RadioButton` inside a `RadioGroup` | Exactly one | `group.getCheckedRadioButtonId()` |
+| `CheckBox` | None, one or several | `box.isChecked()` on each |
+
+The `RadioGroup` is what makes the choice single: it clears the old button when a new one is tapped. **Radio buttons outside a group do not know about each other**, so several can be on together.
+
+`getCheckedRadioButtonId()` returns an ID, not a position. When nothing is chosen it returns `-1`.
+
+### Checking a long form
+
+The method that handles *Submit* checks one thing at a time and returns at the first problem. The user corrects one mistake, taps again, and meets the next. Only the last lines handle valid data.
+
+## Practice demo
+
+### Demo: order a pizza
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo11-choices/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo11-choices/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Tap *Order* before choosing a size. What is printed?
+2. Move the two radio buttons out of the `RadioGroup` in the layout, leaving the group empty. Can you now select both?
+
+## Anatomy and styling
+
+```text
+ScrollView  (main)                        a small screen can scroll
+└── LinearLayout, vertical, 24dp padding
+    ├── TextView     style Heading
+    ├── EditText     (etName)
+    ├── EditText     (etEmail)
+    ├── TextView     style Heading
+    ├── RadioGroup   (rgSemester)
+    │   ├── RadioButton (rbSem4)
+    │   └── RadioButton (rbSem6)
+    ├── TextView     style Heading
+    ├── CheckBox     (cbAndroid)
+    ├── CheckBox     (cbWeb)
+    ├── CheckBox     (cbSecurity)
+    ├── Button       (btnSubmit)
+    └── TextView     (tvSummary)          visibility gone until Submit
+```
+
+A `ScrollView` can hold **one** child only, so everything goes into a single `LinearLayout` inside it.
+
+### Styling used here
+
+| Technique | Where | Benefit |
+|-----------|-------|---------|
+| Named colours | `colors.xml` | Change the green once |
+| `style="@style/Heading"` | All headings | One edit changes them all |
+| `visibility="gone"` | Summary box | Takes no space until it is needed |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Radio buttons without IDs.** The group cannot tell them apart properly. Give each one an `android:id`.
+- **`findViewById(-1)`.** Check for `-1` before looking for the chosen radio button, or you use a `null` object.
+- **Two children in a `ScrollView`.** The app crashes with *ScrollView can host only one direct child*.
+:::
+
+## Full-app bridge
+
+You now have every part of a typical user interface: several screens, a form, checking, and shared styles. The form still forgets everything when it closes. Storing the registration is the next large step.
+
+When you add a database later, only the last lines of `submit()` will change.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [RegistrationForm]{data-field="project-name"}
+- Package name: [com.example.registrationform]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp08-registrationform/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Add colours and a style.** If `colors.xml` already has `black` and `white`, keep them. Create `styles.xml` with *New → Values Resource File*.
+
+```{.xml filename="res/values/colors.xml"}
+{{< include ../code/exp08-registrationform/src/main/res/values/colors.xml >}}
+```
+
+```{.xml filename="res/values/styles.xml"}
+{{< include ../code/exp08-registrationform/src/main/res/values/styles.xml >}}
+```
+
+**Step 4. Design the form.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp08-registrationform/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 5. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp08-registrationform/src/main/java/com/example/registrationform/MainActivity.java >}}
+```
+
+**Step 6. Run and test.**
+
+| Input | Expected |
+|-------|----------|
+| Everything empty, *Submit* | An error on the name field |
+| Email `anu`, *Submit* | An error on the email field |
+| No semester, *Submit* | Toast: *Select a semester* |
+| All correct, two interests | A summary listing both |
+| All correct, no interests | A summary ending *Interests: none* |
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![Registration form](../images/exp08.png){.phone fig-alt="Completed form with name, email, Semester 6, two interests ticked, and a summary box"}
+
+::: {.screenshot-slot}
+Your screenshot: the form with your own details
+:::
+:::
+
+**Layout notes:** the form scrolls, so it also works on a small screen or with the phone turned.
+
+### Result
+
+An Android application using RadioGroup, RadioButton and CheckBox was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 8"}
+- The colour check boxes carry `layout_constraint…` attributes inside a `LinearLayout`. The parent ignores them. Constraints work only on direct children of a `ConstraintLayout`.
+- `textSize="20dp"` ignores the user's text size setting. Use `sp`.
+- The manual looks up the chosen radio button **before** it checks for `-1`. Check first.
+- `android:onClick="onclickbuttonMethod"` finds the method by its name. A spelling mistake is noticed only when the button is tapped, and the app crashes. Use a listener.
+:::
+
+## Viva questions
+
+1. Why must radio buttons be inside a `RadioGroup`?
+2. What does `getCheckedRadioButtonId()` return when nothing is chosen?
+3. What is the difference between `gone` and `invisible`?
+4. When would you use check boxes and not radio buttons?
+5. What is the benefit of a style?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The group allows only one of them to be on at a time.
+2. `-1`.
+3. `gone` takes no space. `invisible` leaves an empty gap.
+4. When the user may choose none, one or several.
+5. The same look is written once and changed in one place.
+:::

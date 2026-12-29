@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  color: #14213d;
+  background: #ffffff;
+}
+
+h1 { margin: 0; color: #0b6e4f; }
+
+label { display: block; margin-top: 16px; font-weight: bold; }
+
+input, select, button {
+  width: 100%;
+  min-height: 48px;            /* easy to tap */
+  margin-top: 4px;
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid #5c677d;
+  border-radius: 8px;
+  color: #14213d;
+  background: #ffffff;
+}
+
+button {
+  margin-top: 16px;
+  border: none;
+  color: #ffffff;
+  background: #0b6e4f;
+}
+
+#message { min-height: 1.5em; color: #b00020; }
+
+#card {
+  padding: 16px;
+  border-radius: 8px;
+  background: #d6e4f0;
+}
+
+#card h2 { margin-top: 0; }

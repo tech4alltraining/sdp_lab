@@ -5,7 +5,7 @@ draft: true   # delete this line to publish the page
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 4](../experiments/exp04-layouts-inputs.qmd). You need to know how a listener works, and basic HTML tags such as `<h1>` and `<p>`.
+Finish [Experiment 8](../experiments/exp08-registration-form.qmd). You need to know how a listener works, and basic HTML tags such as `<h1>` and `<p>`.
 :::
 
 ## A browser without the browser
@@ -73,13 +73,81 @@ Turn it on only when the page needs it and you trust the page. Many pages show t
 The script now runs and replaces the text with *JavaScript is on*. Android Studio also shows a warning on the new line. It is a reminder to load only pages you trust.
 :::
 
+**Stop here and do [Experiment 9](../experiments/exp09-website.qmd).** Come back for the second half before Experiment 13.
+
+## Pages that live inside the app
+
+An app can carry its own web pages. They go in a folder called **assets**, `app/src/main/assets`, and are packed into the APK exactly as you wrote them. They need no internet and no permission.
+
+| | `res/` | `assets/` |
+|---|--------|-----------|
+| Holds | Layouts, strings, colours, images | Any files, in any folders |
+| Has an ID in `R` | Yes | No. You use the file name |
+| Good for | The Android screen | Web pages |
+
+### Three languages, three jobs
+
+| File | Language | Job |
+|------|----------|-----|
+| `index.html` | HTML5 | What is on the page |
+| `style.css` | CSS | What it looks like |
+| `script.js` | JavaScript | What it does |
+
+You have seen this division before: a layout, a style and an activity do the same three jobs in Android.
+
+**HTML5** is the present version of HTML. It added tags that say what a part *is*, such as `<header>`, `<main>` and `<footer>`, and input types such as `date` that bring up the right picker on a phone.
+
+One line decides whether the page is readable on a phone:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+Without it, the phone may lay the page out as if for a wide desktop screen and shrink it, and the text becomes tiny.
+
+### An address for local files
+
+`WebViewAssetLoader` gives the assets folder a private web address:
+
+`https://appassets.androidplatform.net/assets/index.html`
+
+Nothing goes to the internet. When the WebView asks for this address, the asset loader answers with the file from the app. The page then follows the same security rules as an ordinary `https` page. Older code uses `file:///android_asset/index.html`, which still works, but browsers restrict what a `file://` page may do.
+
+**You can now do [Experiment 13](../experiments/exp13-local-html.qmd).** Read the rest before Experiment 14.
+
+## The bridge
+
+JavaScript in the page cannot see your Java code, and Java cannot see the page's variables. A **bridge** connects them, with a different tool for each direction.
+
+| Direction | Tool |
+|-----------|------|
+| JavaScript calls Java | `addJavascriptInterface(object, "Name")` in Java, then `Name.method(…)` in JavaScript |
+| Java calls JavaScript | `evaluateJavascript("code", null)` |
+
+::: {.callout-tip title="🧠 Analogy: a counter window"}
+The page is a customer and the app is an office. The bridge is the counter window between them. The customer can ask only for the services on the notice board, which are the methods marked `@JavascriptInterface`. Nobody walks into the office.
+:::
+
+Three rules keep the bridge working and safe:
+
+1. **Mark each method** with `@JavascriptInterface`. JavaScript cannot find a method without it.
+2. **Use `runOnUiThread` to touch the screen.** Bridge methods run on another *thread*, a second line of work inside the app. Only the main one, the UI thread, may change views.
+3. **Never give a bridge to a page you did not write.** Any script on the page can call it, including scripts in advertisements. Load only your own files, and send every other link to the browser.
+
+### Demo 2: both directions
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo18-bridge/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo18-bridge/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Tap the button **on the page**. JavaScript calls Java, and an Android Toast appears.
+2. Tap the button **below the page**. Java calls JavaScript, and the heading changes.
+3. Delete `@JavascriptInterface` and run the app again. Android Studio marks an error, because no method is left for the page to call.
+
 ## Next
 
-[Experiment 5](../experiments/exp05-webview.qmd) shows a real website and adds what the WebView leaves out.
-
-<!-- PART B, TO WRITE before Experiment 8 is released
-- WebViewAssetLoader in place of file:///android_asset/
-- The bridge: @JavascriptInterface, addJavascriptInterface, evaluateJavascript
-- Bridge safety: never add a bridge to a WebView that loads other people's pages
-- Demo 2: a button in HTML that shows a Java toast
--->
+[Experiment 14](../experiments/exp14-html-css-js.qmd) builds a complete page with HTML5, CSS and JavaScript, and connects it to the app.

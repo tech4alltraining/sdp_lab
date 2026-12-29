@@ -1,0 +1,192 @@
+---
+title: "Experiment 4: Numbers up to 10 with Toast"
+description: "Show the natural numbers from 1 to 10, one Toast for each tap."
+co: "CO2"
+hours: 1
+weeks: "4"
+lab:
+  exp: "4"
+  title: "Displaying natural numbers using Toast"
+  aim: "To develop an Android application to display the natural numbers up to 10 using Toast."
+  project: "ToastCounter"
+  package: "com.example.toastcounter"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 3](exp03-add-numbers.qmd).
+:::
+
+**After this experiment you can**
+
+- show a short message with Toast, and say when a Snackbar is better
+- replace a Toast that is still on the screen
+- count in a circle with the remainder operator `%`
+
+## Concept primer
+
+### Toast
+
+A **Toast** is a small message that appears near the bottom of the screen and goes away by itself. It has no button, and the user may miss it.
+
+```java
+Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
+```
+
+| Part | Meaning |
+|------|---------|
+| `this` | The activity that is showing the message. Android calls it the *context* |
+| `"Saved"` | The text |
+| `Toast.LENGTH_SHORT` | About 2 seconds. `LENGTH_LONG` is about 3.5 |
+| `.show()` | Displays it. **Without `.show()` nothing appears, and there is no error** |
+
+| To say | Use |
+|--------|-----|
+| Something was done, and it does not matter if the user misses it | Toast |
+| Something was done, and the user may want to undo it | Snackbar |
+| This field is wrong | `setError` on the field |
+
+### Toasts wait in a queue
+
+Android shows one Toast at a time. If you ask for ten at once, the others wait in a queue, and Android refuses those that do not fit. **A loop that shows ten Toasts therefore does not show ten numbers.**
+
+This app shows one number for each tap. It keeps the last Toast in a field and calls `cancel()` on it, so that the new number appears at once.
+
+### Counting in a circle
+
+`number % 10` is the remainder after dividing by 10. It turns 10 into 0, so `number % 10 + 1` goes back to 1.
+
+| `number` before the tap | `number % 10` | `number % 10 + 1` |
+|---:|---:|---:|
+| 0 | 0 | 1 |
+| 1 | 1 | 2 |
+| 9 | 9 | 10 |
+| 10 | 0 | 1 |
+
+## Practice demo
+
+### Demo: Toast and Snackbar
+
+Use the Playground project.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo04-toast/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo04-toast/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Tap *Show toast* five times quickly, then stop. The messages queue up and keep appearing after you have finished. Remember this: you will prevent it in the experiment.
+
+## Anatomy and styling
+
+```text
+LinearLayout, vertical, gravity center  (main)
+├── TextView    title
+└── Button      (btnNext)
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `gravity="center"` on the root | Both children sit in the middle of the screen |
+| `layout_marginTop="16dp"` | A gap between the title and the button |
+
+The Toast is not in this tree. Android draws it on top of the app.
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Forgetting `.show()`.** Nothing appears, and there is no error.
+- **`Toast.makeText(this, number, …)` with an `int`.** Android takes the number for a resource ID and the app crashes with `Resources$NotFoundException`. Put the number into a string first.
+- **Making `number` a local variable** inside the method. It would start from 0 at every tap.
+:::
+
+## Full-app bridge
+
+Real apps use a Toast for small confirmations, such as *Saved*. You will see it again when a profile or a student record is saved. Never put something important in one: the user may be looking away.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [ToastCounter]{data-field="project-name"}
+- Package name: [com.example.toastcounter]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp04-toastcounter/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp04-toastcounter/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp04-toastcounter/src/main/java/com/example/toastcounter/MainActivity.java >}}
+```
+
+**Step 5. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| *Next number* once | A Toast with 1 |
+| Ten taps in all | The numbers 1 to 10, in order |
+| The eleventh tap | 1 again |
+| Several quick taps | The number changes at once, and no old numbers appear afterwards |
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![After the third tap](../images/exp04.png){.phone fig-alt="Title Count to 10 and a Next number button in the middle of the screen, with a Toast reading Number 3 near the bottom"}
+
+::: {.screenshot-slot}
+Your screenshot: the number 10
+:::
+:::
+
+**Layout notes:** the title and the button are centred on every screen size.
+
+### Result
+
+An Android application to display the natural numbers up to 10 using Toast was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 4"}
+
+**The ten-Toast loop no longer shows ten numbers.** The manual shows all ten in one `for` loop. We ran that loop on Android 16 (API 36). Android accepted five and dropped the others, with this line in Logcat for each one dropped:
+
+```text
+NotificationService: Package has already queued 5 toasts. Not showing more.
+```
+
+Show one number for each tap, and cancel the previous Toast first.
+
+**`setGravity` has no effect.** The manual moves the Toast to the top right. Logcat now answers: `setGravity() shouldn't be called on text toasts, the values won't be used`.
+
+:::
+
+## Viva questions
+
+1. What happens if you forget `.show()`?
+2. Why does a loop of ten Toasts not show ten numbers?
+3. What does `cancel()` do?
+4. When would you choose a Snackbar over a Toast?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Nothing appears, and there is no error message.
+2. Toasts wait in a queue with limited space, and Android drops the rest.
+3. It removes the Toast at once, so the next one does not have to wait.
+4. When the user should be able to act on the message, for example to undo.
+:::
+
+**Next:** [Module 3](../modules/03-activities-intents.qmd) explains what happens when an app has more than one screen.

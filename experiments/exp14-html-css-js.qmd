@@ -1,0 +1,230 @@
+---
+title: "Experiment 14: HTML5, CSS and JavaScript in an app"
+description: "Local web pages in an app, and a bridge to Java."
+co: "CO4"
+hours: 3
+weeks: "13"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "14"
+  title: "Loading HTML5, CSS and JavaScript files into a WebView"
+  aim: "To develop an Android application that loads local HTML5, CSS and JavaScript files in a WebView, and exchanges data between JavaScript and Java."
+  project: "HtmlCard"
+  package: "com.example.htmlcard"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 13](exp13-local-html.qmd), then read *The bridge* in [Module 6](../modules/06-web-bridge.qmd) and do Demo 2.
+:::
+
+**After this experiment you can**
+
+- write an HTML5 form and load it from the app's own files
+- style it with CSS so that it is easy to use on a phone
+- respond to the user with JavaScript
+- call Java from JavaScript, and JavaScript from Java
+
+## Concept primer
+
+### The page is a small app
+
+The page has the same steps you have used since [Experiment 3](exp03-add-numbers.qmd): collect, check, compute, show. Only the names differ.
+
+| Step | Java and Android | JavaScript |
+|------|------------------|------------|
+| Find a view | `findViewById(R.id.etName)` | `document.getElementById("name")` |
+| Read text | `etName.getText().toString()` | `element.value` |
+| Show text | `tvName.setText(name)` | `element.textContent = name` |
+| Hide a part | `setVisibility(View.GONE)` | `element.hidden = true` |
+| React to a tap | `setOnClickListener(v -> …)` | `addEventListener("click", () => …)` |
+
+::: {.callout-warning title="⚠️ textContent, not innerHTML"}
+`innerHTML` reads the text as HTML. If a user types a tag as a name, it becomes part of the page. `textContent` shows it as plain text. This is the same danger as SQL built from user input: **what a user types must never become a command.**
+:::
+
+### A form that stays on the page
+
+Pressing a submit button normally loads a new page. `event.preventDefault()` stops that, so that JavaScript can use the values.
+
+### Work that repeats
+
+`setInterval(showTime, 1000)` runs a function every 1000 milliseconds. The clock on the page uses it. Notice `showTime` without brackets: you hand over the function, you do not call it.
+
+### When may Java call the page?
+
+`setDevice` exists only after `script.js` has been read. Java therefore waits for `onPageFinished`, and then calls it. The text is wrapped by `JSONObject.quote`, which adds the quotation marks and protects any special characters.
+
+## Practice demo
+
+### Demo: develop in the browser first
+
+The page is ordinary HTML, so a desktop browser can run it. This is much faster than building the app after every change.
+
+1. Do Steps 3, 7 and 8 of the procedure, then open `index.html` in Chrome from your file manager.
+2. Press **F12**, and click the phone icon (*Toggle device toolbar*) to see it at phone size.
+3. Press *Make my card* with the form empty. Read the message.
+4. Fill in the form and press *Send to Android*.
+
+The last button answers *This button works only inside the app*. The script checks `window.AndroidBridge` first, and in a browser there is none.
+
+If something does not work, look in the **Console** tab. It is the Logcat of the browser.
+
+## Anatomy and styling
+
+```text
+Android                          index.html
+LinearLayout  (main)             body
+└── WebView   (webView)  ───▶    ├── header     h1, clock
+                                 ├── main
+                                 │   ├── form     name, birth, branch, button, message
+                                 │   └── section  (card) hidden until the form is correct
+                                 └── footer     device, link
+```
+
+| HTML5 | Effect on a phone |
+|-------|-------------------|
+| `<input type="date">` | Opens Android's own calendar |
+| `<select>` | Opens a list to choose from |
+| `<label for="name">` | Tapping the label moves to the field |
+| `maxlength="40"` | Stops typing at 40 characters |
+| `novalidate` on the form | Turns off the browser's messages, because the script shows its own |
+
+| CSS | Why |
+|-----|-----|
+| `box-sizing: border-box` | Width includes padding, so fields do not stick out |
+| `min-height: 48px` | Big enough for a finger |
+| `font-size: 16px` | Readable without zooming |
+| `#0b6e4f`, `#d6e4f0` | The colours of [Experiment 8](exp08-registration-form.qmd), so the page matches the app |
+
+With the viewport line in place, `48px` in CSS is about as large as `48dp` in a layout.
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **The page shows but nothing works.** JavaScript is off, or `script.js` has an error. Check the Console.
+- **`AndroidBridge is not defined`.** The name in `addJavascriptInterface` and in the script must be the same, letter for letter.
+- **`<script>` at the top of the page.** It runs before the form exists. Keep it at the end of `<body>`.
+:::
+
+## Full-app bridge
+
+You have now built screens in two ways. Apps are described by which one they use:
+
+| Kind | Built with | Strong at | Weak at |
+|------|-----------|-----------|---------|
+| **Native** | Layouts and Java | Speed, phone features, the usual Android look | One version for each platform |
+| **Web** | HTML5, CSS, JavaScript in a browser | One version for every device, no installation | Limited phone features |
+| **Hybrid** | A native app with web pages inside | Sharing pages between platforms | More parts that must fit together |
+
+This experiment is a small **hybrid** app.
+
+**Try it yourself:** turn the phone and see what happens to the form. The activity is created again and the page is loaded again, so what you typed is gone. In JavaScript, `localStorage` can keep it. A WebView needs `webView.getSettings().setDomStorageEnabled(true)` for that.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [HtmlCard]{data-field="project-name"}
+- Package name: [com.example.htmlcard]{data-field="package-name"}
+
+**Step 2. Add the library** that serves local files. In `app/build.gradle.kts`, add this line inside `dependencies { }`, then click **Sync Now**.
+
+```{.kotlin filename="app/build.gradle.kts"}
+implementation("androidx.webkit:webkit:1.14.0")
+```
+
+**Step 3. Create the page.** Right-click `app` and choose **New → Folder → Assets Folder → Finish**. In `assets`, create `index.html`.
+
+```{.html filename="assets/index.html"}
+{{< include ../code/exp14-htmlcard/src/main/assets/index.html >}}
+```
+
+**Step 4. Write the text and the layout.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp14-htmlcard/src/main/res/values/strings.xml >}}
+```
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp14-htmlcard/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 5. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp14-htmlcard/src/main/java/com/example/htmlcard/MainActivity.java >}}
+```
+
+**Step 6. Run it.** The page appears without colours, and the button does nothing useful yet.
+
+**Step 7. Add the style** in a new file in `assets`.
+
+```{.css filename="assets/style.css"}
+{{< include ../code/exp14-htmlcard/src/main/assets/style.css >}}
+```
+
+**Step 8. Add the script** in another new file in `assets`.
+
+```{.javascript filename="assets/script.js"}
+{{< include ../code/exp14-htmlcard/src/main/assets/script.js >}}
+```
+
+**Step 9. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| Open the app | The clock runs. The footer says *Running on Android* and the version |
+| *Make my card* with the form empty | *Enter your name and a correct date of birth.* |
+| Tap the date field | Android's calendar opens |
+| Fill in the form and press *Make my card* | A card with the name, branch and age |
+| *Send to Android* | A Toast with the name and branch |
+| Tap *Learn more HTML* | The phone's browser opens |
+| Switch on airplane mode and open the app again | The page still works |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![JavaScript calls Java](../images/exp14-bridge.png){.phone fig-alt="Student card page with a filled form, a card for Meera Nair, Computer Engineering, age 20, and an Android Toast with the name and branch"}
+
+![The date field](../images/exp14-date.png){.phone fig-alt="Android's calendar dialog open over the page, showing 14 May 2006"}
+
+::: {.screenshot-slot}
+Your screenshot: your own card
+:::
+:::
+
+**Layout notes:** the Android layout is one full-screen WebView. Everything inside it is laid out by HTML and CSS, except the calendar and the Toast, which are drawn by Android.
+
+### Result
+
+An Android application that loads local HTML5, CSS and JavaScript files in a WebView, and exchanges data between JavaScript and Java, was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 14"}
+- `file:///android_asset/sample.html` still works, but `file://` pages are restricted. Use `WebViewAssetLoader`.
+- The `INTERNET` permission and `usesCleartextTraffic` are not needed for files inside the app. Leave them out.
+- `<marquee>` is obsolete, and moving text is hard to read. Use a CSS animation if you need movement.
+- The page has no `viewport` line and no `<!DOCTYPE html>`, so its size and layout on a phone cannot be relied on.
+- `onBackPressed()` is not called on Android 16 when the app targets API 36. See [Experiment 9](exp09-website.qmd).
+:::
+
+## Viva questions
+
+1. What are the jobs of HTML, CSS and JavaScript?
+2. Why is `textContent` safer than `innerHTML`?
+3. What is `@JavascriptInterface` for?
+4. Why does the bridge method use `runOnUiThread`?
+5. Why must other websites not open in this WebView?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. HTML says what is on the page, CSS what it looks like, and JavaScript what it does.
+2. It shows what the user typed as plain text. `innerHTML` would read it as part of the page.
+3. It marks the Java methods that JavaScript may call.
+4. Bridge methods run on another thread, and only the UI thread may change the screen.
+5. Their scripts could call the bridge.
+:::

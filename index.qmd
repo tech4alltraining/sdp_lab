@@ -6,20 +6,20 @@ toc: false
 
 In this lab you build Android apps in Java, starting from one line of text on a screen and ending with an app of your own. **For every topic, read the idea first, try it in a small demo, and then do the experiment.**
 
-New to the course? Begin with [Module 1](modules/01-app-anatomy.qmd), then [Experiment 1](experiments/exp01-first-app.qmd).
+New to the course? Begin with [Module 1](modules/01-app-anatomy.qmd), then [Experiment 1](experiments/exp01-install.qmd).
 
 ## The path
 
 | Read first | Then build |
 |------------|------------|
-| [Module 1: How an Android app is put together](modules/01-app-anatomy.qmd) | [Experiment 1: Environment, virtual device and first app](experiments/exp01-first-app.qmd) |
-| [Module 2: Views, attributes and events](modules/02-views-events.qmd) | [Experiment 2: User interface and Toast](experiments/exp02-ui-toast.qmd) |
-| [Module 3: Activities, lifecycle and intents](modules/03-activities-intents.qmd) | [Experiment 3: Intents and data passing](experiments/exp03-intents.qmd) |
-| [Module 4: Layouts and styling](modules/04-layouts-styling.qmd) | [Experiment 4: Layouts and input controls](experiments/exp04-layouts-inputs.qmd) |
-| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (first half) | [Experiment 5: A website in a WebView](experiments/exp05-webview.qmd), then Lab Exam I |
-| [Module 5: Saving data](modules/05-saving-data.qmd) | [Experiment 6: Preferences and files](experiments/exp06-storage.qmd), [Experiment 7: SQLite](experiments/exp07-sqlite.qmd) |
-| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (second half) | [Experiment 8: HTML5, CSS and JavaScript](experiments/exp08-html5-js.qmd) |
-| [Project briefs](reference/open-ended.qmd) | [Experiment 9: Open-ended project](experiments/exp09-open-ended.qmd), then Lab Exam II |
+| [Module 1: How an Android app is put together](modules/01-app-anatomy.qmd) | [Experiment 1: Install Android Studio](experiments/exp01-install.qmd)<br>[Experiment 2: Display a message](experiments/exp02-first-app.qmd) |
+| [Module 2: Views, attributes and events](modules/02-views-events.qmd) | [Experiment 3: Add two numbers](experiments/exp03-add-numbers.qmd)<br>[Experiment 4: Numbers up to 10 with Toast](experiments/exp04-toast.qmd) |
+| [Module 3: Activities, lifecycle and intents](modules/03-activities-intents.qmd) | [Experiment 5: Login and a second page](experiments/exp05-login.qmd)<br>[Experiment 6: Send a number and find its factorial](experiments/exp06-pass-data.qmd) |
+| [Module 4: Layouts and styling](modules/04-layouts-styling.qmd) | [Experiment 7: Five layouts](experiments/exp07-layouts.qmd)<br>[Experiment 8: RadioGroup, RadioButton and CheckBox](experiments/exp08-registration-form.qmd) |
+| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (first half) | [Experiment 9: A website in a WebView](experiments/exp09-website.qmd), then Lab Exam I |
+| [Module 5: Saving data](modules/05-saving-data.qmd) | [Experiment 10: SharedPreferences](experiments/exp10-shared-preferences.qmd)<br>[Experiment 11: Internal storage](experiments/exp11-internal-storage.qmd)<br>[Experiment 12: SQLite](experiments/exp12-sqlite.qmd) |
+| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (second half) | [Experiment 13: A local HTML5 page](experiments/exp13-local-html.qmd)<br>[Experiment 14: HTML5, CSS and JavaScript](experiments/exp14-html-css-js.qmd) |
+| [Project briefs](reference/open-ended.qmd) | [Experiment 15: Open-ended project](experiments/exp15-open-ended.qmd), then Lab Exam II |
 
 Topics become links when they are released.
 

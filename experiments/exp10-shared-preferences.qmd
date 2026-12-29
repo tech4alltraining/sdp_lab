@@ -1,0 +1,176 @@
+---
+title: "Experiment 10: Save a profile with SharedPreferences"
+description: "Keep a name, a branch and a setting after the app closes."
+co: "CO3"
+hours: 4
+weeks: "8–9"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "10"
+  title: "Storing data using SharedPreferences"
+  aim: "To develop an Android application to store data using a SharedPreferences object."
+  project: "SavedProfile"
+  package: "com.example.savedprofile"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Read the first half of [Module 5](../modules/05-saving-data.qmd) and do Demo 1.
+:::
+
+**After this experiment you can**
+
+- save, read and clear values with SharedPreferences
+- handle the first run, when nothing is saved
+- let a saved setting change how the screen looks
+
+## Concept primer
+
+### Load, change, save
+
+Every screen that keeps data does three things at three moments:
+
+```{mermaid}
+%%| fig-cap: "The life of saved data"
+flowchart LR
+  A[onCreate<br/>load] --> B[User types<br/>only in memory]
+  B -->|Save| C[Storage]
+  C -->|next time the app opens| A
+```
+
+Between typing and saving, the text exists only on the screen. **If the app closes before Save, the change is lost.** An app should therefore tell the user what has been saved. This one shows a Toast.
+
+### Nothing saved is not an error
+
+On the first run there is no profile. `getString(KEY_NAME, "")` then returns its second value, the **default**. The app uses that to decide which welcome to show.
+
+| Saved name | The app shows |
+|------------|---------------|
+| `""` (nothing saved) | *Welcome. Tell us your name.* |
+| `"Anu Raj"` | *Welcome back, Anu Raj* |
+
+### One set of names
+
+A value is found by its **key**. If you save under `"name"` and read `"Name"`, there is no error, and you always get the default. The keys are therefore constants at the top of the class. This is the same rule as for extras in [Experiment 6](exp06-pass-data.qmd).
+
+### One method fills the screen
+
+`showProfile()` runs when the app opens, after *Save* and after *Clear*. The screen then always shows what is really in storage.
+
+## Practice demo
+
+### Demo: see the file yourself
+
+Run Demo 1 of [Module 5](../modules/05-saving-data.qmd) first, so that there is something to see.
+
+1. In Android Studio, open **View → Tool Windows → Device Explorer**.
+2. Go to `data/data/` and open the folder with your package name.
+3. Open `shared_prefs/counter.xml`. SharedPreferences is an XML file.
+
+Anyone with a debug version of the app and a cable can read this file. **Never store a password in it.**
+
+## Anatomy and styling
+
+```text
+LinearLayout (main)
+└── LinearLayout, 24dp padding
+    ├── TextView   title
+    ├── TextView   (tvWelcome)
+    ├── EditText   (etName)
+    ├── EditText   (etBranch)
+    ├── CheckBox   (cbLarge)
+    └── LinearLayout, horizontal
+        ├── Button (btnSave)      weight 1
+        └── Button (btnClear)     weight 1
+```
+
+The size of the welcome text comes from the saved setting, so it is set in Java. `setTextSize(28)` means 28 **sp**.
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Forgetting `apply()`.** There is no error, and nothing is saved.
+- **Different keys** for writing and reading. You always get the default.
+- **Reading with the wrong type.** `getInt` on a key that holds text crashes the app with `ClassCastException`.
+:::
+
+## Full-app bridge
+
+SharedPreferences suits settings: a few named values, such as a theme, a language or the last user name. It does not suit a long text or a list. The [next experiment](exp11-internal-storage.qmd) saves a longer text in a file, and a list of students needs a database.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [SavedProfile]{data-field="project-name"}
+- Package name: [com.example.savedprofile]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp10-savedprofile/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp10-savedprofile/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp10-savedprofile/src/main/java/com/example/savedprofile/MainActivity.java >}}
+```
+
+**Step 5. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| Open the app for the first time | *Welcome. Tell us your name.* |
+| *Save* with no name | An error on the name field |
+| Fill in the form, tick the box, *Save* | *Welcome back*, with the name, in larger text |
+| Close the app from the recent apps screen and open it | All the values are still there |
+| *Clear* | The form is empty again |
+
+**Step 6. Look at the file.** In **Device Explorer**, open `data/data/`, then your package, and find `shared_prefs/profile.xml`.
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![Profile saved](../images/exp10.png){.phone fig-alt="Profile screen with Welcome back, Anu Raj in large text, the branch Computer Engineering, a ticked box for large welcome text, Save and Clear buttons, and a Toast reading Profile saved"}
+
+::: {.screenshot-slot}
+Your screenshot: profile.xml in Device Explorer
+:::
+:::
+
+**Layout notes:** one column with 24dp padding and a pair of equal buttons.
+
+### Result
+
+An Android application to store data using a SharedPreferences object was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 10"}
+- `editor.commit()` makes the screen wait for the storage. Use `apply()`.
+- `android.support` imports and layouts do not compile. Use `androidx`.
+:::
+
+## Viva questions
+
+1. What kind of data suits SharedPreferences?
+2. What is the second value in `getString("name", "")` for?
+3. What is the difference between `apply()` and `commit()`?
+4. What happens to the saved values when the app is uninstalled?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. A few named values, such as settings.
+2. It is returned when the key has never been saved.
+3. `apply()` returns at once and writes in the background. `commit()` waits and returns whether the writing worked.
+4. They are deleted with the app. If backup is on, Android may restore them after a new install.
+:::

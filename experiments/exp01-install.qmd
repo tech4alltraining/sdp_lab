@@ -1,0 +1,148 @@
+---
+title: "Experiment 1: Install Android Studio"
+description: "Install Android Studio and create virtual phones of two sizes."
+co: "CO1"
+hours: 5
+weeks: "1–2"
+aliases:
+  - exp01-first-app.html
+lab:
+  exp: "1"
+  title: "Installation of Android Studio"
+  aim: "To install Android Studio and create Android Virtual Devices with different screen sizes."
+  project: "Not applicable"
+  package: "Not applicable"
+  min-sdk: "Not applicable"
+  target-sdk: "Not applicable"
+  launcher: "Not applicable"
+  secondary: "Not applicable"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 1](../modules/01-app-anatomy.qmd). You need a computer with at least 8 GB of memory, about 20 GB of free disk space, and an internet connection.
+:::
+
+**After this experiment you can**
+
+- install Android Studio and the Android SDK
+- say what the SDK, Gradle, an AVD and the emulator each do
+- create virtual devices with different screen sizes and start them
+
+## Concept primer
+
+### Four tools in one window
+
+| Tool | What it does |
+|------|--------------|
+| **Android Studio** | The editor where you write, build and run |
+| **Android SDK** | The Android libraries and command line tools |
+| **Gradle** | Builds your files into an installable APK |
+| **Emulator** | Runs a virtual phone on your computer |
+
+An **AVD** (Android Virtual Device) is the description of one virtual phone: its screen size, its Android version and its memory. The emulator reads the AVD and runs it. You can have many AVDs and one emulator program.
+
+### Why two screen sizes
+
+Android runs on small phones, large phones and tablets. A screen that looks right on one can be cut off on another. Two virtual devices of different sizes let you find that out before your users do.
+
+## Practice demo
+
+### Demo: get to know the virtual phone
+
+Do **Parts A and B** of the [procedure](#lab-record) first. Then, on the running virtual phone:
+
+1. Open the list of apps by dragging up from the bottom of the screen.
+2. Open **Settings → About emulated device** and find the Android version.
+3. Use the buttons beside the phone to turn it on its side and back.
+4. Press the Home button, then reopen Settings from the recent apps screen.
+
+It behaves like a real phone because it runs the real Android system. Only the hardware is imitated.
+
+## Anatomy and styling
+
+The parts of a virtual device, as you choose them in Device Manager:
+
+| Part | What it decides |
+|------|-----------------|
+| Hardware profile, such as *Medium Phone* | Screen size and sharpness |
+| System image | The Android version |
+| Services: *Google Play* or *Google APIs* | Whether the Play Store is there |
+| Startup orientation | Upright or on its side |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **The emulator is very slow or does not start.** Hardware virtualization is switched off. Switch it on in the computer's BIOS or UEFI settings, where it is called *Intel VT-x* or *AMD-V / SVM*.
+- **The disk fills up.** Each system image needs several gigabytes. Two devices can share one image.
+- **The setup wizard was cancelled.** The SDK is then missing. Open **SDK Manager** and install a platform there.
+:::
+
+## Full-app bridge
+
+Everything in this course is built and run with these tools. In the [next experiment](exp02-first-app.qmd) you make an app and send it to both devices.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+#### Part A: Install Android Studio
+
+**Step 1. Install.**
+
+1. Download Android Studio for your system from <https://developer.android.com/studio>.
+2. Install it:
+   - **Windows:** run the `.exe` file, keep **Android Virtual Device** ticked, and click **Next** until it finishes.
+   - **Ubuntu:** extract the `.tar.gz` file, open a terminal in `android-studio/bin` and run `./studio` (`./studio.sh` in older versions).
+3. Start Android Studio. In the setup wizard choose **Standard** and accept the licences. The wizard downloads the SDK.
+4. Open **More Actions → SDK Manager** and note the installed API level.
+
+#### Part B: Create virtual devices
+
+**Step 2. Make two phones of different sizes.**
+
+1. Open **More Actions → Virtual Device Manager**.
+2. Click **+** (*Create Virtual Device*), choose **Medium Phone**, and click **Next**.
+3. Choose a system image, download it if asked, and click **Finish**.
+4. Repeat with **Small Phone** or a tablet.
+5. Press ▶ beside a device to start it.
+
+6. When the home screen appears, the installation works.
+
+### Sample UI
+
+::: {layout="[1,1]"}
+::: {.screenshot-slot}
+Your screenshot: Device Manager with both devices
+:::
+
+::: {.screenshot-slot}
+Your screenshot: one virtual phone running
+:::
+:::
+
+**Layout notes:** compare the two home screens. The same Android shows more on the larger one, and does not simply enlarge it.
+
+### Result
+
+Android Studio was installed, and virtual devices of two screen sizes were created and started successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 1"}
+- The manual installs a separate JDK and sets environment variables. Android Studio now includes a JDK, so skip that.
+- It installs Intel HAXM, which is discontinued.
+:::
+
+## Viva questions
+
+1. What is the difference between an AVD and the emulator?
+2. What does Gradle do?
+3. What is the Android SDK?
+4. Why do you test on more than one screen size?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The AVD is the description of a virtual phone. The emulator is the program that runs it.
+2. It builds the source files into an APK that can be installed.
+3. The Android libraries and command line tools needed to build apps.
+4. Users have phones and tablets of many sizes, and a layout can fail on some of them.
+:::
+
+**Next:** [Experiment 2](exp02-first-app.qmd) puts your first app on these devices.

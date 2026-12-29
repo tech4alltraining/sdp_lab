@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">HtmlCard</string>
+    <string name="page_url">https://appassets.androidplatform.net/assets/index.html</string>
+    <string name="error_no_app">No app can open this link</string>
+</resources>

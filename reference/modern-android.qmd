@@ -20,7 +20,7 @@ The printed lab manual was written for Android Studio 2.2. Many tutorials online
 | Legacy | Now |
 |--------|-----|
 | `toast.setGravity(…)` | Ignored for text toasts when the app targets API 30 or later |
-| A loop that shows ten toasts | The system keeps five waiting and drops the rest. See [Experiment 2](../experiments/exp02-ui-toast.qmd) |
+| A loop that shows ten toasts | The system keeps five waiting and drops the rest. See [Experiment 4](../experiments/exp04-toast.qmd) |
 | Content starts below the status bar | Apps that target API 35 or later draw behind the system bars, so the template adds padding |
 | `onBackPressed()` | Not called on Android 16 when the app targets API 36. Use `getOnBackPressedDispatcher().addCallback(…)` |
 

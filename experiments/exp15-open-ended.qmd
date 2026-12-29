@@ -1,0 +1,54 @@
+---
+title: "Experiment 15: Open-ended project"
+description: "Design and build your own app in a group of two or three."
+co: "CO4"
+hours: 5
+weeks: "13–15"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "15"
+  title: "Open-ended project"
+  aim: "To design and develop an Android application for a problem chosen by the group."
+  project: "ProjectName"
+  package: "com.example.projectname"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "As designed"
+---
+
+::: {.callout-note title="Before you start"}
+Choose a brief from the [project list](../reference/open-ended.qmd). No two groups may choose the same one.
+:::
+
+## Concept primer
+
+Plan before you type. Draw each screen on paper, list what each one needs to know, and mark which data must be saved.
+
+## Practice demos
+
+- **Demo 1:** draw the screens of an app you use every day, with arrows for the intents.
+
+## Anatomy and styling
+
+*To be written:* a checklist for screens, styles and strings.
+
+## Full-app bridge
+
+This project is the full app. It should use at least two activities, one form with checking, and one kind of storage.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+*To be written.*
+
+### Sample UI
+
+::: {.screenshot-slot}
+Your screenshot
+:::
+
+### Result
+
+*To be written.*

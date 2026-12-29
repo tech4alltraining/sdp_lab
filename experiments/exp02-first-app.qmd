@@ -1,0 +1,196 @@
+---
+title: "Experiment 2: Display a message"
+description: "Create your first app and run it on an emulator and a phone."
+co: "CO1"
+hours: 3
+weeks: "3"
+lab:
+  exp: "2"
+  title: "Displaying a message"
+  aim: "To develop an Android application that displays a message, and run it on an emulator and on a phone."
+  project: "FirstApp"
+  package: "com.example.firstapp"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 1](exp01-install.qmd). You should also know from [Module 1](../modules/01-app-anatomy.qmd) what an activity, a layout, a resource and the manifest are.
+:::
+
+**After this experiment you can**
+
+- create a project and change its text
+- run an app on an emulator and on a phone
+- find your own messages in Logcat
+
+## Concept primer
+
+### What happens when you press Run
+
+```{mermaid}
+%%| fig-cap: "From source files to a running app"
+flowchart LR
+  A[Java and XML] -->|Gradle builds| B[APK]
+  B -->|adb installs| C[Emulator or phone]
+  C --> D[MainActivity opens]
+```
+
+**adb** (Android Debug Bridge) is the program that carries the APK to the device. It treats a virtual phone and a real one alike, so your code does not change between them.
+
+### What the template gives you
+
+A new project already has a working `MainActivity`. Two parts of it need explaining:
+
+- `super.onCreate(savedInstanceState)` lets Android do its own setting up first. The app crashes without it.
+- `EdgeToEdge.enable(this)` and the lines after it handle the system bars. New versions of Android draw your app behind the clock and the navigation bar. These lines add padding equal to the size of the bars, so that nothing is hidden.
+
+Leave those lines as they are. They are in every activity in this portal.
+
+## Practice demos
+
+Create a project named **Playground** with package `com.example.playground`. Step 1 of the [procedure](#lab-record) shows how. You will use it for every demo this semester.
+
+### Demo 1: send yourself a message
+
+**Logcat** is the window where a running app prints messages. It is the first place to look when something fails.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo02-logcat/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Run the app. Open **Logcat** at the bottom of Android Studio and type `tag:FirstDemo` in the filter box. You should see two lines; the second gives the API level of your device.
+
+### Demo 2: move text, colour and size out of the layout
+
+Create the last two files with *right-click `res/values` → New → Values Resource File* if they are not there. Android Studio may already have put `black` and `white` in `colors.xml`; keep them and add `brand`.
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/demo01-resources/src/main/res/values/strings.xml >}}
+```
+
+```{.xml filename="res/values/colors.xml"}
+{{< include ../code/demo01-resources/src/main/res/values/colors.xml >}}
+```
+
+```{.xml filename="res/values/dimens.xml"}
+{{< include ../code/demo01-resources/src/main/res/values/dimens.xml >}}
+```
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo01-resources/src/main/res/layout/activity_main.xml >}}
+```
+
+**Now change it:** make the text blue and larger without opening `activity_main.xml`.
+
+## Anatomy and styling
+
+```text
+ConstraintLayout  (main)
+├── TextView      (tvMessage)   tied to all four sides, so it sits in the middle
+└── TextView      (tvAuthor)    top tied to the bottom of tvMessage
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `layout_width="match_parent"` | The root fills the screen |
+| `layout_width="wrap_content"` | Each text is as wide as its words |
+| `id="@+id/tvMessage"` | Gives the view a name, so `tvAuthor` can be placed below it |
+| `text="@string/message"` | The words are in `strings.xml` |
+| `textSize="28sp"` | Text sizes are in sp |
+| `layout_marginTop="8dp"` | A gap between the two texts |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Wrong template.** *Empty Activity* gives you Kotlin and no `activity_main.xml`. Choose **Empty Views Activity**.
+- **An apostrophe in strings.xml.** Write `Don\'t`, not `Don't`, or the build fails.
+- **Missing constraints.** A view without them jumps to the top left corner when the app runs.
+:::
+
+## Full-app bridge
+
+Every app you build from now on starts from this skeleton: a manifest naming the launcher activity, one activity, one layout, and text in `strings.xml`. Later experiments add to it and never replace it.
+
+Changing `app_name` changes the name under the icon. The package name is different: it is the app's identity on the phone and in Google Play, so choose it carefully at the start.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.**
+
+1. Choose **New Project → Empty Views Activity → Next**.
+2. Name: [FirstApp]{data-field="project-name"}
+3. Package name: [com.example.firstapp]{data-field="package-name"}
+4. Language: **Java**. Minimum SDK: [API 24 (Android 7.0)]{data-field="minimum-sdk"}
+5. Click **Finish** and wait until the first build ends.
+
+**Step 2. Write the text.** Replace *your name* with your own.
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp02-firstapp/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.** Open `activity_main.xml` and switch to the **Code** view.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp02-firstapp/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Check the activity.** Android Studio wrote this file. Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp02-firstapp/src/main/java/com/example/firstapp/MainActivity.java >}}
+```
+
+**Step 5. Run on the emulator.** Choose a virtual device in the toolbar and press **Run ▶**. Then run on the second device and compare.
+
+**Step 6. Run on a phone.**
+
+1. On the phone, open **Settings → About phone** and tap **Build number** seven times.
+2. In **Developer options**, switch on **USB debugging**.
+3. Connect the cable and accept the message on the phone.
+4. Choose the phone in the toolbar and press **Run ▶**.
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![Reference screen](../images/exp02.png){.phone fig-alt="App showing the text This is my first app in the middle of the screen, with Developed by: your name below it"}
+
+::: {.screenshot-slot}
+Your screenshot: the app on the smaller device
+:::
+:::
+
+**Layout notes:** both texts are centred on every screen size, because they are tied to the parent and to each other, not to fixed positions.
+
+### Result
+
+An Android application displaying a message was developed and executed successfully on an emulator and on a phone.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 2"}
+- *Empty Activity* now creates a Kotlin project without a layout file. Choose **Empty Views Activity**.
+- The layout uses `android.support.constraint.ConstraintLayout`, and the Java imports `android.support.v7.app.AppCompatActivity`. Neither compiles in a new project. Use the `androidx` names above.
+- The `TextView` has a fixed size and a position by percentage, and the text is written in the layout. Use `wrap_content`, constraints and `strings.xml`.
+
+More in [Legacy manual and modern Android](../reference/modern-android.qmd).
+:::
+
+## Viva questions
+
+1. How does Android know which activity to open first?
+2. What is the difference between `minSdk` and `targetSdk`?
+3. Why is text kept in `strings.xml`?
+4. What does adb do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. From the `intent-filter` with `MAIN` and `LAUNCHER` in the manifest.
+2. `minSdk` is the oldest Android version that may install the app. `targetSdk` is the version the app was tested for.
+3. It can be corrected in one place, reused, and translated without touching layouts or code.
+4. It carries the APK from the computer to the emulator or phone.
+:::
+
+**Next:** [Module 2](../modules/02-views-events.qmd) shows how the app reacts to a tap.

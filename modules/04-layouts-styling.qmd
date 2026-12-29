@@ -4,7 +4,7 @@ description: "Containers that arrange views, and one place to change how an app 
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 3](../experiments/exp03-intents.qmd). Keep the [attribute cheat sheet](../reference/attributes.qmd) open in another tab.
+Finish [Experiment 6](../experiments/exp06-pass-data.qmd). Keep the [attribute cheat sheet](../reference/attributes.qmd) open in another tab.
 :::
 
 ## Containers arrange children
@@ -86,4 +86,4 @@ Read each constraint aloud as a sentence. Then delete `layout_constraintTop_toBo
 
 ## Next
 
-[Experiment 4](../experiments/exp04-layouts-inputs.qmd) builds all five syllabus layouts and a complete registration form.
+[Experiment 7](../experiments/exp07-layouts.qmd) builds all five syllabus layouts. [Experiment 8](../experiments/exp08-registration-form.qmd) builds a complete registration form.

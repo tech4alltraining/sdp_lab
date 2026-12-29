@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="16dp"
+        android:background="#D6E4F0"
+        android:padding="8dp"
+        android:text="neither"
+        android:textColor="#14213D" />
+
+    <TextView
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="16dp"
+        android:background="#D6E4F0"
+        android:gravity="center"
+        android:text="gravity: my text moves"
+        android:textColor="#14213D" />
+
+    <TextView
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="16dp"
+        android:background="#D6E4F0"
+        android:layout_gravity="end"
+        android:padding="8dp"
+        android:text="layout_gravity: I move"
+        android:textColor="#14213D" />
+
+</LinearLayout>

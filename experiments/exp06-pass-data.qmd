@@ -1,0 +1,224 @@
+---
+title: "Experiment 6: Send a number and find its factorial"
+description: "Send data to a second activity and use it there."
+co: "CO2"
+hours: 2
+weeks: "5"
+aliases:
+  - exp03-intents.html
+lab:
+  exp: "6"
+  title: "Passing data between activities using Intent"
+  aim: "To develop an Android application to read a number, send it to the next activity, and find and display its factorial there."
+  project: "FactorialIntent"
+  package: "com.example.factorialintent"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "ResultActivity"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 5](exp05-login.qmd). Look again at the table of extras in [Module 3](../modules/03-activities-intents.qmd).
+:::
+
+**After this experiment you can**
+
+- send text and numbers as extras and read them back
+- keep the names of extras in one place
+- choose a number type that is large enough for the answer
+
+## Concept primer
+
+### One screen, one job
+
+The first screen collects and checks. The second computes and shows. Neither knows how the other works. They agree on only two things: **the names of the extras** and **their types**.
+
+```{mermaid}
+%%| fig-cap: "The journey of the data"
+sequenceDiagram
+  participant M as MainActivity
+  participant A as Android
+  participant R as ResultActivity
+  M->>M: check name and number
+  M->>A: startActivity(intent with NAME, NUMBER)
+  A->>R: onCreate
+  R->>R: getStringExtra, getIntExtra
+  R->>A: finish()
+  A->>M: back on screen, fields still filled
+```
+
+### Keep the extra names in one place
+
+If the sender writes `"NUMBER"` and the receiver reads `"Number"`, there is no error. `getIntExtra` returns the default, and the app shows the factorial of 0. A constant used by both sides makes that mistake impossible:
+
+```java
+public static final String EXTRA_NUMBER = "com.example.factorialintent.NUMBER";
+```
+
+It belongs in the **receiving** activity, because that activity decides what it needs. Putting the package name in front keeps it different from other apps' names.
+
+### How large can a factorial be?
+
+Factorials grow quickly, and a Java number that grows past its limit gives a wrong answer without an error.
+
+| Type | Largest correct factorial | The next one |
+|------|--------------------------:|--------------|
+| `int` | 12! = 479,001,600 | 13! is wrong |
+| `long` | 20! = 2,432,902,008,176,640,000 | 21! is wrong |
+
+This app uses `long` and refuses numbers above 20.
+
+## Practice demo
+
+### Demo: send your name
+
+Change the two screens from [Experiment 5, Demo 1](exp05-login.qmd). The first asks for a name, and the second greets that person.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo19-extra/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.xml filename="res/layout/activity_second.xml"}
+{{< include ../code/demo19-extra/src/main/res/layout/activity_second.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo19-extra/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+```{.java filename="SecondActivity.java"}
+{{< include ../code/demo19-extra/src/main/java/com/example/playground/SecondActivity.java >}}
+```
+
+**Now break it:** change `"NAME"` to `"Name"` in `SecondActivity` only. The app does not crash. It says *Hello, null*. This is the mistake that a shared constant prevents.
+
+## Anatomy and styling
+
+```text
+MainActivity                          ResultActivity
+LinearLayout, vertical (main)         LinearLayout, vertical (main), gravity center
+└── LinearLayout, 24dp padding        ├── TextView  (tvGreeting)
+    ├── TextView   title              ├── TextView  (tvFactorial)
+    ├── EditText   (etName)           └── Button    (btnBack)
+    ├── EditText   (etNumber)
+    └── Button     (btnGo)
+```
+
+| Attribute | In these layouts |
+|-----------|------------------|
+| `inputType="textPersonName"` | Keyboard suited to names |
+| `inputType="number"` with `maxLength="2"` | At most two digits, no minus sign |
+| `gravity="center"` on the second root | Children sit in the middle of the screen |
+| `tools:text="5! = 120"` | Shown only in the editor's preview, never in the app |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Wrong reading method:** `getStringExtra` on a number returns `null`. Match the type you sent.
+- **Different names** when sending and reading. You get the default, without an error.
+- **Sending before checking.** The second activity then has to deal with bad input. Check first, and send only good values.
+:::
+
+## Full-app bridge
+
+Extras are for small values. For a large object such as a photo or a student record, send its ID and let the second screen load it from storage. That is one reason apps need a database, which comes later in the semester.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [FactorialIntent]{data-field="project-name"}
+- Package name: [com.example.factorialintent]{data-field="package-name"}
+
+**Step 2. Add the second activity.** Right-click the package, choose **New → Activity → Empty Views Activity**, and name it `ResultActivity`. Leave *Launcher Activity* unticked.
+
+**Step 3. Check the manifest.** Inside `<application>` there should be a second activity:
+
+```{.xml filename="AndroidManifest.xml"}
+<activity
+    android:name=".ResultActivity"
+    android:exported="false" />
+```
+
+**Step 4. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp06-factorialintent/src/main/res/values/strings.xml >}}
+```
+
+**Step 5. Design the first screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp06-factorialintent/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 6. Design the second screen.**
+
+```{.xml filename="res/layout/activity_result.xml"}
+{{< include ../code/exp06-factorialintent/src/main/res/layout/activity_result.xml >}}
+```
+
+**Step 7. Write the receiving activity first**, because it defines the names of the extras.
+
+```{.java filename="ResultActivity.java"}
+{{< include ../code/exp06-factorialintent/src/main/java/com/example/factorialintent/ResultActivity.java >}}
+```
+
+**Step 8. Write the sending activity.**
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp06-factorialintent/src/main/java/com/example/factorialintent/MainActivity.java >}}
+```
+
+**Step 9. Run and test.**
+
+| Input | Expected |
+|-------|----------|
+| Anu, 5, *Go* | `Hello, Anu` and `5! = 120` |
+| Anu, 0, *Go* | `0! = 1` |
+| Anu, 21, *Go* | An error on the number field; the screen does not change |
+| No name, *Go* | An error on the name field |
+| *Back* on the second screen | The first screen, with your input still there |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![MainActivity](../images/exp06-main.png){.phone fig-alt="Title Find a factorial, a name field holding Anu, a number field holding 5, and a Go button"}
+
+![ResultActivity](../images/exp06-result.png){.phone fig-alt="The texts Hello, Anu and 5! = 120 above a Back button, in the middle of the screen"}
+
+::: {.screenshot-slot}
+Your screenshot: the error for a number above 20
+:::
+:::
+
+**Layout notes:** the first screen is a form, so it starts at the top. The second shows one result, so it is centred.
+
+### Result
+
+An Android application to send a number from one activity to another, and find and display its factorial, was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 6"}
+- **Wrong answers above 12.** The factorial is stored in an `int`. 13! and above come out wrong, without any error.
+- **The number travels as text.** The manual puts a string in a `Bundle` and converts it on the second screen, so an empty field crashes the second activity. Check it first and send it as an `int`.
+- `putExtras(bundle)` still works. `putExtra` on the intent is shorter and does the same.
+:::
+
+## Viva questions
+
+1. What is an extra?
+2. Why does `getIntExtra` need a second value?
+3. Why are the names of the extras constants?
+4. Why does the app refuse numbers above 20?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. A named value that travels inside an intent.
+2. An `int` cannot be `null`, so the method needs something to return when the extra is missing.
+3. The sender and the receiver then always use the same name. A spelling mistake becomes a compiler error.
+4. 21! does not fit in a `long`, and the answer would be wrong without any warning.
+:::
+
+**Next:** [Module 4](../modules/04-layouts-styling.qmd) shows how to arrange and style a larger screen.

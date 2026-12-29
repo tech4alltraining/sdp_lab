@@ -4,7 +4,7 @@ description: "What Android does to your screen when the user leaves it, and how 
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 2](../experiments/exp02-ui-toast.qmd). You should be comfortable with `findViewById` and click listeners.
+Finish [Experiment 4](../experiments/exp04-toast.qmd). You should be comfortable with `findViewById` and click listeners.
 :::
 
 ## The lifecycle
@@ -98,4 +98,4 @@ This box is only for the state of a screen. It does not keep data after the user
 
 ## Next
 
-[Experiment 3](../experiments/exp03-intents.qmd) sends a name and a number from one screen to another.
+[Experiment 5](../experiments/exp05-login.qmd) opens a second screen after a login. [Experiment 6](../experiments/exp06-pass-data.qmd) sends a name and a number to it.

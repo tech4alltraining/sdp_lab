@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">SavedNote</string>
+    <string name="title_note">My note</string>
+    <string name="hint_note">Write something to keep</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="note_none">No note saved yet</string>
+    <string name="note_loaded">Loaded from %1$s</string>
+    <string name="note_saved">Saved in %1$s</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_write_error">The note could not be saved</string>
+    <string name="note_read_error">The note could not be read</string>
+</resources>

@@ -1,0 +1,227 @@
+---
+title: "Experiment 12: Student records with SQLite"
+description: "Insert records into a database and list them."
+co: "CO3"
+hours: 4
+weeks: "10–12"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "12"
+  title: "Inserting data into an SQLite database"
+  aim: "To develop an Android application that inserts student records into an SQLite database and displays them."
+  project: "StudentRecords"
+  package: "com.example.studentrecords"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 11](exp11-internal-storage.qmd), then read the database half of [Module 5](../modules/05-saving-data.qmd) and do Demo 3.
+:::
+
+**After this experiment you can**
+
+- create a table with `SQLiteOpenHelper`
+- insert a record safely and find out whether it was saved
+- read all the records and show them in a list
+- look inside the database while the app is running
+
+## Concept primer
+
+### Three classes, three jobs
+
+| Class | Its only job |
+|-------|--------------|
+| `Student` | Hold the facts about one student |
+| `StudentDbHelper` | Talk to the database |
+| `MainActivity` | Talk to the user |
+
+`MainActivity` contains no SQL, and the helper contains no buttons. If the table changes, only the helper changes.
+
+```{mermaid}
+%%| fig-cap: "Adding a student"
+sequenceDiagram
+  participant U as User
+  participant M as MainActivity
+  participant H as StudentDbHelper
+  participant D as college.db
+  U->>M: Add record
+  M->>M: check the fields
+  M->>H: insert(student)
+  H->>D: new row
+  D-->>H: row ID, or -1
+  H-->>M: true or false
+  M->>H: getAll()
+  H-->>M: list of students
+  M->>U: refreshed list
+```
+
+### insert() does not throw, it answers
+
+`insert()` returns the ID of the new row. If the row was refused, it returns **-1**, and writes the reason in Logcat only. **An app that ignores the answer tells the user "saved" when nothing was.**
+
+Here a row is refused when the admission number is already in the table, because that column is `UNIQUE`. Letting the database enforce this is safer than checking first in Java: the rule holds wherever the row comes from.
+
+### ContentValues
+
+`ContentValues` is a set of pairs, column name and value. `insert()` builds the SQL from it, with placeholders, so an apostrophe in a name is harmless.
+
+### From a list of objects to a list on the screen
+
+A `ListView` does not know what a student is. An **adapter** stands between the two: for each object it produces one row of the list. `ArrayAdapter` calls `toString()` on the object and puts the text in a layout. `android.R.layout.simple_list_item_1` is a one-line layout that comes with Android.
+
+## Practice demo
+
+### Demo: ask the database yourself
+
+Run [Demo 3 of Module 5](../modules/05-saving-data.qmd) and add three names. Keep the app open.
+
+1. Open **View → Tool Windows → App Inspection**, then **Database Inspector**.
+2. Choose your app's process and open `demo.db`, then the table `people`.
+3. Open a new query tab, choose `demo.db`, and run each line:
+
+```sql
+SELECT * FROM people;
+SELECT name FROM people ORDER BY name;
+SELECT * FROM people WHERE name LIKE 'D%';
+SELECT COUNT(*) FROM people;
+```
+
+Say in words what each one asks. `LIKE 'D%'` means "starts with D".
+
+## Anatomy and styling
+
+```text
+LinearLayout, vertical  (main)
+└── LinearLayout, vertical, 24dp padding
+    ├── TextView   title
+    ├── EditText   (etAdmission)
+    ├── EditText   (etName)
+    ├── EditText   (etBranch)
+    ├── Button     (btnAdd)
+    ├── TextView   (tvCount)
+    └── ListView   (lvStudents)     height 0dp, weight 1
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `inputType="number"` on a `TEXT` column | A number keyboard, but the value stays text, so `0042` keeps its zeros |
+| `inputType="textPersonName\|textCapWords"` | Each word starts with a capital |
+| `layout_height="0dp"` with `layout_weight="1"` | The list takes the space that is left, and scrolls inside it |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **A `ListView` inside a `ScrollView`.** Both try to scroll, and the list shows only one row. The list already scrolls by itself.
+- **A missing space in joined SQL**, such as `"CREATE TABLE" + TABLE`. Read the finished SQL in the Logcat error.
+- **Changing the table and running again.** See *no such column* in [Module 5](../modules/05-saving-data.qmd).
+- **Reading a cursor before `moveToNext()`.** It points before the first row, and the app crashes.
+:::
+
+## Full-app bridge
+
+You have now built all the layers of an ordinary app: a screen, a class that stores the data, and an object that travels between them.
+
+Larger projects change the tools but keep the layers:
+
+- **Room** is a library over SQLite. It writes the helper code for you and checks your SQL when the app is built.
+- **RecyclerView** replaces `ListView` when rows need pictures or several texts.
+- With thousands of rows, database work must move off the main thread, or the screen freezes.
+
+**Try it yourself:** delete a student with a long press. You need `setOnItemLongClickListener` on the list and a method in the helper that calls `getWritableDatabase().delete(TABLE, COL_ADMISSION + " = ?", new String[]{admissionNo})`. Ask the user before you delete.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [StudentRecords]{data-field="project-name"}
+- Package name: [com.example.studentrecords]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp12-studentrecords/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp12-studentrecords/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Write the `Student` class.** Right-click the package and choose **New → Java Class**. Keep your own package name in the first line of this file and the next two.
+
+```{.java filename="Student.java"}
+{{< include ../code/exp12-studentrecords/src/main/java/com/example/studentrecords/Student.java >}}
+```
+
+**Step 5. Write the database helper** in another new Java class.
+
+```{.java filename="StudentDbHelper.java"}
+{{< include ../code/exp12-studentrecords/src/main/java/com/example/studentrecords/StudentDbHelper.java >}}
+```
+
+**Step 6. Write the activity.**
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp12-studentrecords/src/main/java/com/example/studentrecords/MainActivity.java >}}
+```
+
+**Step 7. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| Open the app for the first time | *No students yet* |
+| *Add record* with an empty field | An error on that field |
+| Add 0042, Meera Nair, Computer Engineering | The record appears, *Students: 1* |
+| Add 0043, Rahul D'Souza | Added, with the apostrophe |
+| Add 0041, Anu Raj | Anu is first, because the list is in order of name |
+| Add 0042 again with another name | *Not added*, and the list does not change |
+| Close the app and open it again | All the records are still there |
+
+**Step 8. Look inside the database.** With the app open, use **App Inspection → Database Inspector**, open `college.db` and view the table `students`.
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![Three records](../images/exp12-list.png){.phone fig-alt="Form with three fields and an Add record button, above the heading Students: 3 and a list of Anu Raj, Meera Nair and Rahul D'Souza with their admission numbers and branch"}
+
+![A repeated admission number](../images/exp12-dup.png){.phone fig-alt="The same screen with the admission number 0042 typed again and the message Not added. Is this admission number already in the list?"}
+
+::: {.screenshot-slot}
+Your screenshot: the table in Database Inspector
+:::
+:::
+
+**Layout notes:** the form has a fixed place at the top. The list below takes the remaining height and scrolls by itself.
+
+### Result
+
+An Android application that inserts student records into an SQLite database and displays them was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 12"}
+- **Wrong success test.** `insertData` treats `result == 1` as a failure. `insert` returns -1 on failure and the row ID on success. The first record, with ID 1, is therefore reported as *not inserted*, and real failures are reported as *inserted*. Test for `-1`.
+- **Upgrading deletes everything.** `onUpgrade` drops the table, so every record is lost when the version changes. Use `ALTER TABLE`.
+- **The admission number is an integer.** An empty field crashes the app in `parseInt`, and zeros at the front are lost. Use `TEXT`.
+- **Extra software is not needed.** The manual downloads the file and opens it in DB Browser for SQLite. Database Inspector is part of Android Studio and shows the table while the app runs.
+:::
+
+## Viva questions
+
+1. When does Android call `onCreate` of `SQLiteOpenHelper`, and when `onUpgrade`?
+2. What does `insert()` return when the row is refused?
+3. What is a primary key?
+4. Why must user input never be joined into SQL?
+5. What does an adapter do?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. `onCreate` when the database file does not exist. `onUpgrade` when the file's version is lower than the version in the code.
+2. `-1`.
+3. A column whose value is different in every row, so that it identifies the row.
+4. The input could contain characters that change the command. This causes errors, and allows SQL injection.
+5. It turns each object in a list of data into one row on the screen.
+:::

@@ -1,0 +1,227 @@
+---
+title: "Experiment 5: Login and a second page"
+description: "Check a user name and password, then open a new page."
+co: "CO2"
+hours: 1
+weeks: "4"
+lab:
+  exp: "5"
+  title: "Opening a new activity using Intent"
+  aim: "To develop an Android application to open a new page (activity) after validating the user name and password."
+  project: "LoginIntent"
+  package: "com.example.loginintent"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "HomeActivity"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 3](../modules/03-activities-intents.qmd) and do the lifecycle demo.
+:::
+
+**After this experiment you can**
+
+- add a second activity to an app and open it with an explicit intent
+- check a user name and password before going on
+- return with `finish()`, and explain why
+
+## Concept primer
+
+### Two different checks
+
+A login form checks twice, and the user needs a different message for each:
+
+```{mermaid}
+%%| fig-cap: "What happens when Log in is tapped"
+flowchart LR
+  A[Log in] --> B{Both fields<br/>filled?}
+  B -->|no| C[setError<br/>on the empty field]
+  B -->|yes| D{User name and<br/>password right?}
+  D -->|no| E[Toast: wrong user<br/>name or password]
+  D -->|yes| F[startActivity<br/>HomeActivity]
+```
+
+The second message does not say **which** of the two is wrong. Saying *wrong password* would tell a stranger that the user name exists.
+
+### Comparing text in Java
+
+Use `equals` for text. `user == "user"` asks whether both are the same object in memory, and it can be `false` even when the letters are the same.
+
+```java
+if (user.equals(USER) && password.equals(PASSWORD)) { … }
+```
+
+### Going back
+
+*Log out* calls `finish()`. The home page is removed from the back stack, and the login page below it appears again.
+
+::: {.callout-warning title="⚠️ Passwords in code"}
+Anyone can open an APK and read the text inside it. This experiment teaches navigation only. Real apps send the password to a server that checks it.
+:::
+
+## Practice demos
+
+### Demo 1: open a second screen
+
+In Playground, right-click the package and choose **New → Activity → Empty Views Activity**. Name it `SecondActivity`. Android Studio creates the Java file and the layout, and adds the activity to the manifest.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo08-secondscreen/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.xml filename="res/layout/activity_second.xml"}
+{{< include ../code/demo08-secondscreen/src/main/res/layout/activity_second.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo08-secondscreen/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Leave `SecondActivity.java` as Android Studio made it. Open the second screen, then press the phone's Back button. **Predict first:** what happens if you press Back once more?
+
+### Demo 2: ask for something, not someone
+
+Implicit intents open other apps. Two buttons are enough.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo07-implicit/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo07-implicit/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+`ACTION_DIAL` only fills in the number; the user must press the call button. It therefore needs no permission. **Do not press call: 112 is the real emergency number.**
+
+## Anatomy and styling
+
+```text
+MainActivity                          HomeActivity
+LinearLayout, vertical (main)         LinearLayout, vertical (main), gravity center
+└── LinearLayout, 24dp padding        ├── TextView   welcome text
+    ├── TextView   title              └── Button     (btnLogout)
+    ├── EditText   (etUser)
+    ├── EditText   (etPassword)
+    └── Button     (btnLogin)
+```
+
+| Attribute | In these layouts |
+|-----------|------------------|
+| `inputType="textPassword"` | Shows dots, and keeps the text out of the keyboard's suggestions |
+| `gravity="center"` on the second root | Children sit in the middle of the screen |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **`ActivityNotFoundException`:** the second activity is missing from the manifest. This happens when you create it as a plain Java class.
+- **The same layout twice:** `HomeActivity` calls `setContentView(R.layout.activity_main)`. `findViewById(R.id.btnLogout)` then returns `null` and the app crashes.
+- **`trim()` on a password.** A space can be part of a password. Trim the user name only.
+:::
+
+## Full-app bridge
+
+An app with ten screens uses the same request ten times. The manifest lists every screen, and only the launcher needs `android:exported="true"`. `HomeActivity` has `false`, so other apps cannot open it and skip the login.
+
+In this app, Back on the home page returns to the login page. Most real apps leave the login page out of the back stack by calling `finish()` in `MainActivity` straight after `startActivity`. **Try it:** what does Back do now?
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [LoginIntent]{data-field="project-name"}
+- Package name: [com.example.loginintent]{data-field="package-name"}
+
+**Step 2. Add the second activity.** Right-click the package, choose **New → Activity → Empty Views Activity**, and name it `HomeActivity`. Leave *Launcher Activity* unticked.
+
+**Step 3. Check the manifest.** Inside `<application>` there should be a second activity:
+
+```{.xml filename="AndroidManifest.xml"}
+<activity
+    android:name=".HomeActivity"
+    android:exported="false" />
+```
+
+**Step 4. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp05-loginintent/src/main/res/values/strings.xml >}}
+```
+
+**Step 5. Design the login page.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp05-loginintent/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 6. Design the home page.**
+
+```{.xml filename="res/layout/activity_home.xml"}
+{{< include ../code/exp05-loginintent/src/main/res/layout/activity_home.xml >}}
+```
+
+**Step 7. Write the login activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp05-loginintent/src/main/java/com/example/loginintent/MainActivity.java >}}
+```
+
+**Step 8. Write the home activity.**
+
+```{.java filename="HomeActivity.java"}
+{{< include ../code/exp05-loginintent/src/main/java/com/example/loginintent/HomeActivity.java >}}
+```
+
+**Step 9. Run and test.** The user name is `user` and the password is `password`.
+
+| Input | Expected |
+|-------|----------|
+| Both empty, *Log in* | An error on the user name |
+| `user` and no password | An error on the password |
+| `user` and `bad` | Toast: *Wrong user name or password*. The password field is emptied |
+| `user` and `password` | The home page |
+| *Log out* | The login page, with an empty password |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![Login page](../images/exp05-login.png){.phone fig-alt="Title Log in, a field holding user, a password field showing dots, and a Log in button"}
+
+![Home page](../images/exp05-home.png){.phone fig-alt="The text Welcome to the home page above a Log out button, in the middle of the screen"}
+
+::: {.screenshot-slot}
+Your screenshot: the message for a wrong password
+:::
+:::
+
+**Layout notes:** the login page is a form, so it starts at the top. The home page has one message, so it is centred.
+
+### Result
+
+An Android application to open a new activity after validating the user name and password was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 5"}
+- **Back opens a new page.** The *BACK* button calls `startActivity` for `MainActivity`, which adds a second copy to the back stack. Use `finish()`.
+- `android.support` imports and layouts do not compile. Use `androidx`.
+- Fixed widths, heights and percentage positions do not suit every screen. Use `match_parent`, `wrap_content` and padding.
+:::
+
+## Viva questions
+
+1. What is the difference between an explicit and an implicit intent?
+2. What does `finish()` do to the back stack?
+3. Why is `equals` used to compare text?
+4. Why is `HomeActivity` not exported?
+5. Why must a password not be written in the code?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. An explicit intent names the class to open. An implicit intent describes an action, and Android finds an app that can do it.
+2. It removes the current activity, and the one below appears again.
+3. `equals` compares the letters. `==` asks whether both are the same object.
+4. Other apps could otherwise open it directly, without the login.
+5. Anyone who has the APK can read it.
+:::
+
+**Next:** [Experiment 6](exp06-pass-data.qmd) sends data along with the intent.

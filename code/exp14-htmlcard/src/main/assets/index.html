@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student card</h1>
+    <p>Time: <time id="clock">--:--:--</time></p>
+  </header>
+
+  <main>
+    <form id="cardForm" novalidate>
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="40" autocomplete="off" required>
+
+      <label for="birth">Date of birth</label>
+      <input id="birth" type="date" min="1980-01-01" required>
+
+      <label for="branch">Branch</label>
+      <select id="branch">
+        <option>Computer Engineering</option>
+        <option>Computer Hardware Engineering</option>
+        <option>Cyber Forensics and Information Security</option>
+      </select>
+
+      <button type="submit">Make my card</button>
+      <p id="message" role="alert"></p>
+    </form>
+
+    <section id="card" hidden>
+      <h2 id="cardName"></h2>
+      <p id="cardBranch"></p>
+      <p id="cardAge"></p>
+      <button id="send" type="button">Send to Android</button>
+    </section>
+  </main>
+
+  <footer>
+    <p id="device">Opened in a browser</p>
+    <p><a href="https://developer.mozilla.org/docs/Web/HTML">Learn more HTML</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

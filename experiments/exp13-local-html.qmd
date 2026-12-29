@@ -1,0 +1,201 @@
+---
+title: "Experiment 13: A local HTML5 page"
+description: "Two linked HTML5 pages that live inside the app."
+co: "CO4"
+hours: 2
+weeks: "12"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "13"
+  title: "Loading a local HTML file into a WebView"
+  aim: "To develop an Android application to load local HTML5 files into a WebView."
+  project: "LocalPage"
+  package: "com.example.localpage"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 9](exp09-website.qmd), then read *Pages that live inside the app* in [Module 6](../modules/06-web-bridge.qmd). The part about the bridge can wait until Experiment 14.
+:::
+
+**After this experiment you can**
+
+- write HTML5 pages with headings, lists, a table and links
+- load them from the app's own files, without the internet
+- move between the pages with links and the Back button
+
+## Concept primer
+
+### Tags that say what a part is
+
+HTML5 has tags named after the job of each part of the page. The browser does not draw them differently, but the page is easier to read, for you and for a screen reader.
+
+| Tag | Holds |
+|-----|-------|
+| `<header>` | The title and the menu |
+| `<nav>` | Links to the main pages |
+| `<main>` | What this page is about |
+| `<footer>` | Small print and outside links |
+| `<details>` and `<summary>` | A question that opens to show its answer |
+
+`<details>` opens and closes by itself. Older pages needed JavaScript for that.
+
+### Where a link leads
+
+| In the page | Leads to | Opened by |
+|-------------|----------|-----------|
+| `href="subjects.html"` | A file beside this one, in `assets` | The WebView |
+| `href="https://developer.mozilla.org/…"` | Another website | The phone's browser |
+
+The first kind is a **relative** address: it has no `https://` and starts from the current page. `shouldOverrideUrlLoading` tells the two apart by the host, as in [Experiment 9](exp09-website.qmd).
+
+### How the file reaches the WebView
+
+```{mermaid}
+%%| fig-cap: "Loading a page without the internet"
+sequenceDiagram
+  participant W as WebView
+  participant C as LocalClient
+  participant L as WebViewAssetLoader
+  W->>C: shouldInterceptRequest(…/assets/index.html)
+  C->>L: do you have this file?
+  L-->>C: yes, from app/src/main/assets
+  C-->>W: the page
+```
+
+## Practice demo
+
+### Demo: write the page in a browser first
+
+A desktop browser can open the same files. This is much faster than building the app after every change.
+
+1. Make a folder on the desktop and type `index.html` from Step 3 of the procedure into it.
+2. Open the file in Chrome.
+3. Press **F12** and click the phone icon (*Toggle device toolbar*) to see the page at phone size.
+4. Add a third rule to the list, save, and reload the page.
+
+**Now break it:** remove the `viewport` line and reload at phone size. How large is the text?
+
+## Anatomy and styling
+
+```text
+Android                          index.html              subjects.html
+LinearLayout  (main)             body                    body
+└── WebView   (webView)  ───▶    ├── header  h1, nav     ├── header  h1, nav
+                                 ├── main                ├── main
+                                 │   ├── p               │   └── table
+                                 │   ├── ol              └── footer
+                                 │   └── details × 2
+                                 └── footer  link
+```
+
+These pages have no colours and no spacing of their own. The browser's built-in style draws them. You add your own style in [Experiment 14](exp14-html-css-js.qmd).
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **`assets` in the wrong place.** It must be `app/src/main/assets`, beside `res`, not inside it.
+- **Capital letters in a file name.** `Index.html` and `index.html` are different files on Android, even if they are the same on Windows.
+- **No `<!DOCTYPE html>`.** The browser then follows rules from the 1990s, and sizes come out differently.
+:::
+
+## Full-app bridge
+
+Apps use local pages for text that has headings and lists: help, licences, terms of use. Such a page is easier to write in HTML than as twenty `TextView`s, and it works without a connection.
+
+**Try it yourself:** add a third page with your class timetable, and link it from both menus.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [LocalPage]{data-field="project-name"}
+- Package name: [com.example.localpage]{data-field="package-name"}
+
+**Step 2. Add the library** that serves local files. In `app/build.gradle.kts`, add this line inside `dependencies { }`, then click **Sync Now**.
+
+```{.kotlin filename="app/build.gradle.kts"}
+implementation("androidx.webkit:webkit:1.14.0")
+```
+
+**Step 3. Create the pages.** Right-click `app` and choose **New → Folder → Assets Folder → Finish**. In `assets`, create two files.
+
+```{.html filename="assets/index.html"}
+{{< include ../code/exp13-localpage/src/main/assets/index.html >}}
+```
+
+```{.html filename="assets/subjects.html"}
+{{< include ../code/exp13-localpage/src/main/assets/subjects.html >}}
+```
+
+**Step 4. Write the text and the layout.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp13-localpage/src/main/res/values/strings.xml >}}
+```
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp13-localpage/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 5. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp13-localpage/src/main/java/com/example/localpage/MainActivity.java >}}
+```
+
+**Step 6. Run and test.** No `INTERNET` permission is needed.
+
+| Action | Expected |
+|--------|----------|
+| Switch on airplane mode and open the app | The page *Our lab* |
+| Tap a question | Its answer opens below it |
+| Tap *Subjects* | The page with the table |
+| Press Back | *Our lab* again |
+| Press Back once more | The app closes |
+| Tap *Learn more HTML* | The phone's browser opens |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![First page](../images/exp13-home.png){.phone fig-alt="Page titled Our lab with links Home and Subjects, a numbered list of lab rules, and two questions, the first one open"}
+
+![Second page](../images/exp13-table.png){.phone fig-alt="Page titled Subjects with a table of three topics and their files"}
+
+::: {.screenshot-slot}
+Your screenshot: your own third page
+:::
+:::
+
+**Layout notes:** the Android layout is one full-screen WebView. HTML lays out everything inside it.
+
+### Result
+
+An Android application to load local HTML5 files into a WebView was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 13"}
+- `file:///android_asset/sample.html` still works, but `file://` pages are restricted. Use `WebViewAssetLoader`.
+- The `INTERNET` permission and `usesCleartextTraffic` are not needed for files inside the app. Leave them out.
+- `onBackPressed()` is not called on Android 16 when the app targets API 36. Use `OnBackPressedCallback`.
+:::
+
+## Viva questions
+
+1. What is the difference between `assets` and `res`?
+2. What does the `viewport` line do?
+3. What is a relative address?
+4. Why does this app not need the `INTERNET` permission?
+5. What is `<nav>` for?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Files in `res` have IDs in `R` and are processed by Android. Files in `assets` are kept as they are and found by name.
+2. It tells the browser to use the real width of the phone.
+3. An address that starts from the current page, such as `subjects.html`.
+4. The pages come from the app itself. The outside link is opened by the browser app, which has its own permission.
+5. It marks the links to the main pages.
+:::

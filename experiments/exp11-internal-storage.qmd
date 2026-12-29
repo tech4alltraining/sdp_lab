@@ -1,0 +1,171 @@
+---
+title: "Experiment 11: Save a note in internal storage"
+description: "Write, read and delete a file that belongs to your app."
+co: "CO3"
+hours: 4
+weeks: "9–10"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "11"
+  title: "Saving data to internal storage"
+  aim: "To develop an Android application to save data to internal storage as files."
+  project: "SavedNote"
+  package: "com.example.savednote"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 10](exp10-shared-preferences.qmd), and do Demo 2 of [Module 5](../modules/05-saving-data.qmd).
+:::
+
+**After this experiment you can**
+
+- write, read and delete a file in internal storage
+- treat a missing file as an ordinary case
+- close a file safely, even when writing fails
+
+## Concept primer
+
+### Writing and reading
+
+| To | Call | Remember |
+|----|------|----------|
+| Write | `openFileOutput(name, MODE_PRIVATE)` | Creates the file, or replaces what is in it |
+| Add at the end | `openFileOutput(name, MODE_APPEND)` | Keeps what is in it |
+| Read | `openFileInput(name)` | Fails if the file does not exist |
+| Delete | `deleteFile(name)` | Returns `false` if there was nothing to delete |
+
+A file holds **bytes**, not letters. UTF-8 is the rule for turning letters into bytes and back. Use the same rule both times, or Malayalam and Hindi text comes back damaged.
+
+### A missing file is not an error
+
+On the first run there is no file. `openFileInput` then throws `FileNotFoundException`, and the app answers *No note saved yet*.
+
+`FileNotFoundException` is one kind of `IOException`. Its `catch` must come **first**. The other way round, the general one would catch everything, and the compiler reports an error.
+
+### Tell the user what is saved
+
+Between typing and saving, the text exists only on the screen. **If the app closes before Save, the change is lost.** The line under the buttons therefore says what is really in storage, such as *Saved in note.txt*.
+
+## Practice demo
+
+### Demo: see the file yourself
+
+Run Demo 2 of [Module 5](../modules/05-saving-data.qmd) first, so that there is something to see.
+
+1. In Android Studio, open **View → Tool Windows → Device Explorer**.
+2. Go to `data/data/` and open the folder with your package name.
+3. Open `files/diary.txt`. It holds exactly the text you wrote.
+
+## Anatomy and styling
+
+```text
+LinearLayout (main)
+└── LinearLayout, 24dp padding
+    ├── TextView   title
+    ├── EditText   (etNote)
+    ├── LinearLayout, horizontal
+    │   ├── Button (btnSaveNote)      weight 1
+    │   └── Button (btnDeleteNote)    weight 1
+    └── TextView   (tvStatus)
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `inputType="textMultiLine"` | Enter starts a new line |
+| `minLines="5"`, `maxLines="10"` | The box starts five lines high, grows to ten, then scrolls |
+| `gravity="top\|start"` | Typing starts at the top. Without it, text sits in the middle of a tall box |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **An empty `catch`.** The app fails, and neither you nor the user knows. Always show a message.
+- **A slash in the file name.** `openFileOutput` accepts a plain name only, not a path.
+- **Closing the file on an ordinary line.** That line is skipped when writing fails. The brackets after `try` close the file in every case.
+:::
+
+## Full-app bridge
+
+Most apps have both kinds of data: settings in SharedPreferences, and content in files. Keeping them apart means that clearing one does not touch the other.
+
+One note fits in a file. A hundred notes, each with a title and a date, would be hard to search in one. That is the job of a database, in the next experiment.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [SavedNote]{data-field="project-name"}
+- Package name: [com.example.savednote]{data-field="package-name"}
+
+**Step 2. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp11-savednote/src/main/res/values/strings.xml >}}
+```
+
+**Step 3. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp11-savednote/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 4. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp11-savednote/src/main/java/com/example/savednote/MainActivity.java >}}
+```
+
+**Step 5. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| Open the app for the first time | *No note saved yet* |
+| Write a note, *Save* | *Saved in note.txt* |
+| Close the app and open it again | *Loaded from note.txt*, with the text |
+| Add words, do not save, close the app, open it | Only the saved text is there |
+| *Delete*, close the app, open it | *No note saved yet* |
+
+**Step 6. Look at the file.** In **Device Explorer**, open `data/data/`, then your package, and find `files/note.txt`.
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![Note saved](../images/exp11.png){.phone fig-alt="Note screen with the text Bring the record on Monday, Save and Delete buttons, and the status Saved in note.txt"}
+
+::: {.screenshot-slot}
+Your screenshot: note.txt in Device Explorer
+:::
+:::
+
+**Layout notes:** one column with 24dp padding. The status line under the buttons tells the user what is really saved.
+
+### Result
+
+An Android application to save data to internal storage as files was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 11"}
+- Errors are caught with `catch (Exception e) { e.printStackTrace(); }`. The user sees nothing, and reading before the first write appears to do nothing at all. Show a message.
+- The file is closed on an ordinary line, which is skipped if writing fails. Use *try-with-resources*.
+- `android:onClick="WriteBtn"` finds the method by its name. A spelling mistake is noticed only when the button is tapped, and the app crashes. Use a listener.
+:::
+
+## Viva questions
+
+1. When would you use a file and not SharedPreferences?
+2. What does `MODE_PRIVATE` do to a file that already exists?
+3. Why does the `catch` for `FileNotFoundException` come first?
+4. What does *try-with-resources* do?
+5. Can another app read `note.txt`?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. For one longer piece of content, such as a note.
+2. It replaces the contents. `MODE_APPEND` adds to them.
+3. It is a kind of `IOException`. The general `catch` would otherwise handle it, and the compiler does not allow that order.
+4. It closes the file at the end, whether or not something failed.
+5. No. Internal storage is private to the app.
+:::

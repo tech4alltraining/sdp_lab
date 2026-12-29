@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">StudentRecords</string>
+    <string name="title">Add a student</string>
+    <string name="hint_admission">Admission number</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_branch">Branch</string>
+    <string name="add">Add record</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_not_added">Not added. Is this admission number already in the list?</string>
+    <string name="added">Record added</string>
+    <string name="count">Students: %1$d</string>
+    <string name="no_students">No students yet</string>
+</resources>

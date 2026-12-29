@@ -61,15 +61,21 @@ website:
         contents:
           - href: experiments/index.qmd
             text: All experiments
-          - experiments/exp01-first-app.qmd
-          - experiments/exp02-ui-toast.qmd
-          - experiments/exp03-intents.qmd
-          - experiments/exp04-layouts-inputs.qmd
-          - experiments/exp05-webview.qmd
-          - experiments/exp06-storage.qmd
-          - experiments/exp07-sqlite.qmd
-          - experiments/exp08-html5-js.qmd
-          - experiments/exp09-open-ended.qmd
+          - experiments/exp01-install.qmd
+          - experiments/exp02-first-app.qmd
+          - experiments/exp03-add-numbers.qmd
+          - experiments/exp04-toast.qmd
+          - experiments/exp05-login.qmd
+          - experiments/exp06-pass-data.qmd
+          - experiments/exp07-layouts.qmd
+          - experiments/exp08-registration-form.qmd
+          - experiments/exp09-website.qmd
+          - experiments/exp10-shared-preferences.qmd
+          - experiments/exp11-internal-storage.qmd
+          - experiments/exp12-sqlite.qmd
+          - experiments/exp13-local-html.qmd
+          - experiments/exp14-html-css-js.qmd
+          - experiments/exp15-open-ended.qmd
       - section: "Lab record"
         contents:
           - templates/worksheet.qmd

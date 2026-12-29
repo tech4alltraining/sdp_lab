@@ -4,7 +4,7 @@ description: "Activities, layouts, resources, the manifest and Gradle, before yo
 ---
 
 ::: {.callout-note title="Before you start"}
-You need only Java classes and methods from Semester 4. This module has no typing: read it before the first lab hour, then do [Experiment 1](../experiments/exp01-first-app.qmd).
+You need only Java classes and methods from Semester 4. This module has no typing: read it before the first lab hour, then do [Experiment 1](../experiments/exp01-install.qmd).
 :::
 
 ## The idea
@@ -83,7 +83,7 @@ If your lab has a different version installed, use that and write it in your rec
 Find the answers in this file. Do not run anything.
 
 ```{.xml filename="AndroidManifest.xml"}
-{{< include ../code/exp03-factorialintent/src/main/AndroidManifest.xml >}}
+{{< include ../code/exp06-factorialintent/src/main/AndroidManifest.xml >}}
 ```
 
 1. How many screens does the app have?
@@ -112,4 +112,4 @@ A layout contains `android:text="@string/greeting"`, and the app shows *Welcome*
 
 ## Next
 
-You know what the parts are. In [Experiment 1](../experiments/exp01-first-app.qmd) you create them and watch them run.
+You know what the parts are. [Experiment 1](../experiments/exp01-install.qmd) installs the tools. In [Experiment 2](../experiments/exp02-first-app.qmd) you create the parts and watch them run.

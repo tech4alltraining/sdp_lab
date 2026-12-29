@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">LoginIntent</string>
+    <string name="title_login">Log in</string>
+    <string name="hint_user">User name</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Log in</string>
+    <string name="logout">Log out</string>
+    <string name="error_required">This field is required</string>
+    <string name="error_login">Wrong user name or password</string>
+    <string name="welcome">Welcome to the home page</string>
+</resources>

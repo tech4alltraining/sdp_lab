@@ -1,0 +1,215 @@
+---
+title: "Experiment 7: Five layouts"
+description: "Build Linear, Relative, Table, Absolute and Frame layouts and compare them."
+co: "CO2"
+hours: 2
+weeks: "5"
+aliases:
+  - exp04-layouts-inputs.html
+lab:
+  exp: "7"
+  title: "Android layouts"
+  aim: "To develop an Android application to implement Linear, Relative, Table, Absolute and Frame layouts."
+  project: "LayoutGallery"
+  package: "com.example.layoutgallery"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "LayoutDemoActivity"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 4](../modules/04-layouts-styling.qmd) and do both demos.
+:::
+
+**After this experiment you can**
+
+- build the same screen with different layouts and say which suits it
+- show several layouts with one activity
+- explain why fixed positions fail on other phones
+
+## Concept primer
+
+### How each layout places its children
+
+| Layout | Each child is placed |
+|--------|----------------------|
+| `LinearLayout` | After the one before it, in a column or a row |
+| `RelativeLayout` | Next to another view, or against an edge of the parent |
+| `TableLayout` | In rows and columns |
+| `FrameLayout` | On top of the one before it, like sheets of paper |
+| `AbsoluteLayout` | At an exact x and y position |
+
+`ConstraintLayout`, which new projects use, does the work of the first three without nesting.
+
+### One activity, many layouts
+
+The gallery has five layouts to show. Five activities would be five copies of the same code. Instead, one activity receives **which layout to show** as an extra, as in [Experiment 6](exp06-pass-data.qmd).
+
+Turning a layout file into view objects is called **inflating**. `setContentView` does it for a whole screen. `getLayoutInflater().inflate(layoutId, container, true)` does it for one part and puts the result inside `container`.
+
+## Practice demo
+
+### Demo: gravity and layout_gravity
+
+These two names are easily confused. Leave `MainActivity` as Android Studio made it.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo20-gravity/src/main/res/layout/activity_main.xml >}}
+```
+
+| Attribute | Moves | Read it as |
+|-----------|-------|------------|
+| `gravity` | The contents of this view | "My children, or my text, go there" |
+| `layout_gravity` | This view inside its parent | "I go there" |
+
+**Predict, then check:** give the third box both attributes. What moves?
+
+## Anatomy and styling
+
+```text
+MainActivity                                LayoutDemoActivity
+LinearLayout (main)                         an empty container
+└── LinearLayout, 24dp padding                  one of the five layouts
+    ├── TextView   title                        is inflated into it
+    ├── Button     (btnLinear)
+    ├── Button     (btnRelative)
+    ├── Button     (btnTable)
+    ├── Button     (btnFrame)
+    └── Button     (btnAbsolute)
+```
+
+### The five layouts compared
+
+| Layout | What to notice when you run it |
+|--------|--------------------------------|
+| Linear | Two buttons share the row through `layout_weight` |
+| Relative | *Cancel* is placed from the position of *Log in* |
+| Table | `stretchColumns="1"` gives the spare width to the second column |
+| Frame | The badge is drawn over the photo area, because it comes later in the file |
+| Absolute | *Log in* starts at x = 300dp. On a 411dp wide phone it fits; on a 320dp one most of it is off the screen |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Counting columns from 1.** In `stretchColumns`, the first column is 0.
+- **No `orientation` in a `LinearLayout`.** It is horizontal unless you say otherwise, so the second view may be pushed off the screen.
+- **`layout_below` in a `LinearLayout`.** Only `RelativeLayout` understands it. Other parents ignore it without an error.
+:::
+
+## Full-app bridge
+
+Real screens combine layouts: a form in a column, with a row of two buttons at the end. Each extra level takes more work to draw, so stop at two or three levels. For anything deeper use `ConstraintLayout`.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [LayoutGallery]{data-field="project-name"}
+- Package name: [com.example.layoutgallery]{data-field="package-name"}
+
+**Step 2. Add the second activity** with *New → Activity → Empty Views Activity*, named `LayoutDemoActivity`.
+
+**Step 3. Write the text and the colours.** If `colors.xml` already has `black` and `white`, keep them.
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/values/strings.xml >}}
+```
+
+```{.xml filename="res/values/colors.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/values/colors.xml >}}
+```
+
+**Step 4. Design the menu screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 5. Create the five layouts.** For each, right-click `res/layout` and choose **New → Layout Resource File**.
+
+```{.xml filename="res/layout/layout_linear.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/layout_linear.xml >}}
+```
+
+```{.xml filename="res/layout/layout_relative.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/layout_relative.xml >}}
+```
+
+```{.xml filename="res/layout/layout_table.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/layout_table.xml >}}
+```
+
+```{.xml filename="res/layout/layout_frame.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/layout_frame.xml >}}
+```
+
+```{.xml filename="res/layout/layout_absolute.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/layout_absolute.xml >}}
+```
+
+**Step 6. Create the screen that shows them.**
+
+```{.xml filename="res/layout/activity_layout_demo.xml"}
+{{< include ../code/exp07-layoutgallery/src/main/res/layout/activity_layout_demo.xml >}}
+```
+
+```{.java filename="LayoutDemoActivity.java"}
+{{< include ../code/exp07-layoutgallery/src/main/java/com/example/layoutgallery/LayoutDemoActivity.java >}}
+```
+
+**Step 7. Write the menu activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp07-layoutgallery/src/main/java/com/example/layoutgallery/MainActivity.java >}}
+```
+
+**Step 8. Run.** Open each layout, turn the phone, and write down what changes. Repeat on your smaller virtual device.
+
+### Sample UI
+
+::: {layout="[[1,1,1],[1,1,1]]"}
+![Menu](../images/exp07-gallery.png){.phone fig-alt="Title Layout gallery above five buttons, one for each layout"}
+
+![LinearLayout](../images/exp07-linear.png){.phone fig-alt="User name and password fields above two buttons of equal width"}
+
+![RelativeLayout](../images/exp07-relative.png){.phone fig-alt="User name and password fields with Cancel and Log in at the bottom right"}
+
+![TableLayout](../images/exp07-table.png){.phone fig-alt="Labels in the first column, fields in the second, and one button across both"}
+
+![FrameLayout](../images/exp07-frame.png){.phone fig-alt="A pale rectangle labelled Photo area with a green NEW badge over its top right corner"}
+
+![AbsoluteLayout](../images/exp07-absolute.png){.phone fig-alt="A user name field and a button pushed to the right of the screen, with empty space on the left"}
+
+:::
+
+**Layout notes:** the first four adapt to the width of the screen. The last one does not.
+
+### Result
+
+An Android application to implement Linear, Relative, Table, Absolute and Frame layouts was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 7"}
+- `fill_parent` is the old name of `match_parent`.
+- `AbsoluteLayout` is still in the syllabus, so it is included. It is deprecated, and you should not use it in a project.
+:::
+
+## Viva questions
+
+1. What is the difference between `gravity` and `layout_gravity`?
+2. Why does `AbsoluteLayout` fail on different phones?
+3. Why is the width `0dp` when `layout_weight` is used?
+4. In a `FrameLayout`, which child is on top?
+5. What does *inflating* a layout mean?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. `gravity` moves the contents of the view. `layout_gravity` moves the view inside its parent.
+2. Its positions are fixed, so views fall off a narrow screen or leave gaps on a wide one.
+3. So that the width comes from the weight alone, not from the length of the text.
+4. The one that comes last in the file.
+5. Turning a layout file into view objects.
+:::
+
+**Next:** [Experiment 8](exp08-registration-form.qmd) builds a complete form.

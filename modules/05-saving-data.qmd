@@ -5,7 +5,7 @@ draft: true   # delete this line to publish the page
 ---
 
 ::: {.callout-note title="Before you start"}
-Finish [Experiment 4](../experiments/exp04-layouts-inputs.qmd). You should know how to read a form, and what happens to an activity's fields when the phone is turned ([Module 3](03-activities-intents.qmd)).
+Finish [Experiment 8](../experiments/exp08-registration-form.qmd). You should know how to read a form, and what happens to an activity's fields when the phone is turned ([Module 3](03-activities-intents.qmd)).
 :::
 
 ## Memory and storage
@@ -103,11 +103,103 @@ Turning the phone destroys the activity and creates a new one, so `onCreate` run
 2. Add two lines, then read the file.
 3. Change `MODE_APPEND` to `MODE_PRIVATE`. How many lines are there after three taps?
 
+**Stop here and do [Experiment 10](../experiments/exp10-shared-preferences.qmd) and [Experiment 11](../experiments/exp11-internal-storage.qmd).** Come back for the second half before Experiment 12.
+
+## Databases: many records of one shape
+
+A **table** holds records of the same shape. Each **row** is one record, and each **column** is one fact about it.
+
+| _id | admission_no | name | branch |
+|----:|--------------|------|--------|
+| 1 | 0041 | Anu Raj | Computer Engineering |
+| 2 | 0042 | Meera Nair | Computer Engineering |
+
+- `_id` is the **primary key**: a number that is different for every row, so that each row can be found. SQLite fills it in.
+- A database is asked questions in a language called **SQL**. `SELECT name FROM students` means "give me the name column of every student".
+- **SQLite** is a small database that is built into Android. The whole database is one file in the app's private folder.
+
+::: {.callout-tip title="🧠 Analogy: the admission register"}
+A file is a sheet of paper on which you write anything. A table is the printed admission register: the columns are ruled in advance, every student gets one line, and every line has a serial number. That is why you can find somebody quickly.
+
+Where the analogy stops: a register has one fixed order, but a database can list the same rows by name today and by branch tomorrow.
+:::
+
+### Column rules
+
+Each column has a type and may have rules, and SQLite refuses a row that breaks a rule.
+
+| Written | Meaning |
+|---------|---------|
+| `TEXT`, `INTEGER`, `REAL` | Text, whole number, decimal number |
+| `NOT NULL` | Must have a value |
+| `UNIQUE` | No two rows may have the same value |
+
+An admission number is made of digits, but it is not a quantity: you never add two of them, and `0042` stored as a number becomes `42`. **Store identifiers as `TEXT`.**
+
+### SQLiteOpenHelper creates the file for you
+
+The database does not exist when the app is first installed. `SQLiteOpenHelper` checks this each time the database is opened, and calls one of two methods that you write:
+
+| Situation | Android calls |
+|-----------|---------------|
+| No database file yet | `onCreate`: create the tables |
+| The file has a lower version number than the code | `onUpgrade`: change the tables |
+| The file is up to date | Neither |
+
+The second row matters after you have released an app. Suppose version 2 needs a phone number. Users already have a file made by version 1, so `onCreate` will not run for them. You raise the version number, and add the column in `onUpgrade`:
+
+```java
+if (oldVersion < 2) {
+    db.execSQL("ALTER TABLE students ADD COLUMN phone TEXT");
+}
+```
+
+::: {.callout-warning title="⚠️ no such column"}
+If you change `CREATE TABLE` while developing and run the app again, nothing changes: the file already exists. The app then crashes with *no such column*. While you are still learning, clear the app's storage or uninstall it. In a released app, raise the version and write `onUpgrade`.
+:::
+
+### Reading rows with a Cursor
+
+A query returns a **Cursor**: a pointer to one row of the answer at a time. It starts **before** the first row, so you move before you read.
+
+```java
+while (cursor.moveToNext()) {          // false after the last row
+    String name = cursor.getString(1); // column 1: the second one asked for
+}
+```
+
+Like a file, a cursor must be closed. *Try-with-resources* does that.
+
+### Demo 3: the name that breaks the app
+
+Never build SQL by joining it with what the user typed. This demo shows why, with a perfectly ordinary name.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo17-sql/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo17-sql/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Type each name and tap the button shown. **Predict the result first.**
+
+| Type | Button |
+|------|--------|
+| `Anu` | Insert by joining text |
+| `D'Souza` | Insert by joining text |
+| `D'Souza` | Insert with a placeholder |
+| `x'),('y` | Insert by joining text |
+
+::: {.callout-note collapse="true" title="What you should see"}
+1. Anu is added.
+2. `near "Souza": syntax error`. The apostrophe ended the SQL text early.
+3. D'Souza is added correctly.
+4. **Two** rows are added, `x` and `y`. The user has changed the command itself. This is called **SQL injection**, and attackers use it to read or destroy data.
+
+With a placeholder `?`, the typed text is sent separately and is never read as SQL.
+:::
+
 ## Next
 
-[Experiment 6](../experiments/exp06-storage.qmd) uses both ways in one app.
-
-<!-- PART B, TO WRITE before Experiment 7 is released
-- Tables, rows, primary key; the role of SQLiteOpenHelper and its version number
-- ? placeholders and why joining strings into SQL is unsafe
--->
+[Experiment 12](../experiments/exp12-sqlite.qmd) keeps a list of students in a database.
