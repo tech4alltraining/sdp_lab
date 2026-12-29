@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">RegistrationForm</string>
+    <string name="gallery_title">Layout gallery</string>
+    <string name="linear">LinearLayout</string>
+    <string name="relative">RelativeLayout</string>
+    <string name="table">TableLayout</string>
+    <string name="frame">FrameLayout</string>
+    <string name="absolute">AbsoluteLayout (deprecated)</string>
+    <string name="open_form">Open registration form</string>
+    <string name="user_name">User name</string>
+    <string name="password">Password</string>
+    <string name="login">Log in</string>
+    <string name="cancel">Cancel</string>
+    <string name="badge">NEW</string>
+    <string name="photo">Photo area</string>
+    <string name="form_title">Student registration</string>
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="semester">Semester</string>
+    <string name="sem4">Semester 4</string>
+    <string name="sem6">Semester 6</string>
+    <string name="interests">Interests</string>
+    <string name="android">Android</string>
+    <string name="web">Web</string>
+    <string name="security">Cyber security</string>
+    <string name="submit">Submit</string>
+    <string name="error_name">Enter your name</string>
+    <string name="error_email">Enter a valid email address</string>
+    <string name="error_semester">Select a semester</string>
+    <string name="none">none</string>
+    <string name="summary">%1$s\n%2$s\n%3$s\nInterests: %4$s</string>
+</resources>

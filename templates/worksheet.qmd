@@ -1,0 +1,63 @@
+---
+title: "Lab record worksheet"
+description: "A blank record to fill in, for your own apps and extra experiments."
+toc: false
+---
+
+Each experiment page already has its own record. Use this blank one for an app of your own, such as the open-ended project.
+
+## Lab Record {#lab-record}
+
+::: {.lab-card}
+Your answers are saved in this browser only. **On a shared lab computer, download or print your record, then press Clear.**
+
+| Detail               | Your entry |
+|----------------------|------------|
+| Exp. No.             |            |
+| Title                |            |
+| Execution date       |            |
+| Student name         |            |
+| Roll number          |            |
+| Project name         |            |
+| Package name         |            |
+| Minimum SDK          |            |
+| Target SDK           |            |
+| Launcher activity    |            |
+| Secondary activities |            |
+| Aim                  |            |
+| Procedure            |            |
+| Sample UI notes      |            |
+| Result               |            |
+:::
+
+::: {.lab-identity}
+|          |     |
+|----------|-----|
+| Exp. No. |     |
+| Date     |     |
+| Title    |     |
+:::
+
+### Aim
+
+::: {.lab-long data-field="aim"}
+:::
+
+### Procedure
+
+::: {.lab-long data-field="procedure"}
+:::
+
+### Sample UI
+
+::: {.lab-long data-field="sample-ui-notes"}
+:::
+
+::: {.screenshot-slot}
+Your screenshot
+:::
+
+### Result
+
+::: {.lab-long data-field="result"}
+:::

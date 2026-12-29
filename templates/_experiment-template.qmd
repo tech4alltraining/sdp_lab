@@ -1,0 +1,88 @@
+---
+title: "Experiment N: Title"
+description: "One line for the experiment list."
+co: "CO2"
+hours: 3
+weeks: "N"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "N"
+  title: "Title for the record"
+  aim: "To develop an Android application that …"
+  project: "ProjectName"
+  package: "com.example.projectname"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+<!-- Copy this file to experiments/expNN-short-name.qmd and add it to _quarto.yml. -->
+
+::: {.callout-note title="Before you start"}
+Which module to read, and what the reader must already be able to do.
+:::
+
+**After this experiment you can**
+
+- …
+
+## Concept primer
+
+## Practice demos
+
+### Demo 1: …
+
+## Anatomy and styling
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- …
+:::
+
+## Full-app bridge
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.**
+
+- Name: [ProjectName]{data-field="project-name"}
+- Package name: [com.example.projectname]{data-field="package-name"}
+
+**Step 2. …** Include code from a compiled app in code/, so the page cannot
+drift from what was tested:
+
+```{.java filename="MainActivity.java"}
+{{</* include ../code/expNN-name/src/main/java/com/example/name/MainActivity.java */>}}
+```
+
+### Sample UI
+
+::: {layout="[1,1]"}
+![Reference screen](../images/expNN.png){.phone fig-alt="Describe the screen in words"}
+
+::: {.screenshot-slot}
+Your screenshot: what it should show
+:::
+:::
+
+**Layout notes:** …
+
+### Result
+
+An Android application … was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment N"}
+- …
+:::
+
+## Viva questions
+
+1. …
+
+::: {.callout-note collapse="true" title="Answers"}
+1. …
+:::

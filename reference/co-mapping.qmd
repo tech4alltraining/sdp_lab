@@ -1,0 +1,67 @@
+---
+title: "Course outcomes and experiments"
+description: "Which experiment covers which outcome of syllabus 6138."
+---
+
+## Course outcomes
+
+| CO | On completion, the student will be able to | Hours | Level |
+|----|--------------------------------------------|------:|-------|
+| CO1 | Set up an environment to develop Android applications | 8 | Applying |
+| CO2 | Make use of user interfaces in Android applications | 12 | Applying |
+| CO3 | Develop Android based database applications | 12 | Applying |
+| CO4 | Make use of HTML5 and JavaScript in mobile applications | 10 | Applying |
+| | Lab exams | 3 | |
+
+## Experiment by outcome
+
+● main coverage, ○ practised again.
+
+| Experiment | CO1 | CO2 | CO3 | CO4 | Hours |
+|------------|:---:|:---:|:---:|:---:|------:|
+| 1. Environment, AVD and first app | ● | | | | 8 |
+| 2. User interface and Toast | ○ | ● | | | 2 |
+| 3. Intents and data passing | | ● | | | 3 |
+| 4. Layouts and input controls | | ● | | | 5 |
+| 5. A website in a WebView | | ● | | ○ | 2 |
+| *Lab Exam I* | | | | | 1.5 |
+| 6. Saving data: preferences and files | | ○ | ● | | 8 |
+| 7. Student records with SQLite | | ○ | ● | | 4 |
+| 8. HTML5, CSS and JavaScript in an app | | ○ | | ● | 5 |
+| 9. Open-ended project | ○ | ○ | ○ | ● | 5 |
+| *Lab Exam II* | | | | | 1.5 |
+| **Total** | | | | | **45** |
+
+## Syllabus item to page
+
+Every module outcome in the syllabus has a home here. The last column gives the experiment number in the printed manual.
+
+| Syllabus item | Hours | Experiment | Printed manual |
+|---------------|------:|------------|----------------|
+| M1.01 Set up Android Studio | 3 | [1, Part A](../experiments/exp01-first-app.qmd) | 1 |
+| M1.02 Create an AVD, try screen sizes | 2 | [1, Part B](../experiments/exp01-first-app.qmd) | none |
+| M1.03 Simple app on emulator and phone | 3 | [1, Part C](../experiments/exp01-first-app.qmd) | 2 |
+| M2.01 Toast a message | 2 | [2](../experiments/exp02-ui-toast.qmd) | 3, 4 |
+| M2.02 Link activities, pass data | 3 | [3](../experiments/exp03-intents.qmd) | 5, 6 |
+| M2.03 Linear, Relative, Table, Absolute, Frame | 2 | [4, Part A](../experiments/exp04-layouts-inputs.qmd) | 7 |
+| M2.04 TextView, EditText, Button, RadioGroup, CheckBox | 3 | [4, Part B](../experiments/exp04-layouts-inputs.qmd) | 8 |
+| M2.05 Website in a WebView | 2 | [5](../experiments/exp05-webview.qmd) | 9 |
+| M3.01 SharedPreferences | 4 | [6, Part A](../experiments/exp06-storage.qmd) | 10 |
+| M3.02 Internal storage files | 4 | [6, Part B](../experiments/exp06-storage.qmd) | 11 |
+| M3.03 Insert into SQLite | 4 | [7](../experiments/exp07-sqlite.qmd) | 12 |
+| M4.01 Simple HTML5 applications | 2 | [8, Part A](../experiments/exp08-html5-js.qmd) | 13 |
+| M4.02 HTML5, CSS and JavaScript | 3 | [8, Part B](../experiments/exp08-html5-js.qmd) | 14 |
+| M4.03 Open-ended experiments | 5 | [9](../experiments/exp09-open-ended.qmd) | none |
+
+Pages without a link are not released yet.
+
+## Programme outcomes
+
+3 = strongly mapped, 2 = moderately, 1 = weakly. Values are from the syllabus.
+
+| | PO1 | PO2 | PO3 | PO4 | PO5 | PO6 | PO7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| CO1 | 3 | | | 3 | | | |
+| CO2 | 3 | | | 3 | | | |
+| CO3 | 3 | | | 3 | | | |
+| CO4 | 3 | 3 | 3 | 3 | | 3 | |

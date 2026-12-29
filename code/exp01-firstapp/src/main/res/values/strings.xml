@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FirstApp</string>
+    <string name="message">This is my first app</string>
+    <string name="author">Developed by: your name</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">WebsiteView</string>
+    <string name="site_url">https://en.wikipedia.org/wiki/Payyanur</string>
+    <string name="site_domain">wikipedia.org</string>
+    <string name="error_page">The page could not be loaded. Check your internet connection.</string>
+    <string name="retry">Try again</string>
+    <string name="error_no_app">No app can open this link</string>
+</resources>

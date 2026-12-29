@@ -1,0 +1,35 @@
+---
+title: "Open-ended project briefs"
+description: "Project ideas for the open-ended experiment (M4.03)."
+draft: true   # delete this line to publish the page
+---
+
+Work in groups of two or three. **No two groups may take the same project.** The syllabus counts this work in the internal evaluation, not in the end semester examination.
+
+Every project must have at least two activities, one form that checks its input, saved data, and all text in `strings.xml`.
+
+## Suggested in the syllabus
+
+| Project | Smallest useful version | If you have time |
+|---------|-------------------------|------------------|
+| **Attendance calculator** | Enter hours held and attended for each subject; show the percentage | Say how many classes are needed to reach 75% |
+| **Course outcome evaluation** | Enter marks for each question with its CO; show attainment for each CO | Save several students and show the class average |
+| **Online doctor booking** | Choose a doctor, a date and a time; save and list bookings | Refuse a slot that is already taken |
+
+## More ideas
+
+| Project | Smallest useful version |
+|---------|-------------------------|
+| Lab equipment register | Issue and return items, with a list of what is out |
+| Bus pass reminder | Save an expiry date; show the days left |
+| Expense notebook | Add an amount with a category; show totals |
+| Quiz app | Ten questions, a score, and the best score saved |
+| Offline campus guide | HTML pages in a WebView, with a native menu |
+
+## Plan to submit first
+
+1. Project name and group members
+2. The problem, in two sentences
+3. A sketch of every screen, with arrows between them
+4. What is saved, and how: preferences, file or database
+5. Who does what

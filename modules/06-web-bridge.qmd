@@ -1,0 +1,85 @@
+---
+title: "Module 6: Web pages inside an app"
+description: "WebView, page loading, and the bridge between JavaScript and Java."
+draft: true   # delete this line to publish the page
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 4](../experiments/exp04-layouts-inputs.qmd). You need to know how a listener works, and basic HTML tags such as `<h1>` and `<p>`.
+:::
+
+## A browser without the browser
+
+A **WebView** is a view that shows a web page. It goes in a layout like any other view and has a size and an ID. What it does **not** have is everything around the page in a real browser: no address bar, no Back button, no progress bar, no error messages of its own design. If your app needs one of those, you add it.
+
+::: {.callout-tip title="🧠 Analogy: a window and a shop"}
+A browser is a whole shop: door, counter, staff. A WebView is only the shop window, fitted into your own wall. You see the goods through it, but the door and the staff are your job.
+:::
+
+## What must be true before a page appears
+
+| Need | Why | If it is missing |
+|------|-----|------------------|
+| `INTERNET` permission in the manifest | Android blocks network use by an app that has not declared it | *Webpage not available*, `net::ERR_CACHE_MISS` |
+| An address starting with `https://` | Android has blocked unprotected `http://` pages by default since API 28 | `net::ERR_CLEARTEXT_NOT_PERMITTED` |
+| A working connection | The page comes from another computer | An error page |
+
+A **permission** is a line in the manifest that says what the app wants to use. `INTERNET` is a *normal* permission: Android grants it when the app is installed and does not ask the user.
+
+## Two helpers: WebViewClient and WebChromeClient
+
+A WebView reports what is happening to two helper objects. You extend the class and override the methods you care about.
+
+| Helper | Reports | Methods used in this lab |
+|--------|---------|--------------------------|
+| `WebViewClient` | Events about **pages**: a link was tapped, a page failed | `shouldOverrideUrlLoading`, `onReceivedError` |
+| `WebChromeClient` | Events about the **window around the page**: progress, title | `onProgressChanged` |
+
+*Chrome* here is an old word for the frame around a window. It does not mean the Chrome browser.
+
+::: {.callout-warning title="⚠️ Links that leave your app"}
+Without a `WebViewClient`, a tapped link opens in the phone's browser, and the user is no longer in your app. Setting any `WebViewClient`, even an empty one, keeps links inside.
+:::
+
+## JavaScript is off until you turn it on
+
+A WebView does not run JavaScript unless you ask:
+
+```java
+webView.getSettings().setJavaScriptEnabled(true);
+```
+
+Turn it on only when the page needs it and you trust the page. Many pages show their text without it.
+
+## Practice demo
+
+### Demo 1: a web page with no internet
+
+`loadDataWithBaseURL` shows HTML that you already have as text. No permission is needed, because nothing is downloaded. Use the Playground project.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo13-webtext/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo13-webtext/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Run it. The last line reads *JavaScript is off*, although the page contains a script.
+2. Add `webView.getSettings().setJavaScriptEnabled(true);` before the line that loads the page.
+3. Run it again. **Predict the last line first.**
+
+::: {.callout-note collapse="true" title="Answer"}
+The script now runs and replaces the text with *JavaScript is on*. Android Studio also shows a warning on the new line. It is a reminder to load only pages you trust.
+:::
+
+## Next
+
+[Experiment 5](../experiments/exp05-webview.qmd) shows a real website and adds what the WebView leaves out.
+
+<!-- PART B, TO WRITE before Experiment 8 is released
+- WebViewAssetLoader in place of file:///android_asset/
+- The bridge: @JavascriptInterface, addJavascriptInterface, evaluateJavascript
+- Bridge safety: never add a bridge to a WebView that loads other people's pages
+- Demo 2: a button in HTML that shows a Java toast
+-->

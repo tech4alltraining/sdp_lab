@@ -1,0 +1,239 @@
+---
+title: "Experiment 3: Intents and data passing"
+description: "Open a second screen, send data to it, and come back properly."
+co: "CO2"
+hours: 3
+weeks: "4–5"
+lab:
+  exp: "3"
+  title: "Passing data between activities using Intent"
+  aim: "To develop an Android application that validates a name and a number, sends them to a second activity using an Intent, and displays the factorial of the number there."
+  project: "FactorialIntent"
+  package: "com.example.factorialintent"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "ResultActivity"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 3](../modules/03-activities-intents.qmd) and do the lifecycle demo.
+:::
+
+**After this experiment you can**
+
+- add a second activity to an app and open it with an explicit intent
+- send text and numbers as extras and read them back
+- return with `finish()`, and explain why
+
+## Concept primer
+
+### One screen, one job
+
+The first screen collects and checks. The second computes and shows. Neither knows how the other works. They agree on only two things: **the names of the extras** and **their types**.
+
+```{mermaid}
+%%| fig-cap: "The journey of the data"
+sequenceDiagram
+  participant M as MainActivity
+  participant A as Android
+  participant R as ResultActivity
+  M->>M: check name and number
+  M->>A: startActivity(intent with NAME, NUMBER)
+  A->>R: onCreate
+  R->>R: getStringExtra, getIntExtra
+  R->>A: finish()
+  A->>M: back on screen, fields still filled
+```
+
+### Keep the extra names in one place
+
+If the sender writes `"NUMBER"` and the receiver reads `"Number"`, there is no error. `getIntExtra` returns the default, and the app shows the factorial of 0. A constant used by both sides makes that mistake impossible:
+
+```java
+public static final String EXTRA_NUMBER = "com.example.factorialintent.NUMBER";
+```
+
+It belongs in the **receiving** activity, because that activity decides what it needs. Putting the package name in front keeps it different from other apps' names.
+
+### How large can a factorial be?
+
+Factorials grow quickly, and a Java number that grows past its limit gives a wrong answer without an error.
+
+| Type | Largest correct factorial | The next one |
+|------|--------------------------:|--------------|
+| `int` | 12! = 479,001,600 | 13! is wrong |
+| `long` | 20! = 2,432,902,008,176,640,000 | 21! is wrong |
+
+This app uses `long` and refuses numbers above 20.
+
+## Practice demos
+
+### Demo 1: ask for something, not someone
+
+Implicit intents open other apps. Two buttons are enough.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo07-implicit/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo07-implicit/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+`ACTION_DIAL` only fills in the number; the user must press the call button. It therefore needs no permission. **Do not press call: 112 is the real emergency number.**
+
+### Demo 2: a login that opens a second screen
+
+In Playground, right-click the package and choose **New → Activity → Empty Views Activity**. Name it `SecondActivity`. Android Studio creates the Java file and the layout, and adds the activity to the manifest.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo08-login/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.xml filename="res/layout/activity_second.xml"}
+{{< include ../code/demo08-login/src/main/res/layout/activity_second.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo08-login/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Leave `SecondActivity.java` as Android Studio made it. Log in with `user` and `password`, then with a wrong password.
+
+::: {.callout-warning title="⚠️ Passwords in code"}
+Anyone can open an APK and read the text inside it. This demo teaches navigation only. Real apps send the password to a server that checks it.
+:::
+
+## Anatomy and styling
+
+```text
+MainActivity                          ResultActivity
+LinearLayout, vertical (main)         LinearLayout, vertical (main), gravity center
+└── LinearLayout, 24dp padding        ├── TextView  (tvGreeting)
+    ├── TextView   title              ├── TextView  (tvFactorial)
+    ├── EditText   (etName)           └── Button    (btnBack)
+    ├── EditText   (etNumber)
+    └── Button     (btnGo)
+```
+
+| Attribute | In these layouts |
+|-----------|------------------|
+| `inputType="textPersonName"` | Keyboard suited to names |
+| `inputType="number"` with `maxLength="2"` | At most two digits, no minus sign |
+| `gravity="center"` on the second root | Children sit in the middle of the screen |
+| `tools:text="5! = 120"` | Shown only in the editor's preview, never in the app |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **`ActivityNotFoundException`:** the second activity is missing from the manifest. This happens when you create it as a plain Java class.
+- **Same layout twice:** `ResultActivity` calls `setContentView(R.layout.activity_main)`. `findViewById` then returns `null` and the app crashes.
+- **Wrong reading method:** `getStringExtra` on a number returns `null`. Match the type you sent.
+:::
+
+## Full-app bridge
+
+An app with ten screens uses the same request ten times. The manifest lists every screen, and only the launcher needs `android:exported="true"`. `ResultActivity` has `false`, so other apps cannot open it.
+
+Extras are for small values. For a large object such as a photo or a student record, send its ID and let the second screen load it from storage. That is one reason apps need a database, which comes later in the semester.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [FactorialIntent]{data-field="project-name"}
+- Package name: [com.example.factorialintent]{data-field="package-name"}
+
+**Step 2. Add the second activity.** Right-click the package, choose **New → Activity → Empty Views Activity**, and name it `ResultActivity`. Leave *Launcher Activity* unticked.
+
+**Step 3. Check the manifest.** Inside `<application>` there should be a second activity:
+
+```{.xml filename="AndroidManifest.xml"}
+<activity
+    android:name=".ResultActivity"
+    android:exported="false" />
+```
+
+**Step 4. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp03-factorialintent/src/main/res/values/strings.xml >}}
+```
+
+**Step 5. Design the first screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp03-factorialintent/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 6. Design the second screen.**
+
+```{.xml filename="res/layout/activity_result.xml"}
+{{< include ../code/exp03-factorialintent/src/main/res/layout/activity_result.xml >}}
+```
+
+**Step 7. Write the receiving activity first**, because it defines the names of the extras.
+
+```{.java filename="ResultActivity.java"}
+{{< include ../code/exp03-factorialintent/src/main/java/com/example/factorialintent/ResultActivity.java >}}
+```
+
+**Step 8. Write the sending activity.**
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp03-factorialintent/src/main/java/com/example/factorialintent/MainActivity.java >}}
+```
+
+**Step 9. Run and test.**
+
+| Input | Expected |
+|-------|----------|
+| Anu, 5, *Go* | `Hello, Anu` and `5! = 120` |
+| Anu, 0, *Go* | `0! = 1` |
+| Anu, 21, *Go* | An error on the number field; the screen does not change |
+| No name, *Go* | An error on the name field |
+| *Back* on the second screen | The first screen, with your input still there |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![MainActivity](../images/exp03-main.png){.phone fig-alt="Title Find a factorial, a name field holding Anu, a number field holding 5, and a Go button"}
+
+![ResultActivity](../images/exp03-result.png){.phone fig-alt="The texts Hello, Anu and 5! = 120 above a Back button, in the middle of the screen"}
+
+::: {.screenshot-slot}
+Your screenshot: the error for a number above 20
+:::
+:::
+
+**Layout notes:** the first screen is a form, so it starts at the top. The second shows one result, so it is centred.
+
+### Result
+
+An Android application that sends data from one activity to another using an Intent, and displays the factorial of the number received, was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiments 5 and 6"}
+- **Wrong answers above 12.** The manual stores the factorial in an `int`. 13! and above come out wrong, without any error.
+- **Back opens a new screen.** The manual's *BACK* button calls `startActivity` for `MainActivity`, which adds a second copy to the back stack. Use `finish()`.
+- **The number travels as text.** The manual puts a string in a `Bundle` and converts it on the second screen, so an empty field crashes the second activity. Check it first and send it as an `int`.
+- `putExtras(bundle)` still works. `putExtra` on the intent is shorter and does the same.
+:::
+
+## Viva questions
+
+1. What is the difference between an explicit and an implicit intent?
+2. Why does `getIntExtra` need a second value?
+3. What does `finish()` do to the back stack?
+4. Why is `ResultActivity` not exported?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. An explicit intent names the class to open. An implicit intent describes an action, and Android finds an app that can do it.
+2. An `int` cannot be `null`, so the method needs something to return when the extra is missing.
+3. It removes the current activity, and the one below appears again.
+4. Only this app needs to open it. Not exporting it stops other apps from starting it with unexpected data.
+:::
+
+**Next:** [Module 4](../modules/04-layouts-styling.qmd) shows how to arrange and style a larger screen.

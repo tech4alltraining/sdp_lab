@@ -1,0 +1,103 @@
+---
+title: "Module 2: Views, attributes and events"
+description: "How XML tags become Java objects, and how a tap reaches your code."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 1](../experiments/exp01-first-app.qmd), so that you can create a project and run it.
+:::
+
+## Views and attributes
+
+A **view** is one rectangle on the screen: a piece of text, a button, a box to type in. Every view is one XML tag, and also one Java object while the app runs.
+
+An **attribute** is a setting on that tag. **Two attributes are compulsory on every view**: `android:layout_width` and `android:layout_height`. Leave one out and the app crashes when the screen opens.
+
+| Value | Meaning |
+|-------|---------|
+| `match_parent` | As big as the container allows |
+| `wrap_content` | Just big enough for the content |
+| `120dp` | A fixed size |
+
+### dp and sp
+
+Phones have different numbers of pixels per inch, so a size in pixels looks large on one phone and tiny on another. Android uses two units that correct for this:
+
+- **dp** (density-independent pixel) for widths, heights and gaps. 160 dp is about one inch on every phone.
+- **sp** (scale-independent pixel) for text. It is like dp, but also grows when the user chooses larger text in Settings.
+
+Use sp for `textSize` and dp for everything else.
+
+## From XML to Java
+
+`findViewById` takes an ID and returns the object that Android made from the tag:
+
+```java
+TextView tvCount = findViewById(R.id.tvCount);
+tvCount.setText("5");
+```
+
+It searches the layout that `setContentView` loaded. **Call it only after `setContentView`.** Before that there is nothing to search, so it returns `null`, and using the result crashes the app.
+
+## Events: Android calls you
+
+A tap is an **event**. You do not wait in a loop for it. You hand Android a piece of code and say "run this when the button is tapped". That piece of code is called a **listener**.
+
+::: {.callout-tip title="🧠 Analogy: a doorbell"}
+You do not stand at the door all day checking for visitors. You fit a bell and carry on. `setOnClickListener` fits the bell; the code inside is what you do when it rings.
+:::
+
+::: {.callout-important title="🔓 New syntax: the arrow"}
+Older books write a listener as an anonymous class:
+
+```java
+btnAdd.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View v) {
+        addNumbers();
+    }
+});
+```
+
+`OnClickListener` has only one method, so Java lets you write just the parameter and the body. This is called a **lambda**, and it does the same job:
+
+```java
+btnAdd.setOnClickListener(v -> addNumbers());
+```
+
+For more than one statement, use braces: `v -> { first(); second(); }`. This portal uses lambdas. Either form is correct in your record.
+:::
+
+## Practice demos
+
+Create one project called **Playground** (package `com.example.playground`) and use it for every demo in this portal. For each demo, replace the contents of the files shown and run the app.
+
+### Demo 1: a tap counter
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo03-click/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo03-click/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+`count` is a number and `setText` needs text, so `String.valueOf` converts it.
+
+**Now change it:** add a second button, *Reset*, that sets the count to 0.
+
+### Demo 2: break it on purpose
+
+Seeing an error once in safe conditions makes it easy to recognise later. In Demo 1:
+
+1. Replace `tvCount.setText(String.valueOf(count));` with `tvCount.setText(count);`
+2. Run the app and tap the button. The app closes.
+3. Open **Logcat** and find the line starting `Caused by` or `FATAL EXCEPTION`. It says `Resources$NotFoundException`.
+
+::: {.callout-warning title="⚠️ Why a number crashes setText"}
+`setText` also accepts a resource ID, and IDs are whole numbers. `setText(1)` therefore means "show the text resource whose ID is 1", and there is no such resource. The compiler cannot warn you, because the code is valid Java.
+:::
+
+## Next
+
+[Experiment 2](../experiments/exp02-ui-toast.qmd) reads what the user types, checks it, and answers with a message.

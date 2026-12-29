@@ -1,0 +1,78 @@
+---
+title: "Student lab record format"
+description: "The standard order of a lab record, and a blank copy in Markdown."
+---
+
+Every record in this course has these parts, in this order.
+
+| Part | What to write |
+|------|---------------|
+| **Exp. No.** | The number of the experiment |
+| **Date** | The day you did it, not the day you wrote it up |
+| **Title** | A few words naming the experiment |
+| **Aim** | One sentence starting with "To" |
+| **Procedure** | Numbered steps, with the complete code of every file you changed |
+| **Sample UI** | Screenshots, with a note on how the screen is laid out |
+| **Result** | One sentence saying what was developed and that it ran |
+
+Also record the project details: project name, package name, minimum and target SDK, launcher activity and secondary activities.
+
+## Three ways to prepare it
+
+- **On the experiment page:** fill in the card, then print, copy or download.
+- **On the [worksheet](worksheet.qmd):** the same, starting from a blank page.
+- **In your own editor:** copy the blank record below.
+
+## Blank record
+
+````markdown
+| | |
+|---|---|
+| Exp. No. | |
+| Date | |
+| Title | |
+| Student name | |
+| Roll number | |
+| Project name | |
+| Package name | |
+| Minimum SDK | |
+| Target SDK | |
+| Launcher activity | |
+| Secondary activities | |
+
+### Aim
+
+To develop an Android application that
+
+### Procedure
+
+1. Created a new project with Empty Views Activity and Java.
+2. Wrote the text resources.
+
+```xml
+<!-- strings.xml -->
+```
+
+3. Designed the layout.
+
+```xml
+<!-- activity_main.xml -->
+```
+
+4. Wrote the activity.
+
+```java
+// MainActivity.java
+```
+
+5. Ran the app and tested it.
+
+### Sample UI
+
+![Screenshot](screenshot.png)
+
+Layout notes:
+
+### Result
+
+````

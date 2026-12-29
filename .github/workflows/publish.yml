@@ -1,0 +1,38 @@
+name: Publish portal
+
+# Every push to main renders the site and pushes it to the gh-pages branch,
+# which GitHub Pages serves. Pages marked `draft: true` stay hidden.
+# To publish an earlier state (for example the tag week-03), run this workflow
+# by hand from the Actions tab and type the tag name.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Tag or commit to publish (empty = latest main)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # to push the gh-pages branch
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.8.26"
+      - uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

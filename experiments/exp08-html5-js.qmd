@@ -1,0 +1,61 @@
+---
+title: "Experiment 8: HTML5, CSS and JavaScript in an app"
+description: "Local web pages in an app, and a bridge to Java."
+co: "CO4"
+hours: 5
+weeks: "12–13"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "8"
+  title: "HTML5, CSS and JavaScript in an app"
+  aim: "To develop an Android application that loads local HTML5, CSS and JavaScript files in a WebView."
+  project: "HtmlClock"
+  package: "com.example.htmlclock"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 5](exp05-webview.qmd) and read [Module 6](../modules/06-web-bridge.qmd).
+:::
+
+## Concept primer
+
+**Part A** builds an HTML5 page and loads it from the app's `assets` folder. **Part B** adds CSS and JavaScript, then a bridge so that a button on the page can call Java.
+
+## Practice demos
+
+- **Demo 1:** open the page in a desktop browser first, and fix it there.
+- **Demo 2:** a button in HTML that shows a Java Toast.
+
+## Anatomy and styling
+
+*To be written:* the `viewport` tag, HTML5 input types, and matching the page's colours to the app.
+
+## Full-app bridge
+
+*To be written:* native, web and hybrid apps compared.
+
+## Legacy Manual Notes
+
+- The printed manual (experiments 13 and 14) loads `file:///android_asset/sample.html`. It still works. `WebViewAssetLoader` from `androidx.webkit` is the recommended way.
+- `<marquee>` is obsolete. Use a CSS animation.
+- Its page has no `viewport` tag, so text may look very small on a phone.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+*To be written.*
+
+### Sample UI
+
+::: {.screenshot-slot}
+Your screenshot
+:::
+
+### Result
+
+*To be written.*

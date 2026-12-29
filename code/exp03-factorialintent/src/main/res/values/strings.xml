@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">FactorialIntent</string>
+    <string name="title">Find a factorial</string>
+    <string name="hint_name">Your name</string>
+    <string name="hint_number">A number from 0 to 20</string>
+    <string name="go">Go</string>
+    <string name="back">Back</string>
+    <string name="error_name">Enter your name</string>
+    <string name="error_number">Enter a number from 0 to 20</string>
+    <string name="greeting">Hello, %1$s</string>
+    <string name="factorial_result">%1$d! = %2$d</string>
+</resources>

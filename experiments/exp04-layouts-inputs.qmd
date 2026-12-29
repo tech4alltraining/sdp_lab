@@ -1,0 +1,270 @@
+---
+title: "Experiment 4: Layouts and input controls"
+description: "Five layouts side by side, and a registration form with radio buttons and check boxes."
+co: "CO2"
+hours: 5
+weeks: "5–6"
+lab:
+  exp: "4"
+  title: "Layouts and a registration form"
+  aim: "To develop an Android application that demonstrates Linear, Relative, Table, Absolute and Frame layouts, and a registration form using TextView, EditText, Button, RadioGroup, RadioButton and CheckBox."
+  project: "RegistrationForm"
+  package: "com.example.registrationform"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "LayoutDemoActivity, RegistrationActivity"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 4](../modules/04-layouts-styling.qmd) and do both demos. This is the largest app so far, so plan two lab sessions: **Part A** is the layouts and **Part B** is the form.
+:::
+
+**After this experiment you can**
+
+- build the same screen with different layouts and say which suits it
+- use radio buttons for one choice and check boxes for several
+- check a complete form and show a summary
+- keep repeated styling in one place
+
+## Concept primer
+
+### One choice or many
+
+| Control | The user can choose | Ask in Java |
+|---------|---------------------|-------------|
+| `RadioButton` inside a `RadioGroup` | Exactly one | `group.getCheckedRadioButtonId()` |
+| `CheckBox` | None, one or several | `box.isChecked()` on each |
+
+The `RadioGroup` is what makes the choice single: it clears the old button when a new one is tapped. **Radio buttons outside a group do not know about each other**, so several can be on together.
+
+`getCheckedRadioButtonId()` returns an ID, not a position. When nothing is chosen it returns `-1`.
+
+### One activity, many layouts
+
+The gallery has five layouts to show. Five activities would be five copies of the same code. Instead, one activity receives **which layout to show** as an extra, as in [Experiment 3](exp03-intents.qmd).
+
+Turning a layout file into view objects is called **inflating**. `setContentView` does it for a whole screen. `getLayoutInflater().inflate(layoutId, container, true)` does it for one part and puts the result inside `container`.
+
+## Practice demo
+
+### Demo: order a pizza
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo11-choices/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo11-choices/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Tap *Order* before choosing a size. What is printed?
+2. Move the two radio buttons out of the `RadioGroup` in the layout, leaving the group empty. Can you now select both?
+
+## Anatomy and styling
+
+### The form
+
+```text
+ScrollView  (main)                        a small screen can scroll
+└── LinearLayout, vertical, 24dp padding
+    ├── TextView     style Heading
+    ├── EditText     (etName)
+    ├── EditText     (etEmail)
+    ├── TextView     style Heading
+    ├── RadioGroup   (rgSemester)
+    │   ├── RadioButton (rbSem4)
+    │   └── RadioButton (rbSem6)
+    ├── TextView     style Heading
+    ├── CheckBox     (cbAndroid)
+    ├── CheckBox     (cbWeb)
+    ├── CheckBox     (cbSecurity)
+    ├── Button       (btnSubmit)
+    └── TextView     (tvSummary)          visibility gone until Submit
+```
+
+A `ScrollView` can hold **one** child only, so everything goes into a single `LinearLayout` inside it.
+
+### Styling used here
+
+| Technique | Where | Benefit |
+|-----------|-------|---------|
+| Named colours | `colors.xml` | Change the green once |
+| `style="@style/Heading"` | All headings | One edit changes them all |
+| `backgroundTint` | *Open registration form* button | The right way to colour a Material button |
+| `visibility="gone"` | Summary box | Takes no space until it is needed |
+
+### The five layouts compared
+
+| Layout | What to notice when you run it |
+|--------|--------------------------------|
+| Linear | Two buttons share the row through `layout_weight` |
+| Relative | *Cancel* is placed from the position of *Log in* |
+| Table | `stretchColumns="1"` gives the spare width to the second column |
+| Frame | The badge is drawn over the photo area, because it comes later in the file |
+| Absolute | *Log in* starts at x = 300dp. On a 411dp wide phone it fits; on a 320dp one most of it is off the screen |
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Counting columns from 1.** In `stretchColumns`, the first column is 0.
+- **Radio buttons without IDs.** The group cannot tell them apart properly. Give each one an `android:id`.
+- **`findViewById(-1)`.** Check for `-1` before looking for the chosen radio button, or you use a `null` object.
+:::
+
+## Full-app bridge
+
+You now have every part of a typical user interface: several screens, a form, checking, and shared styles. The form still forgets everything when it closes. Storing the registration is the next large step.
+
+Look at how `submit()` is arranged: it returns early at the first problem, and only the last lines handle valid data. When you add a database later, one line there will change.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+#### Part A: Layout gallery
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [RegistrationForm]{data-field="project-name"}
+- Package name: [com.example.registrationform]{data-field="package-name"}
+
+**Step 2. Add two activities** with *New → Activity → Empty Views Activity*: `LayoutDemoActivity` and `RegistrationActivity`.
+
+**Step 3. Write the text.**
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/values/strings.xml >}}
+```
+
+**Step 4. Add colours and a style.** If `colors.xml` already has `black` and `white`, keep them. Create `styles.xml` with *New → Values Resource File*.
+
+```{.xml filename="res/values/colors.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/values/colors.xml >}}
+```
+
+```{.xml filename="res/values/styles.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/values/styles.xml >}}
+```
+
+**Step 5. Design the menu screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 6. Create the five layouts.** For each, right-click `res/layout` and choose **New → Layout Resource File**.
+
+```{.xml filename="res/layout/layout_linear.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/layout_linear.xml >}}
+```
+
+```{.xml filename="res/layout/layout_relative.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/layout_relative.xml >}}
+```
+
+```{.xml filename="res/layout/layout_table.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/layout_table.xml >}}
+```
+
+```{.xml filename="res/layout/layout_frame.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/layout_frame.xml >}}
+```
+
+```{.xml filename="res/layout/layout_absolute.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/layout_absolute.xml >}}
+```
+
+**Step 7. Create the screen that shows them.**
+
+```{.xml filename="res/layout/activity_layout_demo.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/activity_layout_demo.xml >}}
+```
+
+```{.java filename="LayoutDemoActivity.java"}
+{{< include ../code/exp04-registrationform/src/main/java/com/example/registrationform/LayoutDemoActivity.java >}}
+```
+
+**Step 8. Write the menu activity.**
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp04-registrationform/src/main/java/com/example/registrationform/MainActivity.java >}}
+```
+
+**Step 9. Run.** Open each layout, turn the phone, and note what changes.
+
+#### Part B: Registration form
+
+**Step 10. Design the form.**
+
+```{.xml filename="res/layout/activity_registration.xml"}
+{{< include ../code/exp04-registrationform/src/main/res/layout/activity_registration.xml >}}
+```
+
+**Step 11. Write the form activity.**
+
+```{.java filename="RegistrationActivity.java"}
+{{< include ../code/exp04-registrationform/src/main/java/com/example/registrationform/RegistrationActivity.java >}}
+```
+
+**Step 12. Run and test.**
+
+| Input | Expected |
+|-------|----------|
+| Everything empty, *Submit* | An error on the name field |
+| Email `anu`, *Submit* | An error on the email field |
+| No semester, *Submit* | Toast: *Select a semester* |
+| All correct, two interests | A summary listing both |
+| All correct, no interests | A summary ending *Interests: none* |
+
+### Sample UI
+
+::: {layout="[[1,1,1],[1,1,1],[1,1]]"}
+![Menu](../images/exp04-gallery.png){.phone fig-alt="Layout gallery with five purple buttons and one green button, Open registration form"}
+
+![LinearLayout](../images/exp04-linear.png){.phone fig-alt="User name and password fields above two buttons of equal width"}
+
+![RelativeLayout](../images/exp04-relative.png){.phone fig-alt="User name and password fields with Cancel and Log in at the bottom right"}
+
+![TableLayout](../images/exp04-table.png){.phone fig-alt="Labels in the first column, fields in the second, and one button across both"}
+
+![FrameLayout](../images/exp04-frame.png){.phone fig-alt="A pale rectangle labelled Photo area with a green NEW badge over its top right corner"}
+
+![AbsoluteLayout](../images/exp04-absolute.png){.phone fig-alt="A user name field and a button pushed to the right of the screen, with empty space on the left"}
+
+![Registration form](../images/exp04-form.png){.phone fig-alt="Completed form with name, email, Semester 6, two interests ticked, and a summary box"}
+
+::: {.screenshot-slot}
+Your screenshot: the form with your own details
+:::
+:::
+
+**Layout notes:** the form scrolls, so it also works on a small screen or with the phone turned.
+
+### Result
+
+An Android application demonstrating Linear, Relative, Table, Absolute and Frame layouts, and a registration form using RadioGroup, RadioButton and CheckBox, was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiments 7 and 8"}
+- `fill_parent` is the old name of `match_parent`.
+- `AbsoluteLayout` is still in the syllabus, so it is included. It is deprecated, and you should not use it in a project.
+- The manual's colour check boxes carry `layout_constraint…` attributes inside a `LinearLayout`. The parent ignores them. Constraints work only on direct children of a `ConstraintLayout`.
+- `textSize="20dp"` ignores the user's text size setting. Use `sp`.
+- The manual looks up the chosen radio button **before** it checks for `-1`. Check first.
+:::
+
+## Viva questions
+
+1. Why must radio buttons be inside a `RadioGroup`?
+2. What does `getCheckedRadioButtonId()` return when nothing is chosen?
+3. What is the difference between `gone` and `invisible`?
+4. Why does `AbsoluteLayout` fail on different phones?
+5. Why is the width `0dp` when `layout_weight` is used?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. The group allows only one of them to be on at a time.
+2. `-1`.
+3. `gone` takes no space. `invisible` leaves an empty gap.
+4. Its positions are fixed, so views fall off a narrow screen or leave gaps on a wide one.
+5. So that the width comes from the weight alone, not from the length of the text.
+:::

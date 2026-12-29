@@ -1,0 +1,32 @@
+---
+title: "All experiments"
+description: "Released experiments, in teaching order."
+toc: false
+listing:
+  id: released
+  contents: "exp*.qmd"
+  type: table
+  sort: "filename"
+  sort-ui: false
+  filter-ui: false
+  page-size: 20
+  fields: [title, co, hours, weeks]
+  field-display-names:
+    title: "Experiment"
+    co: "Outcome"
+    hours: "Hours"
+    weeks: "Weeks"
+---
+
+New experiments are added here through the semester. Read the matching module first.
+
+::: {#released}
+:::
+
+Every experiment page has the same parts, in this order:
+
+1. **Concept primer**: the ideas you need, before any code.
+2. **Practice demos**: one or two small drills in your Playground project.
+3. **Anatomy and styling**: how the screen is built, and what usually goes wrong.
+4. **Full-app bridge**: where this fits in a complete app.
+5. **Lab record**: aim, procedure, sample UI and result, with a card you fill in.

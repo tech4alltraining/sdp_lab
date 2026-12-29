@@ -1,0 +1,61 @@
+---
+title: "Experiment 7: Student records with SQLite"
+description: "Insert records into a database and list them."
+co: "CO3"
+hours: 4
+weeks: "10–12"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "7"
+  title: "Student records with SQLite"
+  aim: "To develop an Android application that inserts student records into an SQLite database and displays them."
+  project: "StudentRecords"
+  package: "com.example.studentrecords"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 6](exp06-storage.qmd) and read the database part of [Module 5](../modules/05-saving-data.qmd).
+:::
+
+## Concept primer
+
+A database keeps many records of the same shape in a **table**. `SQLiteOpenHelper` creates the table the first time, and changes it when you raise the version number.
+
+## Practice demos
+
+- **Demo 1:** create a table and look at it in *App Inspection → Database Inspector*.
+- **Demo 2:** insert one row from code and print the row ID in Logcat.
+
+## Anatomy and styling
+
+*To be written:* the form from Experiment 4, with a list below it.
+
+## Full-app bridge
+
+*To be written:* keeping database code in its own class; Room as the modern layer over SQLite.
+
+## Legacy Manual Notes
+
+- **Bug in the printed manual (experiment 12):** `insertData` tests `result == 1` for failure. `insert` returns **-1** on failure and the row ID on success, so the first record saved is reported as *not inserted*, and real failures are reported as success. The test should be `result == -1`.
+- Its `onUpgrade` deletes the whole table. That loses every record when the version changes.
+- It needs a separate program to view the data. Database Inspector is built into Android Studio.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+*To be written.*
+
+### Sample UI
+
+::: {.screenshot-slot}
+Your screenshot
+:::
+
+### Result
+
+*To be written.*

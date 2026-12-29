@@ -1,0 +1,87 @@
+---
+title: "Android attributes cheat sheet"
+description: "The XML attributes you will use most, in one place."
+---
+
+All names below start with `android:` unless they show `app:`.
+
+## Size and position
+
+| Attribute | Values | Notes |
+|-----------|--------|-------|
+| `layout_width`, `layout_height` | `match_parent`, `wrap_content`, `48dp`, `0dp` | Compulsory. `0dp` means "decided by weight or constraints" |
+| `layout_margin`, `layout_marginTop`, `layout_marginStart` … | `16dp` | Space outside the view |
+| `padding`, `paddingTop`, `paddingStart` … | `16dp` | Space inside the view |
+| `gravity` | `center`, `end`, `center_vertical` | Places the content |
+| `layout_gravity` | same | Places the view in a `LinearLayout` or `FrameLayout` |
+| `visibility` | `visible`, `invisible`, `gone` | `invisible` keeps its space, `gone` does not |
+
+Use **Start** and **End**, not Left and Right. They swap sides in right-to-left languages such as Arabic.
+
+## Identity
+
+| Written | Meaning |
+|---------|---------|
+| `id="@+id/btnAdd"` | Create the ID `btnAdd` |
+| `@id/btnAdd` | Refer to an existing ID |
+| `R.id.btnAdd` | The same ID in Java |
+
+This portal starts each ID with the type of view: `tv` TextView, `et` EditText, `btn` Button, `rg` RadioGroup, `rb` RadioButton, `cb` CheckBox.
+
+## Text
+
+| Attribute | Example | Notes |
+|-----------|---------|-------|
+| `text` | `@string/title` | What is shown |
+| `hint` | `@string/hint_name` | Grey text in an empty field. Never use `text` for this |
+| `textSize` | `18sp` | Always sp |
+| `textStyle` | `bold`, `italic`, `bold\|italic` | |
+| `textColor` | `@color/lab_green`, `#0B6E4F` | |
+| `maxLength` | `10` | Stops typing after 10 characters |
+
+## `inputType` for `EditText`
+
+The value chooses the keyboard and limits what can be typed.
+
+| Value | Use |
+|-------|-----|
+| `text` | Ordinary text |
+| `textPersonName` | Names |
+| `textCapWords` | Capital first letters. Combine with `\|` |
+| `textEmailAddress` | Email, keyboard shows @ |
+| `textPassword` | Hidden characters |
+| `textMultiLine` | Several lines |
+| `number` | Digits only |
+| `numberSigned` | Digits with a minus sign |
+| `numberDecimal` | Digits with a decimal point |
+| `phone` | Telephone keypad |
+
+An `inputType` does not check the answer. An empty field is still possible, so validate in Java.
+
+## By layout
+
+| Layout | Attributes for the container | Attributes for its children |
+|--------|------------------------------|-----------------------------|
+| `LinearLayout` | `orientation`, `gravity` | `layout_weight`, `layout_gravity` |
+| `RelativeLayout` | | `layout_below`, `layout_toStartOf`, `layout_alignParentEnd` |
+| `TableLayout` | `stretchColumns`, `shrinkColumns` | `layout_span`, `layout_column` |
+| `FrameLayout` | | `layout_gravity` |
+| `ConstraintLayout` | | `app:layout_constraint…`, for example `Top_toBottomOf`, `Start_toStartOf` |
+
+## Colour and style
+
+| Attribute | Notes |
+|-----------|-------|
+| `background` | Colour or drawable. No visible effect on a Material `<Button>` |
+| `backgroundTint` | Colour of a Material button |
+| `style="@style/Heading"` | No `android:` in front |
+| `android:theme` | In the manifest, for the whole app |
+
+## Accessibility
+
+| Attribute | Why |
+|-----------|-----|
+| `contentDescription` | Read aloud for an image. Give every meaningful `ImageView` one |
+| `importantForAutofill="no"` | Says that a field should not be filled in automatically |
+
+Keep anything that can be tapped at least 48 dp high and wide.

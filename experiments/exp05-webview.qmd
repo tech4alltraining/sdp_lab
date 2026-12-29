@@ -1,0 +1,223 @@
+---
+title: "Experiment 5: A website in a WebView"
+description: "Show a website inside your app, with progress, Back and an error screen."
+co: "CO2"
+hours: 2
+weeks: "7"
+draft: true   # delete this line to publish the page
+lab:
+  exp: "5"
+  title: "Displaying a website using WebView"
+  aim: "To develop an Android application that displays a website inside the application using WebView."
+  project: "WebsiteView"
+  package: "com.example.websiteview"
+  min-sdk: "API 24 (Android 7.0)"
+  target-sdk: "API 36 (Android 16)"
+  launcher: "MainActivity"
+  secondary: "None"
+---
+
+::: {.callout-note title="Before you start"}
+Read [Module 6](../modules/06-web-bridge.qmd) and do its demo. The computer or phone needs an internet connection. This experiment comes before Lab Exam I.
+:::
+
+**After this experiment you can**
+
+- load a website in a `WebView` with the right permission
+- keep the site's own links inside the app and send other links to the browser
+- make Back return to the previous page
+- show a message and a *Try again* button when there is no connection
+
+## Concept primer
+
+### Four things a browser gave you
+
+Showing a page takes one line. Making it pleasant to use means putting back what the browser normally does:
+
+| The user expects | You provide |
+|------------------|-------------|
+| Links to work | `shouldOverrideUrlLoading` |
+| A sign that the page is loading | A `ProgressBar` moved by `onProgressChanged` |
+| Back to go to the previous page | An `OnBackPressedCallback` |
+| A clear message when it fails | `onReceivedError` and an error panel |
+
+### Who opens this link?
+
+When a link is tapped, the WebView asks `shouldOverrideUrlLoading`. The answer is a `boolean`, and it is easy to read the wrong way round:
+
+- **`false`**: "I am not taking over. Load it yourself."
+- **`true`**: "I have dealt with it. Do nothing."
+
+```{mermaid}
+%%| fig-cap: "What happens when a link is tapped"
+flowchart LR
+  A[Link tapped] --> B{Our own site?}
+  B -->|yes| C[return false<br/>WebView loads it]
+  B -->|no| D[Implicit intent<br/>opens the browser]
+  D --> E[return true]
+```
+
+The second path is the implicit intent from [Experiment 3](exp03-intents.qmd). It matters for safety: without an address bar, users cannot see that they have left your site, so they may trust a page they should not.
+
+### Back has two meanings
+
+The WebView keeps its own list of visited pages. The activity has the back stack. Back should use the first until it is empty, and then the second.
+
+An `OnBackPressedCallback` can be switched on and off. While it is **on**, Back runs your code. While it is **off**, Android closes the activity as usual. So it is switched on exactly when `webView.canGoBack()` is true.
+
+## Practice demos
+
+### Demo 1: one page, one line
+
+Use the Playground project and the layout from the demo in [Module 6](../modules/06-web-bridge.qmd). Add the permission to the manifest, **above** `<application>`:
+
+```{.xml filename="AndroidManifest.xml"}
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo14-webpage/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Run it, then tap any link in the article. Which app are you in now?
+2. Add this line before `loadUrl`, with its import `android.webkit.WebViewClient`, and try again:
+
+```java
+webView.setWebViewClient(new WebViewClient());
+```
+
+::: {.callout-note collapse="true" title="What you should see"}
+Without the client, the link opens in the phone's browser. With it, the link opens inside your app.
+:::
+
+### Demo 2: take the permission away
+
+1. Delete the `<uses-permission>` line, **uninstall the app** from the device, and run it again.
+2. Read the message on the page.
+3. Put the line back.
+
+You should see *Webpage not available* and `net::ERR_CACHE_MISS`. **The message does not mention permission**, so remember it: when a WebView shows this error, look at the manifest first.
+
+## Anatomy and styling
+
+```text
+LinearLayout, vertical  (main)
+├── ProgressBar   (progressBar)     thin bar at the top
+└── FrameLayout                     height 0dp, weight 1: all the space left
+    ├── WebView       (webView)
+    └── LinearLayout  (errorPanel)  visibility gone until loading fails
+        ├── TextView
+        └── Button    (btnRetry)
+```
+
+| Attribute | In this layout |
+|-----------|----------------|
+| `style="?android:attr/progressBarStyleHorizontal"` | A bar in place of the turning circle. `?` means "take this from the theme" |
+| `max="100"` | Progress is reported from 0 to 100 |
+| `layout_height="0dp"` with `layout_weight="1"` | The page gets all the height the bar does not use |
+| `FrameLayout` | Page and error message share one place, and only one is visible |
+
+The bar becomes `invisible` when loading ends, not `gone`. If it were `gone`, the page would jump up by the height of the bar.
+
+::: {.callout-warning title="⚠️ Common mistakes"}
+- **Permission inside `<application>`.** It must be directly inside `<manifest>`.
+- **`wrap_content` as the height of a WebView** inside a scrolling layout. The page then has no fixed window to scroll in. Give it a definite share of the screen.
+- **Treating every error as a page error.** `onReceivedError` is also called when one picture fails. Check `isForMainFrame()`.
+:::
+
+## Full-app bridge
+
+Use a WebView for **your own** content inside **your own** app, such as a help page or the college notice board. To show somebody else's site, an implicit intent to the browser is usually better: the user sees the address, and saved passwords work.
+
+Turning the phone destroys the activity, as you saw in [Module 3](../modules/03-activities-intents.qmd). `saveState` and `restoreState` keep the page and its history, using the same `Bundle` as the tap counter.
+
+{{< include ../templates/_lab-record-template.qmd >}}
+
+### Procedure
+
+**Step 1. Create the project.** *New Project → Empty Views Activity*, language **Java**.
+
+- Name: [WebsiteView]{data-field="project-name"}
+- Package name: [com.example.websiteview]{data-field="package-name"}
+
+**Step 2. Ask for internet access.** Add this line in the manifest, above `<application>`.
+
+```{.xml filename="AndroidManifest.xml"}
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
+**Step 3. Write the text and choose the site.** To show another website, change `site_url` and `site_domain` together. The address must start with `https://`.
+
+```{.xml filename="res/values/strings.xml"}
+{{< include ../code/exp05-websiteview/src/main/res/values/strings.xml >}}
+```
+
+**Step 4. Design the screen.**
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/exp05-websiteview/src/main/res/layout/activity_main.xml >}}
+```
+
+**Step 5. Write the activity.** Keep your own package name in the first line.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/exp05-websiteview/src/main/java/com/example/websiteview/MainActivity.java >}}
+```
+
+**Step 6. Run and test.**
+
+| Action | Expected |
+|--------|----------|
+| Open the app | The bar moves, then the page appears |
+| Tap a link to another article | It opens inside the app |
+| Turn the phone | The same article is still shown |
+| Press Back | The previous article |
+| Press Back on the first page | The app closes |
+| Tap a link to another website, near the end of an article | The phone's browser opens |
+| Switch on airplane mode and open the app again | The error message and *Try again* |
+| Switch it off and tap *Try again* | The page appears |
+
+### Sample UI
+
+::: {layout="[1,1,1]"}
+![The website](../images/exp05.png){.phone fig-alt="A Wikipedia article about Payyanur filling the app's screen"}
+
+![No connection](../images/exp05-error.png){.phone fig-alt="The message The page could not be loaded. Check your internet connection, above a Try again button"}
+
+::: {.screenshot-slot}
+Your screenshot: your chosen website
+:::
+:::
+
+**Layout notes:** the page fills the screen below a thin progress bar. The error panel takes the place of the page. Page shown: *Payyanur*, Wikipedia, CC BY-SA 4.0.
+
+### Result
+
+An Android application that displays a website inside the application using WebView was developed and executed successfully.
+
+## Legacy Manual Notes
+
+::: {.callout-note collapse="true" title="Printed manual, experiment 9"}
+- `android:usesCleartextTraffic="true"` allows unprotected pages, which others on the same network can read or alter. Leave it out and use `https`.
+- JavaScript is switched on without a reason. Leave it off unless the page needs it.
+- The `package` attribute in the manifest is no longer used. The package is the `namespace` in `app/build.gradle.kts`.
+- `android.support.v7` imports do not compile. Use `androidx`.
+- Back closes the app from any page, because page history is not handled.
+- Many tutorials override `onBackPressed()`. Android 16 does not call it when the app targets API 36. Use `OnBackPressedCallback`.
+:::
+
+## Viva questions
+
+1. Why does the app need the `INTERNET` permission, and why is the user not asked for it?
+2. What does returning `false` from `shouldOverrideUrlLoading` mean?
+3. What is the difference between `WebViewClient` and `WebChromeClient`?
+4. Why should links to other websites open in the browser?
+5. Why is JavaScript off by default?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Android blocks network use that is not declared. It is a normal permission, so it is granted when the app is installed.
+2. The WebView should load the link itself.
+3. `WebViewClient` handles events about pages, such as links and errors. `WebChromeClient` handles what surrounds the page, such as progress and title.
+4. A WebView has no address bar, so the user cannot see which site is open.
+5. A script from an unsafe page can do harm. The app should allow scripts only for pages it trusts.
+:::

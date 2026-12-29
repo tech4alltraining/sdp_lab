@@ -1,0 +1,13 @@
+/.quarto/
+/_site/
+/_site-instructor/
+**/*.quarto_ipynb
+.DS_Store
+
+# Source PDFs stay on this computer. Remove these lines only if the college
+# agrees to the manual and syllabus being public.
+/6138_SDP_LAB.pdf
+/SDP_Lab_exp_rev2021.pdf
+
+# Local editor settings
+/.claude/

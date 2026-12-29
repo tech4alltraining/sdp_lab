@@ -1,0 +1,113 @@
+---
+title: "Module 5: Saving data"
+description: "Choosing between preferences, files and a database."
+draft: true   # delete this line to publish the page
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 4](../experiments/exp04-layouts-inputs.qmd). You should know how to read a form, and what happens to an activity's fields when the phone is turned ([Module 3](03-activities-intents.qmd)).
+:::
+
+## Memory and storage
+
+The fields of an activity are in **memory**. They are lost when the app closes. To keep something, the app must write it to **storage**, and read it back the next time it starts.
+
+`onSaveInstanceState`, from Module 3, does not do this. It carries values across a rotation, not across closing the app.
+
+::: {.callout-tip title="🧠 Analogy: a whiteboard and a notebook"}
+Memory is a whiteboard: quick to use, and wiped when the class ends. Storage is a notebook: you must take the trouble to write in it, and it is still there tomorrow.
+:::
+
+## Three ways to keep data
+
+| Way | Good for | Example |
+|-----|----------|---------|
+| **SharedPreferences** | A few named values | User name, large text on or off |
+| **Internal file** | One piece of text or a document | A note |
+| **SQLite database** | Many records of the same shape | A student list |
+
+Ask two questions. *Is it one thing or many?* Many things of the same shape belong in a database. *Is it a setting or a document?* Settings go in preferences, documents in a file.
+
+All three are kept in the app's own private folder. Other apps cannot read them, and no permission is needed. Uninstalling the app deletes the folder.
+
+::: {.callout-note collapse="true" title="Why old values can return after you reinstall"}
+With `android:allowBackup="true"`, which new projects have, Android may back up the app's data to the user's Google account and restore it on the next install. To start clean while testing, use **Settings → Apps → your app → Storage → Clear storage**.
+:::
+
+## SharedPreferences: named values
+
+SharedPreferences stores pairs of a **key** and a **value**, such as `name` and `Anu`. The value can be text, a whole number, a decimal number or a true/false.
+
+```java
+SharedPreferences prefs = getSharedPreferences("profile", MODE_PRIVATE);
+
+prefs.edit().putString("name", "Anu").apply();     // write
+String name = prefs.getString("name", "");         // read
+```
+
+- `"profile"` is the name of the file. An app can have several.
+- Writing always goes through `edit()`, and **nothing is saved until `apply()`**.
+- Reading needs a **default**, the value to use when the key has never been saved.
+
+`apply()` returns at once and writes to storage in the background. `commit()` makes the app wait and tells you whether it worked. Use `apply()` unless you need that answer.
+
+## Files: one stream of bytes
+
+A file is a line of bytes with a name. Java reads and writes it through a **stream**, an open connection to the file. Two things follow:
+
+- **A stream must be closed**, or the last part may not be written. Put it in the brackets after `try`, and Java closes it for you, even after an error. This form is called *try-with-resources*.
+- **Text must be turned into bytes and back.** The rule for doing so is called an *encoding*. Use UTF-8 in both directions; it can hold every language, including Malayalam.
+
+`openFileOutput(name, mode)` opens a file for writing:
+
+| Mode | If the file already exists |
+|------|----------------------------|
+| `MODE_PRIVATE` | Its old contents are replaced |
+| `MODE_APPEND` | The new text is added at the end |
+
+Both can fail, for example when the phone is full. Java therefore insists that you handle an `IOException`.
+
+## Practice demos
+
+### Demo 1: how many times was I opened?
+
+Use the Playground project.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo15-prefs/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo15-prefs/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Run it, swipe the app away from the recent apps screen, and open it again. The number grows.
+2. Turn the phone. **Why does the number grow now, although nobody opened the app?**
+3. Remove `.apply()` and run it twice. There is no error, and the number stops growing.
+
+::: {.callout-note collapse="true" title="Answer to question 2"}
+Turning the phone destroys the activity and creates a new one, so `onCreate` runs again.
+:::
+
+### Demo 2: a diary that only grows
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo16-file/src/main/res/layout/activity_main.xml >}}
+```
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo16-file/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+1. Tap *Read the file* first. The message ends with `ENOENT (No such file or directory)`. A missing file is normal on the first run, so every app must expect it.
+2. Add two lines, then read the file.
+3. Change `MODE_APPEND` to `MODE_PRIVATE`. How many lines are there after three taps?
+
+## Next
+
+[Experiment 6](../experiments/exp06-storage.qmd) uses both ways in one app.
+
+<!-- PART B, TO WRITE before Experiment 7 is released
+- Tables, rows, primary key; the role of SQLiteOpenHelper and its version number
+- ? placeholders and why joining strings into SQL is unsafe
+-->

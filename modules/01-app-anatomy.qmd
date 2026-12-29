@@ -1,0 +1,115 @@
+---
+title: "Module 1: How an Android app is put together"
+description: "Activities, layouts, resources, the manifest and Gradle, before you install anything."
+---
+
+::: {.callout-note title="Before you start"}
+You need only Java classes and methods from Semester 4. This module has no typing: read it before the first lab hour, then do [Experiment 1](../experiments/exp01-first-app.qmd).
+:::
+
+## The idea
+
+A Java program you wrote earlier starts at `main()` and runs to the end. **An Android app has no `main()` for you to write.** Android starts the app, shows one of its screens, and calls your code when something happens: the screen opens, a button is tapped, the phone is turned.
+
+So an app is a set of parts that Android picks up when it needs them. Four parts are in every app:
+
+| Part | What it is | Where it lives |
+|------|------------|----------------|
+| **Activity** | One screen, and the Java code behind it | `app/src/main/java/…/MainActivity.java` |
+| **Layout** | What that screen looks like, written in XML | `app/src/main/res/layout/activity_main.xml` |
+| **Resources** | Text, colours, sizes and images, kept outside the code | `app/src/main/res/` |
+| **Manifest** | The list Android reads to know what the app contains | `app/src/main/AndroidManifest.xml` |
+
+**XML** is a way of writing structured data with tags, like HTML. In Android, one tag usually means one thing on the screen.
+
+::: {.callout-tip title="🧠 Analogy: a stage play"}
+The **manifest** is the printed programme: it lists the scenes and says which comes first. Each **activity** is a scene. The **layout** is the set on the stage, and **resources** are the props cupboard. Android is the stage manager who decides when a scene begins and ends.
+
+Where the analogy stops: the audience can walk back to an earlier scene at any time by pressing Back.
+:::
+
+## How the parts find each other
+
+1. The user taps the app's icon.
+2. Android opens the manifest and looks for the activity marked `MAIN` and `LAUNCHER`.
+3. Android creates that activity and calls its `onCreate()` method.
+4. `onCreate()` calls `setContentView(R.layout.activity_main)`, which loads the layout file.
+5. The layout asks for its text and colours by name, such as `@string/message`.
+
+```{mermaid}
+%%| fig-cap: "From icon tap to first screen"
+flowchart LR
+  A[Icon tap] --> B[Manifest]
+  B --> C[MainActivity.onCreate]
+  C --> D[activity_main.xml]
+  D --> E[strings, colours, images]
+```
+
+## The `R` class: names for resources
+
+When you build the app, Android Studio gives every resource an ID number and writes the numbers into a class called `R`. You never edit `R`. You use it in two ways:
+
+| You are writing | You refer to a text called `message` as |
+|-----------------|-----------------------------------------|
+| XML | `@string/message` |
+| Java | `R.string.message` |
+
+The same pattern works for every kind: `@color/lab_green` and `R.color.lab_green`, `@layout/…` and `R.layout.…`.
+
+One symbol needs care. `@+id/tvMessage` **creates** an ID, and `@id/tvMessage` **uses** one that exists.
+
+::: {.callout-warning title="⚠️ When R turns red"}
+If `R` is red in Android Studio, a resource file almost always has an error, so `R` could not be built. Look for the mistake in your XML. Do not accept the suggestion to import `android.R`: that is Android's own resource list, not yours.
+:::
+
+## Gradle, SDK and API levels
+
+**Gradle** is the tool that turns your folders into an installable file, called an **APK**. Its settings for your app are in `app/build.gradle.kts`.
+
+The **SDK** (Software Development Kit) is the set of Android libraries your code is compiled against. Each Android version has a number called its **API level**; Android 16 is API 36. Three settings use that number:
+
+| Setting | Question it answers | Used in this lab |
+|---------|---------------------|------------------|
+| `minSdk` | What is the oldest Android that may install this app? | 24 (Android 7.0) |
+| `targetSdk` | Which Android version did you test the app for? | 36 (Android 16) |
+| `compileSdk` | Which library version does the compiler see? | 36 |
+
+If your lab has a different version installed, use that and write it in your record.
+
+## Practice demos
+
+### Demo 1: read a manifest
+
+Find the answers in this file. Do not run anything.
+
+```{.xml filename="AndroidManifest.xml"}
+{{< include ../code/exp03-factorialintent/src/main/AndroidManifest.xml >}}
+```
+
+1. How many screens does the app have?
+2. Which one opens first, and which line tells you?
+3. Where is the app's name actually written?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. Two: `MainActivity` and `ResultActivity`.
+2. `MainActivity`. Its `intent-filter` contains `MAIN` and `LAUNCHER`.
+3. In `res/values/strings.xml`, under the name `app_name`. The manifest only points to it.
+:::
+
+### Demo 2: follow a name
+
+A layout contains `android:text="@string/greeting"`, and the app shows *Welcome*.
+
+1. Which file holds the word *Welcome*?
+2. Write the line in that file.
+3. How would Java code refer to the same text?
+
+::: {.callout-note collapse="true" title="Answers"}
+1. `res/values/strings.xml`
+2. `<string name="greeting">Welcome</string>`
+3. `R.string.greeting`, for example `tvTitle.setText(R.string.greeting);`
+:::
+
+## Next
+
+You know what the parts are. In [Experiment 1](../experiments/exp01-first-app.qmd) you create them and watch them run.

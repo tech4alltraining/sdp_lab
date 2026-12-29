@@ -1,0 +1,101 @@
+---
+title: "Module 3: Activities, lifecycle and intents"
+description: "What Android does to your screen when the user leaves it, and how one screen opens another."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 2](../experiments/exp02-ui-toast.qmd). You should be comfortable with `findViewById` and click listeners.
+:::
+
+## The lifecycle
+
+A phone has little memory and many apps. Android therefore creates, pauses and destroys your activities by itself, and calls a method each time so that you can react. This sequence is the **activity lifecycle**.
+
+```{mermaid}
+%%| fig-cap: "The main lifecycle calls"
+flowchart LR
+  A[onCreate] --> B[onStart] --> C[onResume] --> D([Screen in use])
+  D --> E[onPause] --> F[onStop] --> G[onDestroy]
+  F -->|user returns| B
+```
+
+| Method | When it is called | Typical use |
+|--------|-------------------|-------------|
+| `onCreate` | The activity object is made | Load the layout, find views |
+| `onStart`, `onResume` | The screen appears, then accepts touches | Refresh what is shown |
+| `onPause`, `onStop` | Something covers the screen, then hides it | Save unsaved work |
+| `onDestroy` | The activity is being removed | Release what is left |
+
+**Turning the phone destroys the activity and creates a new one**, because the new shape may need a different layout. Every ordinary field in the class goes back to its starting value.
+
+## The back stack
+
+Opened activities are kept in a pile called the **back stack**. Opening a screen puts it on top. Pressing Back removes the top one and shows the one below.
+
+To close the current screen from code, call `finish()`.
+
+::: {.callout-warning title="⚠️ Do not go back by going forward"}
+A *Back* button that starts `MainActivity` again does not return to the old screen. It puts a **second** `MainActivity` on the pile. The user then has to press Back several times to leave the app. Use `finish()`.
+:::
+
+## Intents
+
+An activity never creates another activity with `new`. It gives Android a request, called an **intent**, and Android does the creating.
+
+| Kind | You say | Example |
+|------|---------|---------|
+| **Explicit** | Exactly which class to open | Open my `ResultActivity` |
+| **Implicit** | What you want done | Show this number in any dialler |
+
+Data travels inside the intent as **extras**: named values that you put in with `putExtra` and read back with a matching method.
+
+::: {.callout-tip title="🧠 Analogy: a courier parcel"}
+An explicit intent is a parcel with a name and address. An implicit intent says "any plumber, please". Extras are the contents, each with a label. The receiver must look for the same label, spelled the same way, or finds nothing.
+:::
+
+| You put in | You read with |
+|------------|---------------|
+| `putExtra("NAME", "Anu")` | `getStringExtra("NAME")`, which gives `null` if missing |
+| `putExtra("AGE", 19)` | `getIntExtra("AGE", 0)`, which gives `0` if missing |
+
+## Practice demos
+
+### Demo 1: watch the lifecycle
+
+Use the Playground project and any layout that has a root with the ID `main`.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo06-lifecycle/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Open Logcat, type `tag:Lifecycle` in the filter, then do each action and write down what appears.
+
+| Action | Calls you see |
+|--------|---------------|
+| Open the app | |
+| Turn the phone | |
+| Press Home | |
+
+::: {.callout-note collapse="true" title="What you should see"}
+- **Open:** `onCreate`, `onStart`, `onResume`
+- **Turn:** `onPause`, `onStop`, `onDestroy`, then `onCreate`, `onStart`, `onResume`
+- **Home:** `onPause`, `onStop`. The activity still exists.
+:::
+
+### Demo 2: survive a rotation
+
+Run the tap counter from [Module 2](02-views-events.qmd), tap a few times and turn the phone. The count returns to 0.
+
+The cure is `onSaveInstanceState`. Android calls it before destroying the screen and gives you a **`Bundle`**, a small box of named values. The same box arrives in the next `onCreate`.
+
+```{.java filename="MainActivity.java"}
+{{< include ../code/demo12-savestate/src/main/java/com/example/playground/MainActivity.java >}}
+```
+
+Tap three times and turn the phone. The count stays at 3.
+
+This box is only for the state of a screen. It does not keep data after the user closes the app. Saving data for good is a later topic.
+
+## Next
+
+[Experiment 3](../experiments/exp03-intents.qmd) sends a name and a number from one screen to another.

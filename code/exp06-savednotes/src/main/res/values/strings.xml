@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">SavedNotes</string>
+    <string name="title_profile">My profile</string>
+    <string name="hint_name">Your name</string>
+    <string name="hint_branch">Your branch</string>
+    <string name="large_text">Large text in my note</string>
+    <string name="save">Save</string>
+    <string name="clear">Clear</string>
+    <string name="open_note">Open my note</string>
+    <string name="error_name">Enter your name</string>
+    <string name="welcome_new">Welcome. Tell us your name.</string>
+    <string name="welcome_back">Welcome back, %1$s</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_cleared">Profile cleared</string>
+    <string name="title_note">My note</string>
+    <string name="hint_note">Write something to keep</string>
+    <string name="delete">Delete</string>
+    <string name="note_none">No note saved yet</string>
+    <string name="note_loaded">Loaded from %1$s</string>
+    <string name="note_saved">Saved in %1$s</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_write_error">The note could not be saved</string>
+    <string name="note_read_error">The note could not be read</string>
+</resources>

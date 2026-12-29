@@ -1,0 +1,46 @@
+---
+title: "Legacy manual and modern Android"
+description: "Old patterns you will meet in the printed manual and in online tutorials, with today's replacements."
+---
+
+The printed lab manual was written for Android Studio 2.2. Many tutorials online are just as old. Use this page when their code does not compile or behaves differently.
+
+## Will not compile, or fails when it runs
+
+| Legacy | Use now | Why |
+|--------|---------|-----|
+| `android.support.v7.app.AppCompatActivity` | `androidx.appcompat.app.AppCompatActivity` | The support library was replaced by AndroidX |
+| `android.support.constraint.ConstraintLayout` | `androidx.constraintlayout.widget.ConstraintLayout` | Same reason |
+| `package="…"` in the manifest | `namespace` in `app/build.gradle.kts` | The build no longer reads the package from the manifest |
+| Activity with an `intent-filter` but no `android:exported` | Add `android:exported="true"` | Required when targeting API 31 or later |
+| `http://` pages | `https://` | Plain HTTP is blocked by default since API 28 |
+
+## Runs, but behaves differently
+
+| Legacy | Now |
+|--------|-----|
+| `toast.setGravity(…)` | Ignored for text toasts when the app targets API 30 or later |
+| A loop that shows ten toasts | The system keeps five waiting and drops the rest. See [Experiment 2](../experiments/exp02-ui-toast.qmd) |
+| Content starts below the status bar | Apps that target API 35 or later draw behind the system bars, so the template adds padding |
+| `onBackPressed()` | Not called on Android 16 when the app targets API 36. Use `getOnBackPressedDispatcher().addCallback(…)` |
+
+## Works, but avoid it
+
+| Legacy | Use now | Why |
+|--------|---------|-----|
+| `fill_parent` | `match_parent` | Renamed in API 8 |
+| `AbsoluteLayout` | `ConstraintLayout` | Deprecated; fits only one screen size |
+| `(Button) findViewById(…)` | `findViewById(…)` | The cast is no longer needed |
+| Text written in the layout or in Java | `@string/…` | Easy to correct and translate |
+| `textSize="20dp"` | `20sp` | Follows the user's text size setting |
+| `startActivity` to go back | `finish()` | Avoids a pile of duplicate screens |
+| `editor.commit()` | `editor.apply()` | `apply` does not make the screen wait for the disk |
+| `textPersonName` on a number field | `number` or `numberSigned` | Right keyboard, fewer errors |
+
+## Notes for the lab environment
+
+- In the new project window, choose **Empty Views Activity** and language **Java**. The plain *Empty Activity* uses Kotlin and Compose, a different way of building screens, and has no XML layout.
+- Android Studio includes its own Java (JDK). You do not need a separate JDK or environment variables.
+- Intel HAXM, named in the old manual, is discontinued. The emulator now uses the acceleration built into Windows, Linux (KVM) or macOS.
+- The first build downloads libraries. Do it once on each lab computer while the internet is available.
+- If a computer has too little memory for the emulator, use a phone with a USB cable.

@@ -1,0 +1,12 @@
+/*-- scss:defaults --*/
+$link-color: #6fd3b0 !default;
+
+/*-- scss:rules --*/
+/* Paper is white even when the screen is dark. */
+@media print {
+  body, main.content, main.content * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  body { background: #fff !important; }
+}

@@ -1,0 +1,89 @@
+---
+title: "Module 4: Layouts and styling"
+description: "Containers that arrange views, and one place to change how an app looks."
+---
+
+::: {.callout-note title="Before you start"}
+Finish [Experiment 3](../experiments/exp03-intents.qmd). Keep the [attribute cheat sheet](../reference/attributes.qmd) open in another tab.
+:::
+
+## Containers arrange children
+
+A **layout** is a view that holds other views and decides where they go. Layouts can sit inside layouts, so a screen is a tree. The top of the tree is the **root**.
+
+| Layout | How it places children | Use it for |
+|--------|------------------------|------------|
+| `LinearLayout` | One after another, in a row or a column | Simple forms, a row of buttons |
+| `ConstraintLayout` | Each child is tied to the parent or to other children | Most real screens |
+| `FrameLayout` | On top of one another | A badge on a picture, a container for one child |
+| `TableLayout` | Rows and columns | Label and field pairs |
+| `RelativeLayout` | Beside, below or aligned with others | Older code; `ConstraintLayout` replaced it |
+| `AbsoluteLayout` | At a fixed x and y | Nothing. It is deprecated |
+
+**Deprecated** means it still works, but Android's makers advise against it and may remove it.
+
+## Margin, padding and gravity
+
+These three are confused more than anything else in Android layouts.
+
+| Attribute | What it moves |
+|-----------|---------------|
+| `layout_margin` | Adds space **outside** the view |
+| `padding` | Adds space **inside** the view, around its content |
+| `gravity` | Places the **content** inside this view |
+| `layout_gravity` | Places **this view** inside its parent |
+
+The rule behind the names: **an attribute that starts with `layout_` is a message to the parent.** So `layout_gravity` only works if the parent understands it. `LinearLayout` and `FrameLayout` do. `ConstraintLayout` ignores it.
+
+## Weight: sharing space
+
+In a `LinearLayout`, `layout_weight` divides the space left over. With weights 1, 2 and 1 there are four shares, so on a 400 dp wide screen the children get 100, 200 and 100 dp.
+
+Set the size in that direction to `0dp`. Otherwise each child takes the width of its text first, only the remainder is shared, and the result is uneven.
+
+## Constraints
+
+In a `ConstraintLayout`, each constraint is one sentence: *this side of me goes to that side of something*.
+
+`app:layout_constraintTop_toBottomOf="@id/etName"` reads as "my **top** goes to the **bottom of** `etName`".
+
+- **Every view needs at least one horizontal and one vertical constraint.** Without them it jumps to the top left corner when the app runs, even if the editor shows it elsewhere.
+- Tied on both sides, a view sits in the middle.
+- Tied on both sides with a width of `0dp`, it stretches to fill the gap.
+
+## Styles, themes and colours
+
+Repeating `textSize` and `textStyle` on ten headings means ten edits when you change your mind.
+
+- A **style** is a named group of attributes for one view. You write it once and use it with `style="@style/Heading"`.
+- A **theme** does the same for the whole app. It is set in the manifest with `android:theme`.
+
+New projects use a **Material 3** theme, which gives buttons their round shape and purple colour.
+
+::: {.callout-warning title="⚠️ A button that ignores its background"}
+With a Material theme, `android:background="#0B6E4F"` on a `<Button>` has no visible effect. The Material button draws its own background. Use `android:backgroundTint` instead.
+:::
+
+## Practice demos
+
+### Demo 1: weight, margin and padding
+
+Replace the Playground layout and leave `MainActivity` as Android Studio made it.
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo09-weight/src/main/res/layout/activity_main.xml >}}
+```
+
+**Predict, then check:** what happens if the middle weight becomes 6? What changes if you swap `layout_margin` and `padding` on the last text, one at a time?
+
+### Demo 2: three views, no nesting
+
+```{.xml filename="res/layout/activity_main.xml"}
+{{< include ../code/demo10-constraint/src/main/res/layout/activity_main.xml >}}
+```
+
+Read each constraint aloud as a sentence. Then delete `layout_constraintTop_toBottomOf` from the button and run the app. The button jumps to the top, over the text field.
+
+## Next
+
+[Experiment 4](../experiments/exp04-layouts-inputs.qmd) builds all five syllabus layouts and a complete registration form.

@@ -1,0 +1,100 @@
+/*-- scss:defaults --*/
+$primary: #0b6e4f !default;
+$navbar-bg: #14213d !default;
+$navbar-fg: #ffffff !default;
+$navbar-hl: #9be3c8 !default;
+$border-radius: 4px !default;
+
+/*-- scss:rules --*/
+.sidebar-title { display: none; }
+main.content h2 { margin-top: 2.5rem; }
+main.content p, main.content li { max-width: 75ch; }
+
+.breadcrumb { background: transparent; padding-left: 0; }
+.breadcrumb a, .breadcrumb-item { color: inherit !important; }
+
+/* Phone screenshots */
+main.content img.phone {
+  width: 100%;
+  max-width: 230px;
+  border: 1px solid var(--bs-border-color, #ccc);
+  border-radius: 12px;
+}
+
+/* Where students stick or paste their own screenshot */
+.screenshot-slot {
+  max-width: 230px;
+  min-height: 300px;
+  padding: 1rem;
+  border: 2px dashed var(--bs-border-color, #aaa);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- fill-in card ---- */
+.lab-card {
+  margin: 1rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--bs-border-color, #ccc);
+  border-top: 4px solid $primary;
+  border-radius: $border-radius;
+}
+.lab-card-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem 1.25rem;
+}
+.lab-card-fields .long { grid-column: 1 / -1; }
+.lab-card label { display: block; font-weight: 600; font-size: 0.9rem; }
+.lab-card input, .lab-card textarea {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--bs-secondary-color, #6c757d);
+  border-radius: $border-radius;
+}
+.lab-card input::placeholder, .lab-card textarea::placeholder { color: inherit; opacity: 0.6; }
+.lab-card input:focus-visible, .lab-card textarea:focus-visible, .lab-card button:focus-visible {
+  outline: 3px solid var(--bs-link-color, #0b6e4f);
+  outline-offset: 1px;
+}
+.lab-card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.lab-card-status { min-height: 1.5em; margin: 0.7rem 0 0; font-size: 0.9rem; }
+
+.lab-identity table { width: auto; min-width: min(100%, 26rem); }
+.lab-identity thead { display: none; }
+.lab-identity td:first-child { font-weight: 600; white-space: nowrap; padding-right: 1.5rem; }
+.lab-long { white-space: pre-wrap; min-height: 3em; }
+
+/* ---- paper ---- */
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-size: 10.5pt; }
+  #quarto-header, #quarto-sidebar, #quarto-margin-sidebar, .nav-page, .page-navigation,
+  .nav-footer, .footer, #quarto-back-to-top, .quarto-color-scheme-toggle,
+  .code-copy-button, .lab-card, .anchorjs-link { display: none !important; }
+  #quarto-content, .page-columns { display: block !important; }
+  main.content { width: 100% !important; max-width: none !important; margin: 0 !important; }
+  main.content p, main.content li { max-width: none; }
+  pre, pre code, div.sourceCode {
+    white-space: pre-wrap !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+    font-size: 8.5pt;
+  }
+  h2, h3, h4, .code-with-filename-file { break-after: avoid; }
+  p:has(+ .code-with-filename), p:has(+ table), p:has(+ ul), p:has(+ ol) { break-after: avoid; }
+  figure, .screenshot-slot, tr { break-inside: avoid; }
+  .quarto-layout-row { display: flex !important; flex-direction: row !important; gap: 5mm; break-inside: avoid; }
+  .screenshot-slot { min-height: 100mm; }
+  body { padding-top: 0 !important; }
+  main.content img.phone { max-width: 48mm; }
+  .lab-identity td { border: 1px solid #555; min-width: 45mm; height: 1.9em; }
+
+  /* "Print record" prints the record section and nothing else. */
+  body.print-lab-record main.content > *:not(#lab-record) { display: none !important; }
+  body.print-lab-record #lab-record > h2 { margin-top: 0; }
+}

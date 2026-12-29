@@ -1,0 +1,42 @@
+---
+title: "Smart Device Programming Lab"
+subtitle: "Course 6138 · Semester 6 · Diploma in Computer Engineering, Computer Hardware Engineering, and Cyber Forensics and Information Security"
+toc: false
+---
+
+In this lab you build Android apps in Java, starting from one line of text on a screen and ending with an app of your own. **For every topic, read the idea first, try it in a small demo, and then do the experiment.**
+
+New to the course? Begin with [Module 1](modules/01-app-anatomy.qmd), then [Experiment 1](experiments/exp01-first-app.qmd).
+
+## The path
+
+| Read first | Then build |
+|------------|------------|
+| [Module 1: How an Android app is put together](modules/01-app-anatomy.qmd) | [Experiment 1: Environment, virtual device and first app](experiments/exp01-first-app.qmd) |
+| [Module 2: Views, attributes and events](modules/02-views-events.qmd) | [Experiment 2: User interface and Toast](experiments/exp02-ui-toast.qmd) |
+| [Module 3: Activities, lifecycle and intents](modules/03-activities-intents.qmd) | [Experiment 3: Intents and data passing](experiments/exp03-intents.qmd) |
+| [Module 4: Layouts and styling](modules/04-layouts-styling.qmd) | [Experiment 4: Layouts and input controls](experiments/exp04-layouts-inputs.qmd) |
+| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (first half) | [Experiment 5: A website in a WebView](experiments/exp05-webview.qmd), then Lab Exam I |
+| [Module 5: Saving data](modules/05-saving-data.qmd) | [Experiment 6: Preferences and files](experiments/exp06-storage.qmd), [Experiment 7: SQLite](experiments/exp07-sqlite.qmd) |
+| [Module 6: Web pages inside an app](modules/06-web-bridge.qmd) (second half) | [Experiment 8: HTML5, CSS and JavaScript](experiments/exp08-html5-js.qmd) |
+| [Project briefs](reference/open-ended.qmd) | [Experiment 9: Open-ended project](experiments/exp09-open-ended.qmd), then Lab Exam II |
+
+Topics become links when they are released.
+
+## Your lab record
+
+Each experiment has a **Lab Record** section with a card for your name, roll number and project details. Fill it in as you work, then print it, copy it or download it.
+
+What you type stays in the browser you are using. It is not sent to the college or to anyone else, and it will not be there on another computer.
+
+## Keep these open
+
+- [Android attributes cheat sheet](reference/attributes.qmd)
+- [Legacy manual and modern Android](reference/modern-android.qmd), for when code from the printed manual does not compile
+- [Course outcomes and experiments](reference/co-mapping.qmd)
+
+## What you need
+
+- A computer with at least 8 GB of memory. 16 GB is more comfortable with the emulator.
+- Android Studio, which you install in Experiment 1.
+- An Android phone and a USB data cable, if you have them.
