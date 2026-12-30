@@ -1,5 +1,6 @@
 ---
 title: "Module 3: Activities, lifecycle and intents"
+draft: true   # delete this line to publish the page
 description: "What Android does to your screen when the user leaves it, and how one screen opens another."
 ---
 
