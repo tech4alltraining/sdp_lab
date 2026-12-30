@@ -169,6 +169,64 @@ Your screenshot: the app on the smaller device
 
 An Android application displaying a message was developed and executed successfully on an emulator and on a phone.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: give it your colours
+
+Pick a pale background and dark text that is easy to read on it.
+
+Add these attributes to the views named in the comments:
+
+```{.xml}
+<!-- ConstraintLayout -->
+android:background="#D6E4F0"
+
+<!-- tvMessage -->
+android:textColor="#0B6E4F"
+
+<!-- tvAuthor -->
+android:textColor="#14213D"
+```
+
+**Result:** The same two texts, in your own colours. Next, move the three colours to `colors.xml`, as in Demo 2.
+
+### ⭐⭐ Feature: add a picture
+
+An `ImageView` shows a picture. This one uses the app icon that every new project has.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="logo">App icon</string>
+```
+
+Add above `tvMessage` in the layout:
+
+```{.xml}
+<ImageView
+    android:id="@+id/ivLogo"
+    android:layout_width="96dp"
+    android:layout_height="96dp"
+    android:layout_marginBottom="16dp"
+    android:contentDescription="@string/logo"
+    android:src="@mipmap/ic_launcher_round"
+    app:layout_constraintBottom_toTopOf="@id/tvMessage"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent" />
+```
+
+**Result:** The icon stands above the message. `contentDescription` is read aloud to users who cannot see the picture.
+
+### ⭐⭐⭐ Challenge: speak a second language
+
+Let the app show its message in Malayalam when the phone is set to Malayalam. No Java is needed.
+
+::: {.callout-note collapse="true" title="Hint"}
+Right-click `res` and choose **New → Android Resource File**. Name it `strings`, choose **Locale** in the list, and select *ml: Malayalam*. Android Studio makes the folder `values-ml`. Copy your strings into the new file and translate the texts, but keep the names. Then change the language of the virtual phone in its Settings.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 2"}

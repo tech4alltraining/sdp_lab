@@ -52,3 +52,19 @@ Your screenshot
 ### Result
 
 *To be written.*
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like.
+
+### ⭐ Your own icon
+
+Right-click `res` and choose **New → Image Asset**. Make an icon that can be recognised at a small size, and check it on the home screen in the light and the dark theme.
+
+### ⭐⭐ Test with other settings
+
+Run your app in the dark theme, with the largest font size, and with the phone turned. Write down everything that is cut off or hard to read, and correct it.
+
+### ⭐⭐⭐ Let others try it
+
+Give the phone to a student from another group, and say only what the app is for. Do not help. Note where they stop, and improve that screen first.

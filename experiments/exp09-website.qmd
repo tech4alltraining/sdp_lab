@@ -195,6 +195,89 @@ Your screenshot: your chosen website
 
 An Android application that displays a website inside the application using WebView was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: colour the progress bar
+
+A bar in a strong colour is easier to notice.
+
+Add to the `ProgressBar`:
+
+```{.xml}
+android:progressTint="#C2410C"
+```
+
+**Result:** The bar is orange while a page loads.
+
+### ⭐⭐ Feature: add Home and Share
+
+Give the user a row of buttons below the page.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="home">Home</string>
+<string name="share">Share</string>
+```
+
+Add at the end of the layout, below the `FrameLayout`:
+
+```{.xml}
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <Button
+        android:id="@+id/btnHome"
+        style="?attr/borderlessButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/home" />
+
+    <Button
+        android:id="@+id/btnShare"
+        style="?attr/borderlessButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/share" />
+</LinearLayout>
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+findViewById(R.id.btnHome).setOnClickListener(v -> {
+    showPage();
+    webView.loadUrl(getString(R.string.site_url));
+});
+findViewById(R.id.btnShare).setOnClickListener(v -> sharePage());
+```
+
+Add below `onCreate`:
+
+```{.java}
+private void sharePage() {
+    Intent send = new Intent(Intent.ACTION_SEND);
+    send.setType("text/plain");
+    send.putExtra(Intent.EXTRA_TEXT, webView.getUrl());
+    startActivity(Intent.createChooser(send, getString(R.string.share)));
+}
+```
+
+**Result:** *Home* returns to the first page. *Share* offers the address of the page you are reading to other apps.
+
+### ⭐⭐⭐ Challenge: search the site
+
+Add a search field above the page.
+
+::: {.callout-note collapse="true" title="Hint"}
+Wikipedia answers at `https://en.wikipedia.org/w/index.php?search=` followed by the words. Typed text may contain spaces and signs that are not allowed in an address, so pass it through `Uri.encode(text)` first. Use the keyboard's search key, as *Done* was used in [Experiment 3](exp03-add-numbers.qmd).
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 9"}

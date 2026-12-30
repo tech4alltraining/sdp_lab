@@ -199,6 +199,76 @@ Your screenshot: the error for a number above 20
 
 An Android application to send a number from one activity to another, and find and display its factorial, was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: make the answer the hero
+
+The user came for the answer, so it should be the strongest thing on the screen, and *Back* the quietest.
+
+In `activity_result.xml`, add these attributes:
+
+```{.xml}
+<!-- tvFactorial -->
+android:textColor="?attr/colorPrimary"
+
+<!-- btnBack -->
+style="?attr/materialButtonOutlinedStyle"
+```
+
+**Result:** The answer has the theme colour, and *Back* is only an outline.
+
+### ⭐⭐ Feature: show the working
+
+Show how the answer was reached, as in 5 × 4 × 3 × 2 × 1.
+
+Add below `tvFactorial`:
+
+```{.xml}
+<TextView
+    android:id="@+id/tvSteps"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="24dp"
+    android:layout_marginEnd="24dp"
+    android:layout_marginBottom="16dp"
+    android:gravity="center" />
+```
+
+Add at the end of `onCreate` in `ResultActivity`:
+
+```{.java}
+TextView tvSteps = findViewById(R.id.tvSteps);
+tvSteps.setText(steps(number));
+```
+
+Add below `factorial`:
+
+```{.java}
+/** For 4 returns "4 × 3 × 2 × 1". */
+private String steps(int n) {
+    if (n == 0) {
+        return "0! is 1 by definition";
+    }
+    StringBuilder text = new StringBuilder(String.valueOf(n));
+    for (int i = n - 1; i >= 1; i--) {
+        text.append(" × ").append(i);
+    }
+    return text.toString();
+}
+```
+
+**Result:** 5 shows *5 × 4 × 3 × 2 × 1*. Test 0, 1 and 20 as well.
+
+### ⭐⭐⭐ Challenge: go beyond 20!
+
+Find the factorial of any number up to 99.
+
+::: {.callout-note collapse="true" title="Hint"}
+`BigInteger` has no upper limit. Start with `BigInteger.ONE` and use `result.multiply(BigInteger.valueOf(i))` in the loop. In `strings.xml`, change the second value from `%2$d` to `%2$s`, and pass it `toString()`. The answer for 99 has 156 digits, so put the text inside a `ScrollView`.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 6"}

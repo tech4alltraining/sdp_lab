@@ -146,6 +146,66 @@ Your screenshot: note.txt in Device Explorer
 
 An Android application to save data to internal storage as files was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `androidx.appcompat.app.AlertDialog`.
+
+### ⭐ Style: make it look like paper
+
+A warm background and some padding turn the field into a page.
+
+Add to `etNote`:
+
+```{.xml}
+android:background="#FFF8E1"
+android:padding="16dp"
+android:textColor="#14213D"
+android:textColorHint="#5C677D"
+```
+
+**Result:** The note looks like a sheet of paper. All the text colours are fixed here, because the background is fixed too.
+
+### ⭐⭐ Feature: ask before deleting
+
+A deleted file does not come back. One question prevents an accident.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="ask_delete">Delete this note?</string>
+<string name="cancel">Cancel</string>
+```
+
+In `onCreate`, change the *Delete* listener:
+
+```{.java}
+findViewById(R.id.btnDeleteNote).setOnClickListener(v -> confirmDelete());
+```
+
+Add below `onCreate`:
+
+```{.java}
+private void confirmDelete() {
+    new AlertDialog.Builder(this)
+            .setMessage(R.string.ask_delete)
+            .setPositiveButton(R.string.delete, (dialog, which) -> deleteNote())
+            .setNegativeButton(R.string.cancel, null)     // null: only close the dialog
+            .show();
+}
+```
+
+**Result:** *Cancel* keeps the note. The words on the buttons say what will happen, which is clearer than *Yes* and *No*.
+
+### ⭐⭐⭐ Challenge: tell when it was saved
+
+Show the date and time of the last save.
+
+::: {.callout-note collapse="true" title="Hint"}
+`new File(getFilesDir(), FILE_NAME).lastModified()` gives the time as a `long`. `DateFormat.getDateTimeInstance().format(new Date(time))` from `java.text` turns it into words. A missing file gives 0, which would appear as a date in 1970, so check for that first.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 11"}

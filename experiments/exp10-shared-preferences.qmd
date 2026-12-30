@@ -154,6 +154,85 @@ Your screenshot: profile.xml in Device Explorer
 
 An Android application to store data using a SharedPreferences object was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `androidx.appcompat.app.AppCompatDelegate`, `com.google.android.material.materialswitch.MaterialSwitch`.
+
+### ⭐ Style: put the welcome on a card
+
+Theme colours come in pairs: one for the background, and one that is easy to read on it.
+
+Change `tvWelcome` to the full width, and add the other attributes:
+
+```{.xml}
+android:layout_width="match_parent"
+android:background="?attr/colorPrimaryContainer"
+android:padding="16dp"
+android:textColor="?attr/colorOnPrimaryContainer"
+```
+
+**Result:** The welcome stands on a coloured band. The pair also works in the dark theme, where fixed colours often fail.
+
+### ⭐⭐ Feature: remember a dark theme
+
+A switch that takes effect at once and is still there next time.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="dark">Dark theme</string>
+```
+
+Add below the check box:
+
+```{.xml}
+<com.google.android.material.materialswitch.MaterialSwitch
+    android:id="@+id/swDark"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/dark" />
+```
+
+Add a key with the others:
+
+```{.java}
+private static final String KEY_DARK = "dark";
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+MaterialSwitch swDark = findViewById(R.id.swDark);
+swDark.setChecked(prefs.getBoolean(KEY_DARK, false));
+applyTheme(swDark.isChecked());
+swDark.setOnCheckedChangeListener((view, on) -> {
+    prefs.edit().putBoolean(KEY_DARK, on).apply();
+    applyTheme(on);
+});
+```
+
+Add below `onCreate`:
+
+```{.java}
+private void applyTheme(boolean dark) {
+    AppCompatDelegate.setDefaultNightMode(dark
+            ? AppCompatDelegate.MODE_NIGHT_YES
+            : AppCompatDelegate.MODE_NIGHT_NO);
+}
+```
+
+**Result:** The colours change at once, and stay after you close and open the app. **Think:** *Clear* also deletes this setting. Is that what a user expects?
+
+### ⭐⭐⭐ Challenge: count the visits
+
+Show *You have opened this app 5 times*.
+
+::: {.callout-note collapse="true" title="Hint"}
+Read the count with `getInt` and the default 0, add 1, and save it with `putInt`. Turning the phone also runs `onCreate`. Count only when `savedInstanceState == null`, or every turn counts as a visit.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 10"}

@@ -120,8 +120,6 @@ You have now built screens in two ways. Apps are described by which one they use
 
 This experiment is a small **hybrid** app.
 
-**Try it yourself:** turn the phone and see what happens to the form. The activity is created again and the page is loaded again, so what you typed is gone. In JavaScript, `localStorage` can keep it. A WebView needs `webView.getSettings().setDomStorageEnabled(true)` for that.
-
 {{< include ../templates/_lab-record-template.qmd >}}
 
 ### Procedure
@@ -202,6 +200,62 @@ Your screenshot: your own card
 ### Result
 
 An Android application that loads local HTML5, CSS and JavaScript files in a WebView, and exchanges data between JavaScript and Java, was developed and executed successfully.
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: a dark design
+
+CSS can ask whether the phone uses the dark theme, and answer with other colours.
+
+Add at the end of `style.css`:
+
+```{.css}
+@media (prefers-color-scheme: dark) {
+  body { color: #e8edf4; background: #14213d; }
+  h1 { color: #7fd1ae; }
+  a { color: #9cc4ff; }
+  input, select { color: #e8edf4; background: #22304f; color-scheme: dark; }
+  #message { color: #ffb4ab; }
+  #card { background: #22304f; }
+}
+```
+
+**Result:** Switch on **Dark theme** in the phone's settings, and open the app again. The page follows.
+
+### ⭐⭐ Feature: remember the name
+
+Turn the phone, and the form is empty, because the page is loaded again. `localStorage` keeps a value inside the page's own storage.
+
+In `MainActivity`, add below `setJavaScriptEnabled`:
+
+```{.java}
+webView.getSettings().setDomStorageEnabled(true);
+```
+
+In `script.js`, add as the last line of the `submit` function:
+
+```{.javascript}
+localStorage.setItem("name", name);
+```
+
+Add at the end of `script.js`:
+
+```{.javascript}
+// ---- remembered name ----
+byId("name").value = localStorage.getItem("name") || "";
+```
+
+**Result:** Make a card, then turn the phone or restart the app. The name is still there. Do the same for the date of birth.
+
+### ⭐⭐⭐ Challenge: share the card
+
+Send the card to another app from a button on the page.
+
+::: {.callout-note collapse="true" title="Hint"}
+The page cannot open other apps, but Java can. Add a method `shareCard(String text)` to `Bridge`, marked `@JavascriptInterface`. In it, build an `ACTION_SEND` intent like *Share* in [Experiment 9](exp09-website.qmd#explore-further). In the page, add a button that calls `AndroidBridge.shareCard(…)` with the name, branch and age.
+:::
 
 ## Legacy Manual Notes
 

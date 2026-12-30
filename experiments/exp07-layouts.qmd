@@ -189,6 +189,112 @@ Real screens combine layouts: a form in a column, with a row of two buttons at t
 
 An Android application to implement Linear, Relative, Table, Absolute and Frame layouts was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: round the badge
+
+A **shape** is a small drawing written in XML. Use one as the background of the *NEW* badge.
+
+Create `res/drawable/badge.xml`:
+
+```{.xml}
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/lab_green" />
+    <corners android:radius="16dp" />
+</shape>
+```
+
+In `layout_frame.xml`, change the background of the badge:
+
+```{.xml}
+android:background="@drawable/badge"
+```
+
+**Result:** The badge has round ends. Try `android:layout_gravity="bottom|start"` to move it to another corner.
+
+### ⭐⭐ Feature: add a sixth layout
+
+Build the login form again with `ConstraintLayout`, and compare it with the others.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="constraint">ConstraintLayout</string>
+```
+
+Create `res/layout/layout_constraint.xml`:
+
+```{.xml}
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <EditText
+        android:id="@+id/etUser"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/user_name"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/password"
+        android:importantForAutofill="no"
+        android:inputType="textPassword"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etUser" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/login"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etPassword" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+Add a button at the end of the menu in `activity_main.xml`:
+
+```{.xml}
+<Button
+    android:id="@+id/btnConstraint"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/constraint" />
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+findViewById(R.id.btnConstraint).setOnClickListener(v -> openDemo(R.layout.layout_constraint));
+```
+
+**Result:** The form looks like the one made with `LinearLayout`, but it has no layout inside a layout. `LayoutDemoActivity` did not change at all.
+
+### ⭐⭐⭐ Challenge: a different design when the phone is turned
+
+On its side, a phone has little height. Put the two fields next to each other there.
+
+::: {.callout-note collapse="true" title="Hint"}
+Right-click `res` and choose **New → Android Resource File**. Name it `layout_linear`, choose the resource type *Layout*, and add the qualifier *Orientation: Landscape*. Android Studio makes the folder `layout-land`. Write the landscape design there. Android chooses the right file by itself, so no Java is needed.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 7"}

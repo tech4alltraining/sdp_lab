@@ -1,0 +1,16 @@
+<EditText
+    android:id="@+id/etFirst"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:hint="@string/hint_first"
+    android:importantForAutofill="no"
+    android:inputType="numberSigned" />
+
+<EditText
+    android:id="@+id/etSecond"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="@string/hint_second"
+    android:importantForAutofill="no"
+    android:inputType="numberSigned" />

@@ -121,7 +121,7 @@ LinearLayout, vertical (main)         LinearLayout, vertical (main), gravity cen
 
 An app with ten screens uses the same request ten times. The manifest lists every screen, and only the launcher needs `android:exported="true"`. `HomeActivity` has `false`, so other apps cannot open it and skip the login.
 
-In this app, Back on the home page returns to the login page. Most real apps leave the login page out of the back stack by calling `finish()` in `MainActivity` straight after `startActivity`. **Try it:** what does Back do now?
+In this app, Back on the home page returns to the login page. Most real apps leave the login page out of the back stack by calling `finish()` in `MainActivity` straight after `startActivity`. You can try this in [Explore further](#explore-further).
 
 {{< include ../templates/_lab-record-template.qmd >}}
 
@@ -199,6 +199,84 @@ Your screenshot: the message for a wrong password
 ### Result
 
 An Android application to open a new activity after validating the user name and password was developed and executed successfully.
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `android.widget.Button`.
+
+### ⭐ Style: an eye on the password
+
+`TextInputLayout` is a Material box around a field. It can show an eye that makes the password visible.
+
+Add to the root layout, below the other `xmlns` lines:
+
+```{.xml}
+xmlns:app="http://schemas.android.com/apk/res-auto"
+```
+
+Replace the `etPassword` field:
+
+```{.xml}
+<com.google.android.material.textfield.TextInputLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    app:endIconMode="password_toggle">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_password"
+        android:importantForAutofill="no"
+        android:inputType="textPassword" />
+</com.google.android.material.textfield.TextInputLayout>
+```
+
+**Result:** Tap the eye to see what you typed. The Java code does not change, because a `TextInputEditText` is also an `EditText`. Now give the user name the same box, without the eye.
+
+### ⭐⭐ Feature: stop after three wrong attempts
+
+A program can try thousands of passwords. Limiting the attempts makes guessing slow.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="locked">Too many attempts. Close the app and try again.</string>
+```
+
+Add a field:
+
+```{.java}
+private int wrongAttempts = 0;
+```
+
+Replace the `else` part of `logIn`:
+
+```{.java}
+} else {
+    wrongAttempts++;
+    boolean locked = wrongAttempts == 3;
+    if (locked) {
+        Button btnLogin = findViewById(R.id.btnLogin);
+        btnLogin.setEnabled(false);
+    }
+    Toast.makeText(this, locked ? R.string.locked : R.string.error_login,
+            Toast.LENGTH_SHORT).show();
+}
+```
+
+**Result:** The button turns grey after the third wrong password. Opening the app again resets the count, so a real server does the counting itself.
+
+### ⭐⭐⭐ Challenge: leave the login page behind
+
+Make Back on the home page leave the app, and not return to the login.
+
+::: {.callout-note collapse="true" title="Hint"}
+Call `finish()` in `MainActivity` straight after `startActivity`. Then test *Log out*. It now closes the app, because no login page is left below. What must `HomeActivity` start before it finishes?
+:::
 
 ## Legacy Manual Notes
 

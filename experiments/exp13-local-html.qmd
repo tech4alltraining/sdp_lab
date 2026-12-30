@@ -104,8 +104,6 @@ These pages have no colours and no spacing of their own. The browser's built-in 
 
 Apps use local pages for text that has headings and lists: help, licences, terms of use. Such a page is easier to write in HTML than as twenty `TextView`s, and it works without a connection.
 
-**Try it yourself:** add a third page with your class timetable, and link it from both menus.
-
 {{< include ../templates/_lab-record-template.qmd >}}
 
 ### Procedure
@@ -166,7 +164,7 @@ implementation("androidx.webkit:webkit:1.14.0")
 ![Second page](../images/exp13-table.png){.phone fig-alt="Page titled Subjects with a table of three topics and their files"}
 
 ::: {.screenshot-slot}
-Your screenshot: your own third page
+Your screenshot: the second question, opened
 :::
 :::
 
@@ -175,6 +173,77 @@ Your screenshot: your own third page
 ### Result
 
 An Android application to load local HTML5 files into a WebView was developed and executed successfully.
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: use more HTML5 tags
+
+`<mark>` highlights words, and `<progress>` draws a bar.
+
+In `index.html`, add below the list of rules:
+
+```{.html}
+<p><mark>Submit your record every week.</mark></p>
+<p>Experiments done:
+  <progress value="13" max="15">13 of 15</progress>
+</p>
+```
+
+**Result:** A highlighted line and a bar that is almost full, without CSS. The words inside `<progress>` are for browsers that do not know the tag.
+
+### ⭐⭐ Feature: add a third page
+
+Write your timetable, and link it from every page.
+
+Create `assets/timetable.html`:
+
+```{.html}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timetable</title>
+</head>
+<body>
+  <header>
+    <h1>Timetable</h1>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="subjects.html">Subjects</a> |
+      <a href="timetable.html">Timetable</a>
+    </nav>
+  </header>
+
+  <main>
+    <table border="1">
+      <tr><th>Day</th><th>Time</th><th>Lab</th></tr>
+      <tr><td>Monday</td><td>10:00</td><td>SDP</td></tr>
+      <tr><td>Thursday</td><td>14:00</td><td>SDP</td></tr>
+    </table>
+  </main>
+</body>
+</html>
+```
+
+In the `<nav>` of `index.html` and `subjects.html`, replace the last link:
+
+```{.html}
+<a href="subjects.html">Subjects</a> |
+<a href="timetable.html">Timetable</a>
+```
+
+**Result:** All three pages are linked to each other, and Back goes through them in reverse order. The Java code did not change.
+
+### ⭐⭐⭐ Challenge: larger text for tired eyes
+
+Add two buttons to the Android layout that make the text of the page larger and smaller.
+
+::: {.callout-note collapse="true" title="Hint"}
+`webView.getSettings().setTextZoom(120)` shows the text at 120 percent, and 100 is normal. Keep the value in a field, change it by 10 at a time, and stop at a sensible smallest and largest value. How could the app remember the choice?
+:::
 
 ## Legacy Manual Notes
 

@@ -73,6 +73,24 @@ Your screenshot: what it should show
 
 An Android application … was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+### ⭐ Style: change the look
+
+What to change, the code, and the result.
+
+### ⭐⭐ Feature: add something useful
+
+What to add, the code, and the result.
+
+### ⭐⭐⭐ Challenge: go further
+
+::: {.callout-note collapse="true" title="Hint"}
+Point to the class or the idea. Do not give the full code.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment N"}

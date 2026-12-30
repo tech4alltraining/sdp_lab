@@ -128,8 +128,6 @@ Larger projects change the tools but keep the layers:
 - **RecyclerView** replaces `ListView` when rows need pictures or several texts.
 - With thousands of rows, database work must move off the main thread, or the screen freezes.
 
-**Try it yourself:** delete a student with a long press. You need `setOnItemLongClickListener` on the list and a method in the helper that calls `getWritableDatabase().delete(TABLE, COL_ADMISSION + " = ?", new String[]{admissionNo})`. Ask the user before you delete.
-
 {{< include ../templates/_lab-record-template.qmd >}}
 
 ### Procedure
@@ -200,6 +198,86 @@ Your screenshot: the table in Database Inspector
 ### Result
 
 An Android application that inserts student records into an SQLite database and displays them was developed and executed successfully.
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `androidx.appcompat.app.AlertDialog`.
+
+### ⭐ Style: tidy the list
+
+Use the theme colour for the count and for a thin line between the rows.
+
+Add these attributes:
+
+```{.xml}
+<!-- tvCount -->
+android:textColor="?attr/colorPrimary"
+
+<!-- lvStudents -->
+android:divider="?attr/colorPrimary"
+android:dividerHeight="1dp"
+```
+
+**Result:** The records are easier to tell apart.
+
+### ⭐⭐ Feature: delete with a long press
+
+Hold a row to delete it, after a question.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="ask_delete">Delete %1$s?</string>
+<string name="delete">Delete</string>
+<string name="cancel">Cancel</string>
+```
+
+Add to `StudentDbHelper`:
+
+```{.java}
+/** Returns true if a record was deleted. */
+public boolean delete(String admissionNo) {
+    int rows = getWritableDatabase().delete(
+            TABLE, COL_ADMISSION + " = ?", new String[]{admissionNo});
+    return rows > 0;
+}
+```
+
+In `onCreate` of `MainActivity`, add below `setAdapter`:
+
+```{.java}
+lvStudents.setOnItemLongClickListener((parent, view, position, id) -> {
+    confirmDelete(adapter.getItem(position));
+    return true;                      // true: we have dealt with the press
+});
+```
+
+Add below `onCreate`:
+
+```{.java}
+private void confirmDelete(Student student) {
+    new AlertDialog.Builder(this)
+            .setMessage(getString(R.string.ask_delete, student.name))
+            .setPositiveButton(R.string.delete, (dialog, which) -> {
+                dbHelper.delete(student.admissionNo);
+                showStudents();
+            })
+            .setNegativeButton(R.string.cancel, null)
+            .show();
+}
+```
+
+**Result:** The row disappears and the count goes down by one. The `?` keeps the value apart from the SQL, as in *insert*.
+
+### ⭐⭐⭐ Challenge: search by name
+
+Show only the students whose name contains the typed letters.
+
+::: {.callout-note collapse="true" title="Hint"}
+Copy `getAll()` to `find(String text)`. The third and fourth values of `query` are the condition and its values: `COL_NAME + " LIKE ?"` and `new String[]{"%" + text + "%"}`. The `%` signs mean "anything before and after". Add a search field above the list, and call `find` from its listener.
+:::
 
 ## Legacy Manual Notes
 

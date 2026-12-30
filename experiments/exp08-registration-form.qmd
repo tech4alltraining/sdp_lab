@@ -163,6 +163,83 @@ Your screenshot: the form with your own details
 
 An Android application using RadioGroup, RadioButton and CheckBox was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `android.widget.Button`.
+
+### ⭐ Style: turn the summary into a card
+
+A **shape** with round corners and a thin line makes the summary look like a card.
+
+Create `res/drawable/card.xml`:
+
+```{.xml}
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/lab_pale" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/lab_green" />
+    <corners android:radius="12dp" />
+</shape>
+```
+
+Change the background of `tvSummary`:
+
+```{.xml}
+android:background="@drawable/card"
+```
+
+**Result:** The summary has round corners and a green line around it.
+
+### ⭐⭐ Feature: agree before you submit
+
+Switch *Submit* on only when the user ticks a box.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="agree">The details are correct</string>
+```
+
+Add above the button:
+
+```{.xml}
+<CheckBox
+    android:id="@+id/cbAgree"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:text="@string/agree" />
+```
+
+Add to `btnSubmit`:
+
+```{.xml}
+android:enabled="false"
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+Button btnSubmit = findViewById(R.id.btnSubmit);
+CheckBox cbAgree = findViewById(R.id.cbAgree);
+cbAgree.setOnCheckedChangeListener((box, checked) -> btnSubmit.setEnabled(checked));
+```
+
+**Result:** *Submit* is grey until the box is ticked, and grey again when the tick is removed.
+
+### ⭐⭐⭐ Challenge: ask for the date of birth
+
+Let the user choose a date from a calendar.
+
+::: {.callout-note collapse="true" title="Hint"}
+Add a button *Date of birth*. In its listener, create a `DatePickerDialog` with a starting year, month and day, and call `show()`. Its listener receives the chosen date. **Months are counted from 0**, so add 1 before you show the month. Which years make sense for a student?
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 8"}

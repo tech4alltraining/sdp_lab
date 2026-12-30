@@ -98,3 +98,7 @@ main.content img.phone {
   body.print-lab-record main.content > *:not(#lab-record) { display: none !important; }
   body.print-lab-record #lab-record > h2 { margin-top: 0; }
 }
+
+/* Design stages: new code on the left, the screen so far on the right. */
+.design-stage { align-items: start; margin-bottom: 0.5rem; }
+.design-stage figure { margin: 0; }

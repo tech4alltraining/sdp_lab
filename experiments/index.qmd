@@ -30,3 +30,4 @@ Every experiment page has the same parts, in this order:
 3. **Anatomy and styling**: how the screen is built, and what usually goes wrong.
 4. **Full-app bridge**: where this fits in a complete app.
 5. **Lab record**: aim, procedure, sample UI and result, with a card you fill in.
+6. **Explore further**: optional improvements, from a new look to a harder challenge.

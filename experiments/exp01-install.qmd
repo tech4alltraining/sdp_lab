@@ -124,6 +124,22 @@ Your screenshot: one virtual phone running
 
 Android Studio was installed, and virtual devices of two screen sizes were created and started successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like.
+
+### ⭐ Try a tablet
+
+Create a third virtual device from the **Tablet** category and start it. How does the home screen use the extra space?
+
+### ⭐⭐ Change how the phone looks
+
+In the Settings of the virtual phone, switch on **Dark theme**, and choose the largest **font size**. Many people use their phones this way. Keep these settings in mind when you design your first screen.
+
+### ⭐⭐⭐ Test bad conditions
+
+Open the **⋮** menu beside the emulator. Set the battery to 5 percent, and choose a slow network. Then find out how to take a screenshot and where it is saved. You need one for every record.
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 1"}

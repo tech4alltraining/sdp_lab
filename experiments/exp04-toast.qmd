@@ -159,6 +159,90 @@ Your screenshot: the number 10
 
 An Android application to display the natural numbers up to 10 using Toast was developed and executed successfully.
 
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `android.widget.TextView`.
+
+### ⭐ Style: show the number in large type
+
+A Toast goes away. A large number on the screen stays.
+
+Add between the title and the button:
+
+```{.xml}
+<TextView
+    android:id="@+id/tvNumber"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="0"
+    android:textColor="?attr/colorPrimary"
+    android:textSize="96sp"
+    android:textStyle="bold" />
+```
+
+In `MainActivity`, add a field, find the view in `onCreate`, and set its text in `showNextNumber`:
+
+```{.java}
+// with the other fields
+private TextView tvNumber;
+
+// at the end of onCreate
+tvNumber = findViewById(R.id.tvNumber);
+
+// after the line that changes number
+tvNumber.setText(String.valueOf(number));
+```
+
+**Result:** The large number and the Toast change together. `?attr/colorPrimary` is the main colour of the theme, the same as the button.
+
+### ⭐⭐ Feature: start again
+
+Add a second button that goes back to 0.
+
+Add to `strings.xml`:
+
+```{.xml}
+<string name="reset">Start again</string>
+```
+
+Add below the first button:
+
+```{.xml}
+<Button
+    android:id="@+id/btnReset"
+    style="?attr/materialButtonOutlinedStyle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/reset" />
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+findViewById(R.id.btnReset).setOnClickListener(v -> resetCount());
+```
+
+Add below `onCreate`:
+
+```{.java}
+private void resetCount() {
+    number = 0;
+    tvNumber.setText(String.valueOf(number));
+}
+```
+
+**Result:** *Start again* shows 0, and the next number is 1.
+
+### ⭐⭐⭐ Challenge: undo
+
+A user may tap *Start again* by mistake. Offer a way back.
+
+::: {.callout-note collapse="true" title="Hint"}
+Show a **Snackbar** with an *Undo* button, as in this page's demo. Before you set `number` to 0, copy the old value into a local variable. The Undo code puts it back.
+:::
+
 ## Legacy Manual Notes
 
 ::: {.callout-note collapse="true" title="Printed manual, experiment 4"}

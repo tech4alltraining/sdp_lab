@@ -69,6 +69,153 @@ etFirst.setError("Enter a whole number");
 
 ## Anatomy and styling
 
+### Plan the screen on paper
+
+Before any XML, draw the screen as boxes. Then name the component for each box.
+
+```text
+┌───────────────────────────┐
+│ Add two numbers           │   TextView
+│ First number  ___________ │   EditText
+│ Second number ___________ │   EditText
+│ [   Add   ]  [  Clear   ] │   two Buttons in a row
+│          Result           │   TextView
+└───────────────────────────┘
+```
+
+Everything is in one column, except the two buttons, which stand side by side. So you need a **vertical** `LinearLayout`, with a **horizontal** one inside it for the buttons.
+
+### Build it one part at a time
+
+Do Steps 1 and 2 of the [procedure](#lab-record) first, so that the project and its texts exist. Then open `activity_main.xml` and choose **Split** at the top right of the editor. The code is on one side and the picture on the other. **After each stage, compare your picture with the one here before you go on.**
+
+#### Stage 1: a frame and a title
+
+A screen needs a container before it can hold anything. Start with the column and one text.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Replace the whole file:
+
+```{.xml}
+{{< include ../code/exp03-addtwonumbers/design/1-frame.xml >}}
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 1](../images/exp03-stage1.png){.phone fig-alt="The words Add two numbers in small text, touching the left edge of the screen"}
+:::
+:::
+
+**Look:** the title is small and touches the left edge. It works, but it looks unfinished.
+
+#### Stage 2: room and emphasis
+
+No new component here, only style. **Padding** keeps the content away from the edges. **Size** and **bold** letters show which text is the title.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Add these attributes to the views named in the comments:
+
+```{.xml}
+<!-- inner LinearLayout -->
+android:padding="24dp"
+
+<!-- TextView -->
+android:textSize="24sp"
+android:textStyle="bold"
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 2](../images/exp03-stage2.png){.phone fig-alt="The title Add two numbers in large bold text, with space around it"}
+:::
+:::
+
+**Look:** nothing was added to the screen, yet it already looks designed. The **24dp** and **24sp** are not the same unit: `dp` is for space, and `sp` is for text, because it follows the user's text size setting.
+
+#### Stage 3: two fields
+
+The user needs somewhere to type. Each `EditText` gets an **id**, because Java will read it, and a **hint**, which says what to type.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Add below the title:
+
+```{.xml}
+{{< include ../code/exp03-addtwonumbers/design/3-fields.xml >}}
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 3](../images/exp03-stage3.png){.phone fig-alt="The title above two empty fields with the hints First number and Second number"}
+:::
+:::
+
+**Look:** the first field has `layout_marginTop="16dp"`, and the second has none. The gap separates the title from the form, and the two fields stay together as a pair.
+
+#### Stage 4: two buttons in a row
+
+The column places every child below the last one. To put two buttons side by side, add a horizontal `LinearLayout` and put both inside it.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Add below the fields:
+
+```{.xml}
+{{< include ../code/exp03-addtwonumbers/design/4-buttons.xml >}}
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 4](../images/exp03-stage4.png){.phone fig-alt="Two small buttons, Add and Clear, touching each other at the left, below the two fields"}
+:::
+:::
+
+**Look:** each button is only as wide as its word. They touch each other, and the right half of the row is empty.
+
+#### Stage 5: buttons of equal width
+
+`layout_weight` shares out the free space in a row. Both buttons have the weight 1, so each gets half. The width is `0dp`, so that only the weight decides. An 8dp margin on each inner side makes a 16dp gap.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Change the two buttons:
+
+```{.xml}
+{{< include ../code/exp03-addtwonumbers/design/5-equal.xml >}}
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 5](../images/exp03-stage5.png){.phone fig-alt="Two wide buttons of equal width, Add and Clear, lined up with the fields above"}
+:::
+:::
+
+**Look:** the row now lines up with the fields above it. Lining up edges is the simplest way to make a screen look tidy.
+
+#### Stage 6: a place for the answer
+
+The result is what the user came for. It is centred and larger than the fields, and it shows the word *Result* until there is a sum.
+
+::: {.grid .design-stage}
+::: {.g-col-12 .g-col-md-7}
+Add below the button row, inside the inner layout:
+
+```{.xml}
+{{< include ../code/exp03-addtwonumbers/design/6-result.xml >}}
+```
+:::
+
+::: {.g-col-12 .g-col-md-5}
+![Stage 6](../images/exp03-stage6.png){.phone fig-alt="The complete screen: title, two fields, two equal buttons and the centred word Result"}
+:::
+:::
+
+**Look:** the eye goes from the title, through the fields and buttons, to the answer. The order on the screen is the order of use.
+
+### The finished tree
+
 ```text
 LinearLayout, vertical  (main)      receives the system bar padding
 └── LinearLayout, vertical          has our own 24dp padding
@@ -85,12 +232,13 @@ LinearLayout, vertical  (main)      receives the system bar padding
 |-----------|----------------|
 | `inputType="numberSigned"` | Number keyboard, minus sign allowed |
 | `hint` | Grey text that disappears when typing starts |
-| `layout_width="0dp"` with `layout_weight="1"` | Two buttons of equal width. [Module 4](../modules/04-layouts-styling.qmd) explains weight |
 | `gravity="center"` | Centres the words inside `tvResult` |
 
 ::: {.callout-warning title="⚠️ Why there is a layout inside a layout"}
 The template code calls `setPadding` on the view with the ID `main`. That **replaces** any padding you set on it in XML. So the root has no padding of its own, and an inner layout carries the 24dp.
 :::
+
+### A sentence with a gap
 
 Text with a gap for a value is written in `strings.xml` as `Sum = %1$d`. `getString(R.string.sum_result, sum)` fills the gap. `%1$d` means "the first value, a whole number"; `%1$s` would mean text.
 
@@ -113,7 +261,7 @@ Text with a gap for a value is written in `strings.xml` as `Sum = %1$d`. `getStr
 {{< include ../code/exp03-addtwonumbers/src/main/res/values/strings.xml >}}
 ```
 
-**Step 3. Design the screen.**
+**Step 3. Design the screen** in six stages, as shown in [Build it one part at a time](#build-it-one-part-at-a-time). The finished file:
 
 ```{.xml filename="res/layout/activity_main.xml"}
 {{< include ../code/exp03-addtwonumbers/src/main/res/layout/activity_main.xml >}}
@@ -150,6 +298,55 @@ Your screenshot: the error on an empty field
 ### Result
 
 An Android application to add two numbers was developed and executed successfully.
+
+## Explore further
+
+**Optional.** These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. **Take them in order:** each one continues from the app as the last one left it.
+
+A new class name stays red until you import it. Click the name and press **Alt+Enter** (**Option+Enter** on a Mac). If Android Studio offers a choice, take `android.view.inputmethod.EditorInfo`.
+
+### ⭐ Style: make one button stand out
+
+Two buttons of the same colour compete for attention. The outlined style makes *Clear* quieter.
+
+Add to `btnClear`:
+
+```{.xml}
+style="?attr/materialButtonOutlinedStyle"
+```
+
+**Result:** You now see *Add* first. Try two more changes in the **Split** view: give *Add* the weight 2, and change the padding from 24dp to 4dp and then to 64dp. When does the screen feel crowded, and when does it waste space?
+
+### ⭐⭐ Feature: add with the keyboard
+
+The user is already on the keyboard after typing the second number. Let its *Done* key add the numbers.
+
+Add to `etSecond` in the layout:
+
+```{.xml}
+android:imeOptions="actionDone"
+```
+
+Add at the end of `onCreate`:
+
+```{.java}
+etSecond.setOnEditorActionListener((view, action, event) -> {
+    if (action == EditorInfo.IME_ACTION_DONE) {
+        addNumbers();
+    }
+    return false;                     // false: let Android close the keyboard
+});
+```
+
+**Result:** The sum appears when you press *Done*, and the keyboard closes.
+
+### ⭐⭐⭐ Challenge: build a small calculator
+
+Add buttons for subtract, multiply and divide.
+
+::: {.callout-note collapse="true" title="Hint"}
+Reading and checking the numbers is the same for all four, so keep it in one method and pass it the operation. Before you divide, check that the second number is not 0, and show the error on `etSecond`. What type should the result of a division have?
+:::
 
 ## Legacy Manual Notes
 
