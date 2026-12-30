@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b2ff2d5034d437a836038342e61e458d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9e391a6e47f5e6f4b5a4875b0c079db6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -519,6 +519,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
   <li><a href="#sample-ui" id="toc-sample-ui" class="nav-link" data-scroll-target="#sample-ui">Sample UI</a></li>
   <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">Result</a></li>
+  </ul></li>
+  <li><a href="#explore-further" id="toc-explore-further" class="nav-link" data-scroll-target="#explore-further">Explore further</a>
+  <ul class="collapse">
+  <li><a href="#style-give-it-your-colours" id="toc-style-give-it-your-colours" class="nav-link" data-scroll-target="#style-give-it-your-colours">⭐ Style: give it your colours</a></li>
+  <li><a href="#feature-add-a-picture" id="toc-feature-add-a-picture" class="nav-link" data-scroll-target="#feature-add-a-picture">⭐⭐ Feature: add a picture</a></li>
+  <li><a href="#challenge-speak-a-second-language" id="toc-challenge-speak-a-second-language" class="nav-link" data-scroll-target="#challenge-speak-a-second-language">⭐⭐⭐ Challenge: speak a second language</a></li>
   </ul></li>
   <li><a href="#legacy-manual-notes" id="toc-legacy-manual-notes" class="nav-link" data-scroll-target="#legacy-manual-notes">Legacy Manual Notes</a></li>
   <li><a href="#viva-questions" id="toc-viva-questions" class="nav-link" data-scroll-target="#viva-questions">Viva questions</a></li>
@@ -976,10 +982,66 @@ templates/_experiment-template.qmd for a page to copy.
 <p>An Android application displaying a message was developed and executed successfully on an emulator and on a phone.</p>
 </section>
 </section>
+<section id="explore-further" class="level2">
+<h2 class="anchored" data-anchor-id="explore-further">Explore further</h2>
+<p><strong>Optional.</strong> These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. <strong>Take them in order:</strong> each one continues from the app as the last one left it.</p>
+<section id="style-give-it-your-colours" class="level3">
+<h3 class="anchored" data-anchor-id="style-give-it-your-colours">⭐ Style: give it your colours</h3>
+<p>Pick a pale background and dark text that is easy to read on it.</p>
+<p>Add these attributes to the views named in the comments:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- ConstraintLayout --&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>android:background="#D6E4F0"</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- tvMessage --&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>android:textColor="#0B6E4F"</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- tvAuthor --&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>android:textColor="#14213D"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> The same two texts, in your own colours. Next, move the three colours to <code>colors.xml</code>, as in Demo 2.</p>
+</section>
+<section id="feature-add-a-picture" class="level3">
+<h3 class="anchored" data-anchor-id="feature-add-a-picture">⭐⭐ Feature: add a picture</h3>
+<p>An <code>ImageView</code> shows a picture. This one uses the app icon that every new project has.</p>
+<p>Add to <code>strings.xml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"logo"</span>&gt;App icon&lt;/<span class="kw">string</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add above <code>tvMessage</code> in the layout:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">ImageView</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/ivLogo"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"96dp"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"96dp"</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginBottom=</span><span class="st">"16dp"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:contentDescription=</span><span class="st">"@string/logo"</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:src=</span><span class="st">"@mipmap/ic_launcher_round"</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    app:layout_constraintBottom_toTopOf=</span><span class="st">"@id/tvMessage"</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="ot">    app:layout_constraintEnd_toEndOf=</span><span class="st">"parent"</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="ot">    app:layout_constraintStart_toStartOf=</span><span class="st">"parent"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> The icon stands above the message. <code>contentDescription</code> is read aloud to users who cannot see the picture.</p>
+</section>
+<section id="challenge-speak-a-second-language" class="level3">
+<h3 class="anchored" data-anchor-id="challenge-speak-a-second-language">⭐⭐⭐ Challenge: speak a second language</h3>
+<p>Let the app show its message in Malayalam when the phone is set to Malayalam. No Java is needed.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Right-click <code>res</code> and choose <strong>New → Android Resource File</strong>. Name it <code>strings</code>, choose <strong>Locale</strong> in the list, and select <em>ml: Malayalam</em>. Android Studio makes the folder <code>values-ml</code>. Copy your strings into the new file and translate the texts, but keep the names. Then change the language of the virtual phone in its Settings.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
 <section id="legacy-manual-notes" class="level2">
 <h2 class="anchored" data-anchor-id="legacy-manual-notes">Legacy Manual Notes</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="Printed manual, experiment 2">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -988,7 +1050,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><em>Empty Activity</em> now creates a Kotlin project without a layout file. Choose <strong>Empty Views Activity</strong>.</li>
@@ -1009,7 +1071,7 @@ templates/_experiment-template.qmd for a page to copy.
 <li>What does adb do?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answers">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1018,7 +1080,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>From the <code>intent-filter</code> with <code>MAIN</code> and <code>LAUNCHER</code> in the manifest.</li>

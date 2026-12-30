@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b2ff2d5034d437a836038342e61e458d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9e391a6e47f5e6f4b5a4875b0c079db6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -516,6 +516,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
   <li><a href="#sample-ui" id="toc-sample-ui" class="nav-link" data-scroll-target="#sample-ui">Sample UI</a></li>
   <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">Result</a></li>
+  </ul></li>
+  <li><a href="#explore-further" id="toc-explore-further" class="nav-link" data-scroll-target="#explore-further">Explore further</a>
+  <ul class="collapse">
+  <li><a href="#style-show-the-number-in-large-type" id="toc-style-show-the-number-in-large-type" class="nav-link" data-scroll-target="#style-show-the-number-in-large-type">⭐ Style: show the number in large type</a></li>
+  <li><a href="#feature-start-again" id="toc-feature-start-again" class="nav-link" data-scroll-target="#feature-start-again">⭐⭐ Feature: start again</a></li>
+  <li><a href="#challenge-undo" id="toc-challenge-undo" class="nav-link" data-scroll-target="#challenge-undo">⭐⭐⭐ Challenge: undo</a></li>
   </ul></li>
   <li><a href="#legacy-manual-notes" id="toc-legacy-manual-notes" class="nav-link" data-scroll-target="#legacy-manual-notes">Legacy Manual Notes</a></li>
   <li><a href="#viva-questions" id="toc-viva-questions" class="nav-link" data-scroll-target="#viva-questions">Viva questions</a></li>
@@ -1038,10 +1044,79 @@ templates/_experiment-template.qmd for a page to copy.
 <p>An Android application to display the natural numbers up to 10 using Toast was developed and executed successfully.</p>
 </section>
 </section>
+<section id="explore-further" class="level2">
+<h2 class="anchored" data-anchor-id="explore-further">Explore further</h2>
+<p><strong>Optional.</strong> These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. <strong>Take them in order:</strong> each one continues from the app as the last one left it.</p>
+<p>A new class name stays red until you import it. Click the name and press <strong>Alt+Enter</strong> (<strong>Option+Enter</strong> on a Mac). If Android Studio offers a choice, take <code>android.widget.TextView</code>.</p>
+<section id="style-show-the-number-in-large-type" class="level3">
+<h3 class="anchored" data-anchor-id="style-show-the-number-in-large-type">⭐ Style: show the number in large type</h3>
+<p>A Toast goes away. A large number on the screen stays.</p>
+<p>Add between the title and the button:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">TextView</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/tvNumber"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"0"</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:textColor=</span><span class="st">"?attr/colorPrimary"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:textSize=</span><span class="st">"96sp"</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:textStyle=</span><span class="st">"bold"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <code>MainActivity</code>, add a field, find the view in <code>onCreate</code>, and set its text in <code>showNextNumber</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// with the other fields</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> TextView tvNumber<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">// at the end of onCreate</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>tvNumber <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">tvNumber</span><span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">// after the line that changes number</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>tvNumber<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="bu">String</span><span class="op">.</span><span class="fu">valueOf</span><span class="op">(</span>number<span class="op">));</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> The large number and the Toast change together. <code>?attr/colorPrimary</code> is the main colour of the theme, the same as the button.</p>
+</section>
+<section id="feature-start-again" class="level3">
+<h3 class="anchored" data-anchor-id="feature-start-again">⭐⭐ Feature: start again</h3>
+<p>Add a second button that goes back to 0.</p>
+<p>Add to <code>strings.xml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"reset"</span>&gt;Start again&lt;/<span class="kw">string</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add below the first button:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Button</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/btnReset"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    style=</span><span class="st">"?attr/materialButtonOutlinedStyle"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"@string/reset"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add at the end of <code>onCreate</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnReset</span><span class="op">).</span><span class="fu">setOnClickListener</span><span class="op">(</span>v <span class="op">-&gt;</span> <span class="fu">resetCount</span><span class="op">());</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add below <code>onCreate</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">void</span> <span class="fu">resetCount</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    number <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    tvNumber<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="bu">String</span><span class="op">.</span><span class="fu">valueOf</span><span class="op">(</span>number<span class="op">));</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> <em>Start again</em> shows 0, and the next number is 1.</p>
+</section>
+<section id="challenge-undo" class="level3">
+<h3 class="anchored" data-anchor-id="challenge-undo">⭐⭐⭐ Challenge: undo</h3>
+<p>A user may tap <em>Start again</em> by mistake. Offer a way back.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Show a <strong>Snackbar</strong> with an <em>Undo</em> button, as in this page’s demo. Before you set <code>number</code> to 0, copy the old value into a local variable. The Undo code puts it back.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
 <section id="legacy-manual-notes" class="level2">
 <h2 class="anchored" data-anchor-id="legacy-manual-notes">Legacy Manual Notes</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="Printed manual, experiment 4">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1050,7 +1125,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>The ten-Toast loop no longer shows ten numbers.</strong> The manual shows all ten in one <code>for</code> loop. We ran that loop on Android 16 (API 36). Android accepted five and dropped the others, with this line in Logcat for each one dropped:</p>
 <pre class="text"><code>NotificationService: Package has already queued 5 toasts. Not showing more.</code></pre>
@@ -1069,7 +1144,7 @@ templates/_experiment-template.qmd for a page to copy.
 <li>When would you choose a Snackbar over a Toast?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answers">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1078,7 +1153,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Nothing appears, and there is no error message.</li>

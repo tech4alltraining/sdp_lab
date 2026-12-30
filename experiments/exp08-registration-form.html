@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b2ff2d5034d437a836038342e61e458d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9e391a6e47f5e6f4b5a4875b0c079db6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -518,6 +518,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
   <li><a href="#sample-ui" id="toc-sample-ui" class="nav-link" data-scroll-target="#sample-ui">Sample UI</a></li>
   <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">Result</a></li>
+  </ul></li>
+  <li><a href="#explore-further" id="toc-explore-further" class="nav-link" data-scroll-target="#explore-further">Explore further</a>
+  <ul class="collapse">
+  <li><a href="#style-turn-the-summary-into-a-card" id="toc-style-turn-the-summary-into-a-card" class="nav-link" data-scroll-target="#style-turn-the-summary-into-a-card">⭐ Style: turn the summary into a card</a></li>
+  <li><a href="#feature-agree-before-you-submit" id="toc-feature-agree-before-you-submit" class="nav-link" data-scroll-target="#feature-agree-before-you-submit">⭐⭐ Feature: agree before you submit</a></li>
+  <li><a href="#challenge-ask-for-the-date-of-birth" id="toc-challenge-ask-for-the-date-of-birth" class="nav-link" data-scroll-target="#challenge-ask-for-the-date-of-birth">⭐⭐⭐ Challenge: ask for the date of birth</a></li>
   </ul></li>
   <li><a href="#legacy-manual-notes" id="toc-legacy-manual-notes" class="nav-link" data-scroll-target="#legacy-manual-notes">Legacy Manual Notes</a></li>
   <li><a href="#viva-questions" id="toc-viva-questions" class="nav-link" data-scroll-target="#viva-questions">Viva questions</a></li>
@@ -1194,10 +1200,72 @@ templates/_experiment-template.qmd for a page to copy.
 <p>An Android application using RadioGroup, RadioButton and CheckBox was developed and executed successfully.</p>
 </section>
 </section>
+<section id="explore-further" class="level2">
+<h2 class="anchored" data-anchor-id="explore-further">Explore further</h2>
+<p><strong>Optional.</strong> These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. <strong>Take them in order:</strong> each one continues from the app as the last one left it.</p>
+<p>A new class name stays red until you import it. Click the name and press <strong>Alt+Enter</strong> (<strong>Option+Enter</strong> on a Mac). If Android Studio offers a choice, take <code>android.widget.Button</code>.</p>
+<section id="style-turn-the-summary-into-a-card" class="level3">
+<h3 class="anchored" data-anchor-id="style-turn-the-summary-into-a-card">⭐ Style: turn the summary into a card</h3>
+<p>A <strong>shape</strong> with round corners and a thin line makes the summary look like a card.</p>
+<p>Create <code>res/drawable/card.xml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">"1.0"</span><span class="ot"> encoding=</span><span class="st">"utf-8"</span><span class="fu">?&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">shape</span><span class="ot"> xmlns:android=</span><span class="st">"http://schemas.android.com/apk/res/android"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:shape=</span><span class="st">"rectangle"</span>&gt;</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">solid</span><span class="ot"> android:color=</span><span class="st">"@color/lab_pale"</span> /&gt;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">stroke</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:width=</span><span class="st">"1dp"</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:color=</span><span class="st">"@color/lab_green"</span> /&gt;</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">corners</span><span class="ot"> android:radius=</span><span class="st">"12dp"</span> /&gt;</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">shape</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Change the background of <code>tvSummary</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>android:background="@drawable/card"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> The summary has round corners and a green line around it.</p>
+</section>
+<section id="feature-agree-before-you-submit" class="level3">
+<h3 class="anchored" data-anchor-id="feature-agree-before-you-submit">⭐⭐ Feature: agree before you submit</h3>
+<p>Switch <em>Submit</em> on only when the user ticks a box.</p>
+<p>Add to <code>strings.xml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"agree"</span>&gt;The details are correct&lt;/<span class="kw">string</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add above the button:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">CheckBox</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/cbAgree"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"@string/agree"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add to <code>btnSubmit</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>android:enabled="false"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add at the end of <code>onCreate</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Button</span> btnSubmit <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnSubmit</span><span class="op">);</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>CheckBox cbAgree <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">cbAgree</span><span class="op">);</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>cbAgree<span class="op">.</span><span class="fu">setOnCheckedChangeListener</span><span class="op">((</span>box<span class="op">,</span> checked<span class="op">)</span> <span class="op">-&gt;</span> btnSubmit<span class="op">.</span><span class="fu">setEnabled</span><span class="op">(</span>checked<span class="op">));</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> <em>Submit</em> is grey until the box is ticked, and grey again when the tick is removed.</p>
+</section>
+<section id="challenge-ask-for-the-date-of-birth" class="level3">
+<h3 class="anchored" data-anchor-id="challenge-ask-for-the-date-of-birth">⭐⭐⭐ Challenge: ask for the date of birth</h3>
+<p>Let the user choose a date from a calendar.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Add a button <em>Date of birth</em>. In its listener, create a <code>DatePickerDialog</code> with a starting year, month and day, and call <code>show()</code>. Its listener receives the chosen date. <strong>Months are counted from 0</strong>, so add 1 before you show the month. Which years make sense for a student?</p>
+</div>
+</div>
+</div>
+</section>
+</section>
 <section id="legacy-manual-notes" class="level2">
 <h2 class="anchored" data-anchor-id="legacy-manual-notes">Legacy Manual Notes</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="Printed manual, experiment 8">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1206,7 +1274,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li>The colour check boxes carry <code>layout_constraint…</code> attributes inside a <code>LinearLayout</code>. The parent ignores them. Constraints work only on direct children of a <code>ConstraintLayout</code>.</li>
@@ -1228,7 +1296,7 @@ templates/_experiment-template.qmd for a page to copy.
 <li>What is the benefit of a style?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answers">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1237,7 +1305,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>The group allows only one of them to be on at a time.</li>

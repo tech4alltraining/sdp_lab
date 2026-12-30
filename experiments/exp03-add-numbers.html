@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-b2ff2d5034d437a836038342e61e458d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c5f075548b3f00ae71b473f4f91487be.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9e391a6e47f5e6f4b5a4875b0c079db6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9173c6c9e3c11bdbf094a7c78f8c0c12.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -510,7 +510,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#demo-check-before-you-compute" id="toc-demo-check-before-you-compute" class="nav-link" data-scroll-target="#demo-check-before-you-compute">Demo: check before you compute</a></li>
   </ul></li>
-  <li><a href="#anatomy-and-styling" id="toc-anatomy-and-styling" class="nav-link" data-scroll-target="#anatomy-and-styling">Anatomy and styling</a></li>
+  <li><a href="#anatomy-and-styling" id="toc-anatomy-and-styling" class="nav-link" data-scroll-target="#anatomy-and-styling">Anatomy and styling</a>
+  <ul class="collapse">
+  <li><a href="#plan-the-screen-on-paper" id="toc-plan-the-screen-on-paper" class="nav-link" data-scroll-target="#plan-the-screen-on-paper">Plan the screen on paper</a></li>
+  <li><a href="#build-it-one-part-at-a-time" id="toc-build-it-one-part-at-a-time" class="nav-link" data-scroll-target="#build-it-one-part-at-a-time">Build it one part at a time</a></li>
+  <li><a href="#the-finished-tree" id="toc-the-finished-tree" class="nav-link" data-scroll-target="#the-finished-tree">The finished tree</a></li>
+  <li><a href="#a-sentence-with-a-gap" id="toc-a-sentence-with-a-gap" class="nav-link" data-scroll-target="#a-sentence-with-a-gap">A sentence with a gap</a></li>
+  </ul></li>
   <li><a href="#full-app-bridge" id="toc-full-app-bridge" class="nav-link" data-scroll-target="#full-app-bridge">Full-app bridge</a></li>
   <li><a href="#lab-record" id="toc-lab-record" class="nav-link" data-scroll-target="#lab-record">Lab Record</a>
   <ul class="collapse">
@@ -518,6 +524,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#procedure" id="toc-procedure" class="nav-link" data-scroll-target="#procedure">Procedure</a></li>
   <li><a href="#sample-ui" id="toc-sample-ui" class="nav-link" data-scroll-target="#sample-ui">Sample UI</a></li>
   <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">Result</a></li>
+  </ul></li>
+  <li><a href="#explore-further" id="toc-explore-further" class="nav-link" data-scroll-target="#explore-further">Explore further</a>
+  <ul class="collapse">
+  <li><a href="#style-make-one-button-stand-out" id="toc-style-make-one-button-stand-out" class="nav-link" data-scroll-target="#style-make-one-button-stand-out">⭐ Style: make one button stand out</a></li>
+  <li><a href="#feature-add-with-the-keyboard" id="toc-feature-add-with-the-keyboard" class="nav-link" data-scroll-target="#feature-add-with-the-keyboard">⭐⭐ Feature: add with the keyboard</a></li>
+  <li><a href="#challenge-build-a-small-calculator" id="toc-challenge-build-a-small-calculator" class="nav-link" data-scroll-target="#challenge-build-a-small-calculator">⭐⭐⭐ Challenge: build a small calculator</a></li>
   </ul></li>
   <li><a href="#legacy-manual-notes" id="toc-legacy-manual-notes" class="nav-link" data-scroll-target="#legacy-manual-notes">Legacy Manual Notes</a></li>
   <li><a href="#viva-questions" id="toc-viva-questions" class="nav-link" data-scroll-target="#viva-questions">Viva questions</a></li>
@@ -689,6 +701,216 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="anatomy-and-styling" class="level2">
 <h2 class="anchored" data-anchor-id="anatomy-and-styling">Anatomy and styling</h2>
+<section id="plan-the-screen-on-paper" class="level3">
+<h3 class="anchored" data-anchor-id="plan-the-screen-on-paper">Plan the screen on paper</h3>
+<p>Before any XML, draw the screen as boxes. Then name the component for each box.</p>
+<pre class="text"><code>┌───────────────────────────┐
+│ Add two numbers           │   TextView
+│ First number  ___________ │   EditText
+│ Second number ___________ │   EditText
+│ [   Add   ]  [  Clear   ] │   two Buttons in a row
+│          Result           │   TextView
+└───────────────────────────┘</code></pre>
+<p>Everything is in one column, except the two buttons, which stand side by side. So you need a <strong>vertical</strong> <code>LinearLayout</code>, with a <strong>horizontal</strong> one inside it for the buttons.</p>
+</section>
+<section id="build-it-one-part-at-a-time" class="level3">
+<h3 class="anchored" data-anchor-id="build-it-one-part-at-a-time">Build it one part at a time</h3>
+<p>Do Steps 1 and 2 of the <a href="#lab-record">procedure</a> first, so that the project and its texts exist. Then open <code>activity_main.xml</code> and choose <strong>Split</strong> at the top right of the editor. The code is on one side and the picture on the other. <strong>After each stage, compare your picture with the one here before you go on.</strong></p>
+<section id="stage-1-a-frame-and-a-title" class="level4">
+<h4 class="anchored" data-anchor-id="stage-1-a-frame-and-a-title">Stage 1: a frame and a title</h4>
+<p>A screen needs a container before it can hold anything. Start with the column and one text.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Replace the whole file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">"1.0"</span><span class="ot"> encoding=</span><span class="st">"utf-8"</span><span class="fu">?&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LinearLayout</span><span class="ot"> xmlns:android=</span><span class="st">"http://schemas.android.com/apk/res/android"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    xmlns:tools=</span><span class="st">"http://schemas.android.com/tools"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/main"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"match_parent"</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:orientation=</span><span class="st">"vertical"</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    tools:context=</span><span class="st">".MainActivity"</span>&gt;</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">LinearLayout</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:orientation=</span><span class="st">"vertical"</span>&gt;</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">TextView</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:text=</span><span class="st">"@string/title"</span> /&gt;</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">LinearLayout</span>&gt;</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LinearLayout</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage1.png" class="phone img-fluid figure-img" alt="The words Add two numbers in small text, touching the left edge of the screen"></p>
+<figcaption>Stage 1</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> the title is small and touches the left edge. It works, but it looks unfinished.</p>
+</section>
+<section id="stage-2-room-and-emphasis" class="level4">
+<h4 class="anchored" data-anchor-id="stage-2-room-and-emphasis">Stage 2: room and emphasis</h4>
+<p>No new component here, only style. <strong>Padding</strong> keeps the content away from the edges. <strong>Size</strong> and <strong>bold</strong> letters show which text is the title.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Add these attributes to the views named in the comments:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- inner LinearLayout --&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>android:padding="24dp"</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- TextView --&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>android:textSize="24sp"</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>android:textStyle="bold"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage2.png" class="phone img-fluid figure-img" alt="The title Add two numbers in large bold text, with space around it"></p>
+<figcaption>Stage 2</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> nothing was added to the screen, yet it already looks designed. The <strong>24dp</strong> and <strong>24sp</strong> are not the same unit: <code>dp</code> is for space, and <code>sp</code> is for text, because it follows the user’s text size setting.</p>
+</section>
+<section id="stage-3-two-fields" class="level4">
+<h4 class="anchored" data-anchor-id="stage-3-two-fields">Stage 3: two fields</h4>
+<p>The user needs somewhere to type. Each <code>EditText</code> gets an <strong>id</strong>, because Java will read it, and a <strong>hint</strong>, which says what to type.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Add below the title:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">EditText</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/etFirst"</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:hint=</span><span class="st">"@string/hint_first"</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:importantForAutofill=</span><span class="st">"no"</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">EditText</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/etSecond"</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:hint=</span><span class="st">"@string/hint_second"</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:importantForAutofill=</span><span class="st">"no"</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage3.png" class="phone img-fluid figure-img" alt="The title above two empty fields with the hints First number and Second number"></p>
+<figcaption>Stage 3</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> the first field has <code>layout_marginTop="16dp"</code>, and the second has none. The gap separates the title from the form, and the two fields stay together as a pair.</p>
+</section>
+<section id="stage-4-two-buttons-in-a-row" class="level4">
+<h4 class="anchored" data-anchor-id="stage-4-two-buttons-in-a-row">Stage 4: two buttons in a row</h4>
+<p>The column places every child below the last one. To put two buttons side by side, add a horizontal <code>LinearLayout</code> and put both inside it.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Add below the fields:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LinearLayout</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:orientation=</span><span class="st">"horizontal"</span>&gt;</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Button</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:id=</span><span class="st">"@+id/btnAdd"</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:text=</span><span class="st">"@string/add"</span> /&gt;</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">Button</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:id=</span><span class="st">"@+id/btnClear"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:text=</span><span class="st">"@string/clear"</span> /&gt;</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LinearLayout</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage4.png" class="phone img-fluid figure-img" alt="Two small buttons, Add and Clear, touching each other at the left, below the two fields"></p>
+<figcaption>Stage 4</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> each button is only as wide as its word. They touch each other, and the right half of the row is empty.</p>
+</section>
+<section id="stage-5-buttons-of-equal-width" class="level4">
+<h4 class="anchored" data-anchor-id="stage-5-buttons-of-equal-width">Stage 5: buttons of equal width</h4>
+<p><code>layout_weight</code> shares out the free space in a row. Both buttons have the weight 1, so each gets half. The width is <code>0dp</code>, so that only the weight decides. An 8dp margin on each inner side makes a 16dp gap.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Change the two buttons:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Button</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/btnAdd"</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"0dp"</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginEnd=</span><span class="st">"8dp"</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_weight=</span><span class="st">"1"</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"@string/add"</span> /&gt;</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">Button</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/btnClear"</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"0dp"</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginStart=</span><span class="st">"8dp"</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_weight=</span><span class="st">"1"</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"@string/clear"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage5.png" class="phone img-fluid figure-img" alt="Two wide buttons of equal width, Add and Clear, lined up with the fields above"></p>
+<figcaption>Stage 5</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> the row now lines up with the fields above it. Lining up edges is the simplest way to make a screen look tidy.</p>
+</section>
+<section id="stage-6-a-place-for-the-answer" class="level4">
+<h4 class="anchored" data-anchor-id="stage-6-a-place-for-the-answer">Stage 6: a place for the answer</h4>
+<p>The result is what the user came for. It is centred and larger than the fields, and it shows the word <em>Result</em> until there is a sum.</p>
+<div class="grid design-stage">
+<div class="g-col-12 g-col-md-7">
+<p>Add below the button row, inside the inner layout:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">TextView</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/tvResult"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:gravity=</span><span class="st">"center"</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:text=</span><span class="st">"@string/result_empty"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:textSize=</span><span class="st">"22sp"</span> /&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="g-col-12 g-col-md-5">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/exp03-stage6.png" class="phone img-fluid figure-img" alt="The complete screen: title, two fields, two equal buttons and the centred word Result"></p>
+<figcaption>Stage 6</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Look:</strong> the eye goes from the title, through the fields and buttons, to the answer. The order on the screen is the order of use.</p>
+</section>
+</section>
+<section id="the-finished-tree" class="level3">
+<h3 class="anchored" data-anchor-id="the-finished-tree">The finished tree</h3>
 <pre class="text"><code>LinearLayout, vertical  (main)      receives the system bar padding
 └── LinearLayout, vertical          has our own 24dp padding
     ├── TextView                    title
@@ -715,10 +937,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Grey text that disappears when typing starts</td>
 </tr>
 <tr class="odd">
-<td><code>layout_width="0dp"</code> with <code>layout_weight="1"</code></td>
-<td>Two buttons of equal width. <a href="../modules/04-layouts-styling.html">Module 4</a> explains weight</td>
-</tr>
-<tr class="even">
 <td><code>gravity="center"</code></td>
 <td>Centres the words inside <code>tvResult</code></td>
 </tr>
@@ -737,7 +955,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The template code calls <code>setPadding</code> on the view with the ID <code>main</code>. That <strong>replaces</strong> any padding you set on it in XML. So the root has no padding of its own, and an inner layout carries the 24dp.</p>
 </div>
 </div>
+</section>
+<section id="a-sentence-with-a-gap" class="level3">
+<h3 class="anchored" data-anchor-id="a-sentence-with-a-gap">A sentence with a gap</h3>
 <p>Text with a gap for a value is written in <code>strings.xml</code> as <code>Sum = %1$d</code>. <code>getString(R.string.sum_result, sum)</code> fills the gap. <code>%1$d</code> means “the first value, a whole number”; <code>%1$s</code> would mean text.</p>
+</section>
 </section>
 <section id="full-app-bridge" class="level2">
 <h2 class="anchored" data-anchor-id="full-app-bridge">Full-app bridge</h2>
@@ -842,172 +1064,172 @@ templates/_experiment-template.qmd for a page to copy.
 <div class="code-with-filename-file">
 <pre><strong>res/values/strings.xml</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="res/values/strings.xml"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">resources</span>&gt;</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"app_name"</span>&gt;AddTwoNumbers&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"title"</span>&gt;Add two numbers&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"hint_first"</span>&gt;First number&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"hint_second"</span>&gt;Second number&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"add"</span>&gt;Add&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"clear"</span>&gt;Clear&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"result_empty"</span>&gt;Result&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"error_number"</span>&gt;Enter a whole number&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"sum_result"</span>&gt;Sum = %1$d&lt;/<span class="kw">string</span>&gt;</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">resources</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="res/values/strings.xml"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">resources</span>&gt;</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"app_name"</span>&gt;AddTwoNumbers&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"title"</span>&gt;Add two numbers&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"hint_first"</span>&gt;First number&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"hint_second"</span>&gt;Second number&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"add"</span>&gt;Add&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"clear"</span>&gt;Clear&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"result_empty"</span>&gt;Result&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"error_number"</span>&gt;Enter a whole number&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">string</span><span class="ot"> name=</span><span class="st">"sum_result"</span>&gt;Sum = %1$d&lt;/<span class="kw">string</span>&gt;</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">resources</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><strong>Step 3. Design the screen.</strong></p>
+<p><strong>Step 3. Design the screen</strong> in six stages, as shown in <a href="#build-it-one-part-at-a-time">Build it one part at a time</a>. The finished file:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>res/layout/activity_main.xml</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="res/layout/activity_main.xml"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">"1.0"</span><span class="ot"> encoding=</span><span class="st">"utf-8"</span><span class="fu">?&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LinearLayout</span><span class="ot"> xmlns:android=</span><span class="st">"http://schemas.android.com/apk/res/android"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    xmlns:tools=</span><span class="st">"http://schemas.android.com/tools"</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/main"</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:orientation=</span><span class="st">"vertical"</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    tools:context=</span><span class="st">".MainActivity"</span>&gt;</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">LinearLayout</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:orientation=</span><span class="st">"vertical"</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:padding=</span><span class="st">"24dp"</span>&gt;</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">TextView</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:text=</span><span class="st">"@string/title"</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textSize=</span><span class="st">"24sp"</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textStyle=</span><span class="st">"bold"</span> /&gt;</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">EditText</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/etFirst"</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:hint=</span><span class="st">"@string/hint_first"</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:importantForAutofill=</span><span class="st">"no"</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">EditText</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/etSecond"</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:hint=</span><span class="st">"@string/hint_second"</span></span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:importantForAutofill=</span><span class="st">"no"</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LinearLayout</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:orientation=</span><span class="st">"horizontal"</span>&gt;</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Button</span></span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:id=</span><span class="st">"@+id/btnAdd"</span></span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_width=</span><span class="st">"0dp"</span></span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_marginEnd=</span><span class="st">"8dp"</span></span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_weight=</span><span class="st">"1"</span></span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:text=</span><span class="st">"@string/add"</span> /&gt;</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Button</span></span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:id=</span><span class="st">"@+id/btnClear"</span></span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_width=</span><span class="st">"0dp"</span></span>
-<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_marginStart=</span><span class="st">"8dp"</span></span>
-<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_weight=</span><span class="st">"1"</span></span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:text=</span><span class="st">"@string/clear"</span> /&gt;</span>
-<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LinearLayout</span>&gt;</span>
-<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">TextView</span></span>
-<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/tvResult"</span></span>
-<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
-<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
-<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
-<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:gravity=</span><span class="st">"center"</span></span>
-<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:text=</span><span class="st">"@string/result_empty"</span></span>
-<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textSize=</span><span class="st">"22sp"</span> /&gt;</span>
-<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">LinearLayout</span>&gt;</span>
-<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LinearLayout</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="res/layout/activity_main.xml"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span><span class="ot"> version=</span><span class="st">"1.0"</span><span class="ot"> encoding=</span><span class="st">"utf-8"</span><span class="fu">?&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">LinearLayout</span><span class="ot"> xmlns:android=</span><span class="st">"http://schemas.android.com/apk/res/android"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ot">    xmlns:tools=</span><span class="st">"http://schemas.android.com/tools"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:id=</span><span class="st">"@+id/main"</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:layout_height=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="ot">    android:orientation=</span><span class="st">"vertical"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ot">    tools:context=</span><span class="st">".MainActivity"</span>&gt;</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">LinearLayout</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:orientation=</span><span class="st">"vertical"</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="ot">        android:padding=</span><span class="st">"24dp"</span>&gt;</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">TextView</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:text=</span><span class="st">"@string/title"</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textSize=</span><span class="st">"24sp"</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textStyle=</span><span class="st">"bold"</span> /&gt;</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">EditText</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/etFirst"</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:hint=</span><span class="st">"@string/hint_first"</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:importantForAutofill=</span><span class="st">"no"</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">EditText</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/etSecond"</span></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:hint=</span><span class="st">"@string/hint_second"</span></span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:importantForAutofill=</span><span class="st">"no"</span></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:inputType=</span><span class="st">"numberSigned"</span> /&gt;</span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">LinearLayout</span></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:orientation=</span><span class="st">"horizontal"</span>&gt;</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Button</span></span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:id=</span><span class="st">"@+id/btnAdd"</span></span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_width=</span><span class="st">"0dp"</span></span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_marginEnd=</span><span class="st">"8dp"</span></span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_weight=</span><span class="st">"1"</span></span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:text=</span><span class="st">"@string/add"</span> /&gt;</span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">Button</span></span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:id=</span><span class="st">"@+id/btnClear"</span></span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_width=</span><span class="st">"0dp"</span></span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_marginStart=</span><span class="st">"8dp"</span></span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:layout_weight=</span><span class="st">"1"</span></span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a><span class="ot">                android:text=</span><span class="st">"@string/clear"</span> /&gt;</span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">LinearLayout</span>&gt;</span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">TextView</span></span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:id=</span><span class="st">"@+id/tvResult"</span></span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_width=</span><span class="st">"match_parent"</span></span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_height=</span><span class="st">"wrap_content"</span></span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:layout_marginTop=</span><span class="st">"16dp"</span></span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:gravity=</span><span class="st">"center"</span></span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:text=</span><span class="st">"@string/result_empty"</span></span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a><span class="ot">            android:textSize=</span><span class="st">"22sp"</span> /&gt;</span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">LinearLayout</span>&gt;</span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">LinearLayout</span>&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Step 4. Write the activity.</strong> Keep your own package name in the first line.</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>MainActivity.java</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="MainActivity.java"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">package</span><span class="im"> com</span><span class="op">.</span><span class="im">example</span><span class="op">.</span><span class="im">addtwonumbers</span><span class="op">;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">os</span><span class="op">.</span><span class="im">Bundle</span><span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">Button</span><span class="op">;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">EditText</span><span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">TextView</span><span class="op">;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">activity</span><span class="op">.</span><span class="im">EdgeToEdge</span><span class="op">;</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">appcompat</span><span class="op">.</span><span class="im">app</span><span class="op">.</span><span class="im">AppCompatActivity</span><span class="op">;</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">graphics</span><span class="op">.</span><span class="im">Insets</span><span class="op">;</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">view</span><span class="op">.</span><span class="im">ViewCompat</span><span class="op">;</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">view</span><span class="op">.</span><span class="im">WindowInsetsCompat</span><span class="op">;</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MainActivity <span class="kw">extends</span> AppCompatActivity <span class="op">{</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> EditText etFirst<span class="op">;</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> EditText etSecond<span class="op">;</span></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> TextView tvResult<span class="op">;</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="dt">void</span> <span class="fu">onCreate</span><span class="op">(</span>Bundle savedInstanceState<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">.</span><span class="fu">onCreate</span><span class="op">(</span>savedInstanceState<span class="op">);</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Generated by Android Studio: keep content clear of the system bars.</span></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        EdgeToEdge<span class="op">.</span><span class="fu">enable</span><span class="op">(</span><span class="kw">this</span><span class="op">);</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">setContentView</span><span class="op">(</span>R<span class="op">.</span><span class="fu">layout</span><span class="op">.</span><span class="fu">activity_main</span><span class="op">);</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        ViewCompat<span class="op">.</span><span class="fu">setOnApplyWindowInsetsListener</span><span class="op">(</span><span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">main</span><span class="op">),</span> <span class="op">(</span>v<span class="op">,</span> insets<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Insets</span> bars <span class="op">=</span> insets<span class="op">.</span><span class="fu">getInsets</span><span class="op">(</span>WindowInsetsCompat<span class="op">.</span><span class="fu">Type</span><span class="op">.</span><span class="fu">systemBars</span><span class="op">());</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>            v<span class="op">.</span><span class="fu">setPadding</span><span class="op">(</span>bars<span class="op">.</span><span class="fu">left</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">top</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">right</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> insets<span class="op">;</span></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        etFirst <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">etFirst</span><span class="op">);</span></span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        etSecond <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">etSecond</span><span class="op">);</span></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        tvResult <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">tvResult</span><span class="op">);</span></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Button</span> btnAdd <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnAdd</span><span class="op">);</span></span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Button</span> btnClear <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnClear</span><span class="op">);</span></span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>        btnAdd<span class="op">.</span><span class="fu">setOnClickListener</span><span class="op">(</span>v <span class="op">-&gt;</span> <span class="fu">addNumbers</span><span class="op">());</span></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>        btnClear<span class="op">.</span><span class="fu">setOnClickListener</span><span class="op">(</span>v <span class="op">-&gt;</span> <span class="fu">clearAll</span><span class="op">());</span></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">addNumbers</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Integer</span> first <span class="op">=</span> <span class="fu">readNumber</span><span class="op">(</span>etFirst<span class="op">);</span></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Integer</span> second <span class="op">=</span> <span class="fu">readNumber</span><span class="op">(</span>etSecond<span class="op">);</span></span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>first <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> second <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span><span class="op">;</span>                                   <span class="co">// an error is already on screen</span></span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> sum <span class="op">=</span> <span class="op">(</span><span class="dt">long</span><span class="op">)</span> first <span class="op">+</span> second<span class="op">;</span>             <span class="co">// long: the sum may not fit in an int</span></span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        tvResult<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="fu">getString</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">sum_result</span><span class="op">,</span> sum<span class="op">));</span></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>    <span class="co">/**</span> Returns the number typed in the field<span class="co">,</span> or null after marking the field as wrong<span class="co">. */</span></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Integer</span> <span class="fu">readNumber</span><span class="op">(</span>EditText field<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">parseInt</span><span class="op">(</span>field<span class="op">.</span><span class="fu">getText</span><span class="op">().</span><span class="fu">toString</span><span class="op">().</span><span class="fu">trim</span><span class="op">());</span></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">NumberFormatException</span> e<span class="op">)</span> <span class="op">{</span>           <span class="co">// empty, "-", or too large for an int</span></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>            field<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="fu">getString</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">error_number</span><span class="op">));</span></span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">clearAll</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="st">""</span><span class="op">);</span></span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>        etSecond<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="st">""</span><span class="op">);</span></span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>        etSecond<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>        tvResult<span class="op">.</span><span class="fu">setText</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">result_empty</span><span class="op">);</span></span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">requestFocus</span><span class="op">();</span></span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-filename="MainActivity.java"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">package</span><span class="im"> com</span><span class="op">.</span><span class="im">example</span><span class="op">.</span><span class="im">addtwonumbers</span><span class="op">;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">os</span><span class="op">.</span><span class="im">Bundle</span><span class="op">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">Button</span><span class="op">;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">EditText</span><span class="op">;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">android</span><span class="op">.</span><span class="im">widget</span><span class="op">.</span><span class="im">TextView</span><span class="op">;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">activity</span><span class="op">.</span><span class="im">EdgeToEdge</span><span class="op">;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">appcompat</span><span class="op">.</span><span class="im">app</span><span class="op">.</span><span class="im">AppCompatActivity</span><span class="op">;</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">graphics</span><span class="op">.</span><span class="im">Insets</span><span class="op">;</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">view</span><span class="op">.</span><span class="im">ViewCompat</span><span class="op">;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">androidx</span><span class="op">.</span><span class="im">core</span><span class="op">.</span><span class="im">view</span><span class="op">.</span><span class="im">WindowInsetsCompat</span><span class="op">;</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MainActivity <span class="kw">extends</span> AppCompatActivity <span class="op">{</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> EditText etFirst<span class="op">;</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> EditText etSecond<span class="op">;</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> TextView tvResult<span class="op">;</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="dt">void</span> <span class="fu">onCreate</span><span class="op">(</span>Bundle savedInstanceState<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">.</span><span class="fu">onCreate</span><span class="op">(</span>savedInstanceState<span class="op">);</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Generated by Android Studio: keep content clear of the system bars.</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>        EdgeToEdge<span class="op">.</span><span class="fu">enable</span><span class="op">(</span><span class="kw">this</span><span class="op">);</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">setContentView</span><span class="op">(</span>R<span class="op">.</span><span class="fu">layout</span><span class="op">.</span><span class="fu">activity_main</span><span class="op">);</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>        ViewCompat<span class="op">.</span><span class="fu">setOnApplyWindowInsetsListener</span><span class="op">(</span><span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">main</span><span class="op">),</span> <span class="op">(</span>v<span class="op">,</span> insets<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Insets</span> bars <span class="op">=</span> insets<span class="op">.</span><span class="fu">getInsets</span><span class="op">(</span>WindowInsetsCompat<span class="op">.</span><span class="fu">Type</span><span class="op">.</span><span class="fu">systemBars</span><span class="op">());</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>            v<span class="op">.</span><span class="fu">setPadding</span><span class="op">(</span>bars<span class="op">.</span><span class="fu">left</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">top</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">right</span><span class="op">,</span> bars<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> insets<span class="op">;</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>        etFirst <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">etFirst</span><span class="op">);</span></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>        etSecond <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">etSecond</span><span class="op">);</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>        tvResult <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">tvResult</span><span class="op">);</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Button</span> btnAdd <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnAdd</span><span class="op">);</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Button</span> btnClear <span class="op">=</span> <span class="fu">findViewById</span><span class="op">(</span>R<span class="op">.</span><span class="fu">id</span><span class="op">.</span><span class="fu">btnClear</span><span class="op">);</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>        btnAdd<span class="op">.</span><span class="fu">setOnClickListener</span><span class="op">(</span>v <span class="op">-&gt;</span> <span class="fu">addNumbers</span><span class="op">());</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>        btnClear<span class="op">.</span><span class="fu">setOnClickListener</span><span class="op">(</span>v <span class="op">-&gt;</span> <span class="fu">clearAll</span><span class="op">());</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">addNumbers</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Integer</span> first <span class="op">=</span> <span class="fu">readNumber</span><span class="op">(</span>etFirst<span class="op">);</span></span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Integer</span> second <span class="op">=</span> <span class="fu">readNumber</span><span class="op">(</span>etSecond<span class="op">);</span></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>first <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> second <span class="op">==</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span><span class="op">;</span>                                   <span class="co">// an error is already on screen</span></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> sum <span class="op">=</span> <span class="op">(</span><span class="dt">long</span><span class="op">)</span> first <span class="op">+</span> second<span class="op">;</span>             <span class="co">// long: the sum may not fit in an int</span></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>        tvResult<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="fu">getString</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">sum_result</span><span class="op">,</span> sum<span class="op">));</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>    <span class="co">/**</span> Returns the number typed in the field<span class="co">,</span> or null after marking the field as wrong<span class="co">. */</span></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Integer</span> <span class="fu">readNumber</span><span class="op">(</span>EditText field<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="bu">Integer</span><span class="op">.</span><span class="fu">parseInt</span><span class="op">(</span>field<span class="op">.</span><span class="fu">getText</span><span class="op">().</span><span class="fu">toString</span><span class="op">().</span><span class="fu">trim</span><span class="op">());</span></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">NumberFormatException</span> e<span class="op">)</span> <span class="op">{</span>           <span class="co">// empty, "-", or too large for an int</span></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>            field<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="fu">getString</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">error_number</span><span class="op">));</span></span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">void</span> <span class="fu">clearAll</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="st">""</span><span class="op">);</span></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>        etSecond<span class="op">.</span><span class="fu">setText</span><span class="op">(</span><span class="st">""</span><span class="op">);</span></span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>        etSecond<span class="op">.</span><span class="fu">setError</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a>        tvResult<span class="op">.</span><span class="fu">setText</span><span class="op">(</span>R<span class="op">.</span><span class="fu">string</span><span class="op">.</span><span class="fu">result_empty</span><span class="op">);</span></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>        etFirst<span class="op">.</span><span class="fu">requestFocus</span><span class="op">();</span></span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Step 5. Run and test.</strong> Do not test only the easy case.</p>
 <table class="caption-top table">
@@ -1069,10 +1291,56 @@ templates/_experiment-template.qmd for a page to copy.
 <p>An Android application to add two numbers was developed and executed successfully.</p>
 </section>
 </section>
+<section id="explore-further" class="level2">
+<h2 class="anchored" data-anchor-id="explore-further">Explore further</h2>
+<p><strong>Optional.</strong> These ideas are not part of your lab record. Finish the experiment first, then go as far as you like. <strong>Take them in order:</strong> each one continues from the app as the last one left it.</p>
+<p>A new class name stays red until you import it. Click the name and press <strong>Alt+Enter</strong> (<strong>Option+Enter</strong> on a Mac). If Android Studio offers a choice, take <code>android.view.inputmethod.EditorInfo</code>.</p>
+<section id="style-make-one-button-stand-out" class="level3">
+<h3 class="anchored" data-anchor-id="style-make-one-button-stand-out">⭐ Style: make one button stand out</h3>
+<p>Two buttons of the same colour compete for attention. The outlined style makes <em>Clear</em> quieter.</p>
+<p>Add to <code>btnClear</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>style="?attr/materialButtonOutlinedStyle"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> You now see <em>Add</em> first. Try two more changes in the <strong>Split</strong> view: give <em>Add</em> the weight 2, and change the padding from 24dp to 4dp and then to 64dp. When does the screen feel crowded, and when does it waste space?</p>
+</section>
+<section id="feature-add-with-the-keyboard" class="level3">
+<h3 class="anchored" data-anchor-id="feature-add-with-the-keyboard">⭐⭐ Feature: add with the keyboard</h3>
+<p>The user is already on the keyboard after typing the second number. Let its <em>Done</em> key add the numbers.</p>
+<p>Add to <code>etSecond</code> in the layout:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode xml code-with-copy"><code class="sourceCode xml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>android:imeOptions="actionDone"</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add at the end of <code>onCreate</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode java code-with-copy"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>etSecond<span class="op">.</span><span class="fu">setOnEditorActionListener</span><span class="op">((</span>view<span class="op">,</span> action<span class="op">,</span> event<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>action <span class="op">==</span> EditorInfo<span class="op">.</span><span class="fu">IME_ACTION_DONE</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">addNumbers</span><span class="op">();</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>                     <span class="co">// false: let Android close the keyboard</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Result:</strong> The sum appears when you press <em>Done</em>, and the keyboard closes.</p>
+</section>
+<section id="challenge-build-a-small-calculator" class="level3">
+<h3 class="anchored" data-anchor-id="challenge-build-a-small-calculator">⭐⭐⭐ Challenge: build a small calculator</h3>
+<p>Add buttons for subtract, multiply and divide.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Hint">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hint
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Reading and checking the numbers is the same for all four, so keep it in one method and pass it the operation. Before you divide, check that the second number is not 0, and show the error on <code>etSecond</code>. What type should the result of a division have?</p>
+</div>
+</div>
+</div>
+</section>
+</section>
 <section id="legacy-manual-notes" class="level2">
 <h2 class="anchored" data-anchor-id="legacy-manual-notes">Legacy Manual Notes</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="Printed manual, experiment 3">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1081,7 +1349,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><code>android.support</code> imports do not compile. Use <code>androidx</code>.</li>
@@ -1101,7 +1369,7 @@ templates/_experiment-template.qmd for a page to copy.
 <li>What does <code>%1$d</code> mean in <code>strings.xml</code>?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Answers">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1110,7 +1378,7 @@ templates/_experiment-template.qmd for a page to copy.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>The field can be empty, hold only a minus sign, or hold a number too large for an <code>int</code>.</li>
