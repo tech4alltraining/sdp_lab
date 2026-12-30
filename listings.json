@@ -4,12 +4,7 @@
     "items": [
       "/experiments/exp01-install.html",
       "/experiments/exp02-first-app.html",
-      "/experiments/exp03-add-numbers.html",
-      "/experiments/exp04-toast.html",
-      "/experiments/exp05-login.html",
-      "/experiments/exp06-pass-data.html",
-      "/experiments/exp07-layouts.html",
-      "/experiments/exp08-registration-form.html"
+      "/experiments/exp03-add-numbers.html"
     ]
   }
 ]
