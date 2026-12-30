@@ -1,5 +1,6 @@
 ---
 title: "Experiment 8: RadioGroup, RadioButton and CheckBox"
+draft: true   # delete this line to publish the page
 description: "A registration form with one choice, several choices and a summary."
 co: "CO2"
 hours: 3

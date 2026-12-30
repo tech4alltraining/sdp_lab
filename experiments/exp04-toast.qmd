@@ -1,5 +1,6 @@
 ---
 title: "Experiment 4: Numbers up to 10 with Toast"
+draft: true   # delete this line to publish the page
 description: "Show the natural numbers from 1 to 10, one Toast for each tap."
 co: "CO2"
 hours: 1

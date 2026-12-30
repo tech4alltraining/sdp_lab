@@ -1,5 +1,6 @@
 ---
 title: "Experiment 7: Five layouts"
+draft: true   # delete this line to publish the page
 description: "Build Linear, Relative, Table, Absolute and Frame layouts and compare them."
 co: "CO2"
 hours: 2

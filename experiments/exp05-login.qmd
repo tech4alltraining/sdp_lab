@@ -1,5 +1,6 @@
 ---
 title: "Experiment 5: Login and a second page"
+draft: true   # delete this line to publish the page
 description: "Check a user name and password, then open a new page."
 co: "CO2"
 hours: 1

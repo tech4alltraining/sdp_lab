@@ -1,5 +1,6 @@
 ---
 title: "Experiment 6: Send a number and find its factorial"
+draft: true   # delete this line to publish the page
 description: "Send data to a second activity and use it there."
 co: "CO2"
 hours: 2
